@@ -385,12 +385,11 @@ em { font-style: italic; }
   min-height: 100%; min-width: 177.78vh; /* 100 / 9 * 16 */
   animation: heroSettle 3s var(--ease) both;
 }
-/* .hero__content is pinned to the bottom of .hero and its text block (eyebrow through title)
-   actually sits in the upper portion of that space — so the wash needs to peak there, not at
-   the very top edge (which has no text) or the very bottom (the CTAs carry their own background). */
+/* No wash here — the photo/video shows through at full strength. Text legibility over it comes
+   entirely from the .dark text-shadow halo (see line ~150). */
 .hero__shade {
   position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(to top, rgba(247, 245, 238, 0.25) 0%, rgba(247, 245, 238, 0.22) 35%, rgba(247, 245, 238, 0.35) 72%, rgba(247, 245, 238, 0.1) 100%);
+  background: none;
 }
 .hero__content { padding-bottom: clamp(28px, 5vh, 56px); }
 .hero__eyebrow { color: var(--ivory); animation: fadeUp 1.2s var(--ease) 0.7s both; }
@@ -489,12 +488,10 @@ em { font-style: italic; }
    ========================================================================== */
 .intro { min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
 .intro .backdrop__img { transform-origin: center; }
-/* The top fade blends the hard line where the hero/booking area ends and the intro backdrop
-   begins; the horizontal gradient underneath is the original one for text legibility. */
+/* Just the top fade, blending the hard line where the hero/booking area ends and this backdrop
+   begins — no wash over the photo itself; text legibility comes from the .dark text-shadow. */
 .intro .backdrop__shade {
-  background:
-    linear-gradient(to bottom, var(--ink) 0%, transparent 12%, transparent 86%, var(--ink) 100%),
-    linear-gradient(100deg, rgba(247, 245, 238, 0.32) 0%, rgba(247, 245, 238, 0.18) 55%, rgba(247, 245, 238, 0.08) 100%);
+  background: linear-gradient(to bottom, var(--ink) 0%, transparent 12%, transparent 86%, var(--ink) 100%);
 }
 .intro__stage { position: relative; z-index: 2; padding-block: clamp(60px, 7vh, 100px); }
 .intro__statement {
@@ -1064,12 +1061,10 @@ em { font-style: italic; }
    ========================================================================== */
 .journey { min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding-block: clamp(48px, 6vh, 72px); }
 .journey .h2 { font-size: 38px; max-width: none; white-space: nowrap; }
-/* Fades to solid ink at the bottom so the photo blends cleanly into Offers' own solid-ink
-   ground right below it, instead of cutting against it with a flat, visible seam. */
+/* Just the bottom fade, so the photo blends cleanly into Offers' own solid-ink ground right
+   below it — no wash over the photo itself; text legibility comes from the .dark text-shadow. */
 .journey .backdrop__shade {
-  background:
-    linear-gradient(180deg, var(--ink) 0%, transparent 12%, transparent 85%, var(--ink) 100%),
-    linear-gradient(100deg, rgba(247, 245, 238, 0.32) 0%, rgba(247, 245, 238, 0.2) 45%, rgba(247, 245, 238, 0.08) 100%);
+  background: linear-gradient(180deg, var(--ink) 0%, transparent 12%, transparent 85%, var(--ink) 100%);
 }
 .journey__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
 /* One photo per stop, stacked and crossfaded as the car on the road reaches each one
