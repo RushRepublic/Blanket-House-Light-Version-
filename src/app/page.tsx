@@ -4,7 +4,6 @@ import MistLayer from "@/components/MistLayer";
 import Fireflies from "@/components/Fireflies";
 import FeatherSpellTrail from "@/components/FeatherSpellTrail";
 import StructuredData from "@/components/StructuredData";
-import BookPrelude from "@/components/BookPrelude";
 import Hero from "@/components/sections/Hero";
 import Intro from "@/components/sections/Intro";
 import Experiences from "@/components/sections/Experiences";
@@ -25,7 +24,6 @@ export default function Home() {
   return (
     <>
       <StructuredData />
-      <BookPrelude />
       <Header />
       <main id="main">
         <Hero />
