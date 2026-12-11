@@ -9,7 +9,9 @@ import { img } from "@/content/images";
 // control (the mute button) goes through the official player.js SDK, loaded below.
 // https://vimeo.com/1245398387
 const VIMEO_ID = "1245398387";
-const SRC = `https://player.vimeo.com/video/${VIMEO_ID}?background=1&autoplay=1&loop=1&muted=1&autopause=0&app_id=58479`;
+// app_id must match what Vimeo's own oEmbed API issues for this video — a mismatched id here
+// causes the embed (iframe) to fail even though the video loads fine as a direct page visit.
+const SRC = `https://player.vimeo.com/video/${VIMEO_ID}?background=1&autoplay=1&loop=1&muted=1&autopause=0&app_id=122963`;
 
 export type VimeoPlayer = { setMuted: (muted: boolean) => Promise<void> };
 type VimeoGlobal = { Player: new (el: HTMLIFrameElement) => VimeoPlayer };

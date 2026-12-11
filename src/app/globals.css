@@ -494,7 +494,10 @@ em { font-style: italic; }
 /* ==========================================================================
    Intro — pinned statement over an aerial photo
    ========================================================================== */
-.intro { min-height: 100svh; display: flex; align-items: center; overflow: hidden; color: #f7f5ee; background: #0f1a14; }
+/* position + isolation keep the backdrop photo's z-index: -1 contained locally, so it renders in
+   front of this section's own background in every state — not just once GSAP's scroll-pin forces
+   position: fixed (which creates its own stacking context regardless). */
+.intro { position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: center; overflow: hidden; color: #f7f5ee; background: #0f1a14; }
 /* Intro sits on a dark wash (unlike the rest of this light-themed site), so its heading and body
    copy need an explicit cream fill plus a dark halo to stay legible over the photo. */
 .intro :is(h2, p) { text-shadow: 0 1px 24px rgba(0, 0, 0, 0.28); }
