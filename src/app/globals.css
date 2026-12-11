@@ -390,7 +390,7 @@ em { font-style: italic; }
    the very top edge (which has no text) or the very bottom (the CTAs carry their own background). */
 .hero__shade {
   position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(to top, rgba(247, 245, 238, 0.5) 0%, rgba(247, 245, 238, 0.45) 35%, rgba(247, 245, 238, 0.74) 72%, rgba(247, 245, 238, 0.22) 100%);
+  background: linear-gradient(to top, rgba(247, 245, 238, 0.25) 0%, rgba(247, 245, 238, 0.22) 35%, rgba(247, 245, 238, 0.35) 72%, rgba(247, 245, 238, 0.1) 100%);
 }
 .hero__content { padding-bottom: clamp(28px, 5vh, 56px); }
 .hero__eyebrow { color: var(--ivory); animation: fadeUp 1.2s var(--ease) 0.7s both; }
