@@ -423,6 +423,11 @@ em { font-style: italic; }
   position: relative; z-index: 1;
   background: #0f1a14;
   padding: clamp(20px, 4vh, 40px) 0;
+}
+/* The fade-up animation lives on the inner wrap, not this section, so the section's own solid
+   dark background stays visible immediately instead of fading in from the page's background
+   (cream, on this light-themed site) along with the content. */
+.hero-booking__inner {
   animation: fadeUp 1.4s var(--ease) 1.3s both;
 }
 /* Flat ink through the middle of the bar, but the bottom edge bleeds slightly over the Intro
