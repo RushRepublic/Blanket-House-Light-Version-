@@ -18,7 +18,7 @@ export default function Plan() {
           </p>
           <div className="plan__ctas" data-fade>
             <a href="#book" className="btn btn--gold">Check dates and rates</a>
-            <a href="#plan" className="btn btn--line-light">Contact us</a>
+            <a href="#plan" className="btn btn--line-light">Shape my journey</a>
           </div>
           <p className="plan__contact">
             {site.phone} · {site.email}

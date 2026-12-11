@@ -90,7 +90,7 @@ export default function SeasonGuide() {
               <a href="#experiences" className="text-link text-link--light">Explore Munnar experiences</a>
             </div>
           </div>
-          <button type="button" className="btn btn--gold seasons__read-more" onClick={() => setGuideOpen(true)}>
+          <button type="button" className="text-link text-link--light seasons__read-more" onClick={() => setGuideOpen(true)}>
             Read the full {monthNames[month - 1]} guide
           </button>
         </div>
@@ -172,7 +172,7 @@ export default function SeasonGuide() {
               </div>
             </div>
             <div className="season-modal__actions">
-              <a href="#stays" className="btn btn--gold" onClick={() => setGuideOpen(false)}>Find your Munnar stay</a>
+              <a href="#stays" className="text-link" onClick={() => setGuideOpen(false)}>Find your Munnar stay</a>
               <a href="#experiences" className="text-link" onClick={() => setGuideOpen(false)}>Explore experiences</a>
             </div>
           </div>

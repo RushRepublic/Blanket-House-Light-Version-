@@ -30,7 +30,7 @@ export default function Hero() {
               with guided nature experiences, Ayurveda and spa, and Kerala cuisine.
             </p>
             <div className="hero__ctas">
-              <a href="#intro" className="btn btn--gold">Explore our resorts</a>
+              <a href="#intro" className="text-link text-link--light">Explore our resorts</a>
               <a href="#stays" className="text-link text-link--light">View all locations</a>
             </div>
           </div>

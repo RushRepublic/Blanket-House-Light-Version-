@@ -41,7 +41,7 @@ export default function Responsible() {
             ))}
           </dl>
 
-          <a href="#responsible" className="btn btn--line-light">Read our commitments</a>
+          <a href="#responsible" className="text-link text-link--light">Read our commitments</a>
         </div>
       </div>
     </section>

@@ -24,8 +24,8 @@ export default function Journeys() {
             </span>
           </p>
           <div className="journey__ctas" data-fade>
-            <a href="#plan" className="btn btn--gold">View route details</a>
-            <a href="#plan" className="text-link text-link--light">Plan my own route</a>
+            <a href="#plan" className="btn btn--gold">Follow this journey</a>
+            <a href="#plan" className="text-link text-link--light">Shape my own</a>
           </div>
         </header>
 

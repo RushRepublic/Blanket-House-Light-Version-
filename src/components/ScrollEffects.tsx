@@ -137,7 +137,11 @@ export default function ScrollEffects() {
           });
           gsap
             .timeline({
-              scrollTrigger: { trigger: ".intro", start: "top top", end: "+=55%", pin: true, scrub: true },
+              // anticipatePin: without it there's a one-tick gap between the scroll crossing "top
+              // top" and the browser actually applying position: fixed — in that gap the pin-spacer
+              // (no background of its own) can flash the page's cream body color through, right at
+              // this section seam, regardless of scroll speed.
+              scrollTrigger: { trigger: ".intro", start: "top top", end: "+=55%", pin: true, scrub: true, anticipatePin: 1 },
             })
             .fromTo(".intro .backdrop__img", { scale: 1.3 }, { scale: 1, ease: "none", duration: 1 }, 0)
             .from(".intro__copy", { y: 40, autoAlpha: 0, ease: "power2.out", duration: 0.35 }, 0.08);
@@ -167,6 +171,7 @@ export default function ScrollEffects() {
               end: `+=${slides.length * (desktop ? 110 : 60)}%`,
               pin: true,
               scrub: true,
+              anticipatePin: 1,
             },
           });
           tl.fromTo(
@@ -289,7 +294,7 @@ export default function ScrollEffects() {
           gsap.to(proxy, {
             t: 1,
             ease: "none",
-            scrollTrigger: { trigger: ".journey", start: "top top", end: "+=160%", pin: true, scrub: true },
+            scrollTrigger: { trigger: ".journey", start: "top top", end: "+=160%", pin: true, scrub: true, anticipatePin: 1 },
             onUpdate: () => {
               routePath.style.strokeDashoffset = `${total * (1 - proxy.t)}`;
 
