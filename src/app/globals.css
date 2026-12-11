@@ -417,15 +417,15 @@ em { font-style: italic; }
   padding: clamp(20px, 4vh, 40px) 0;
   animation: fadeUp 1.4s var(--ease) 1.3s both;
 }
-/* Flat ink through the middle of the bar, but the top/bottom edges bleed slightly over the
-   hero video and the Intro photo (negative offset, z-index above both) and fade from transparent
-   into solid ink there, so the join with each photo dissolves instead of cutting sharply. */
-.hero-booking::before, .hero-booking::after {
+/* Flat ink through the middle of the bar, but the bottom edge bleeds slightly over the Intro
+   photo (negative offset, z-index above it) and fades from transparent into solid ink there, so
+   that join dissolves instead of cutting sharply. No matching top bleed over the hero video —
+   that smeared a visible band across the footage instead of helping legibility. */
+.hero-booking::after {
   content: ""; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none;
   height: clamp(40px, 8vh, 90px);
+  bottom: -1px; transform: translateY(100%); background: linear-gradient(to bottom, var(--ink), transparent);
 }
-.hero-booking::before { top: -1px; transform: translateY(-100%); background: linear-gradient(to top, var(--ink), transparent); }
-.hero-booking::after { bottom: -1px; transform: translateY(100%); background: linear-gradient(to bottom, var(--ink), transparent); }
 .hero__mute {
   position: fixed; z-index: 50; right: clamp(16px, 3vw, 28px); bottom: clamp(16px, 3vw, 28px);
   width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0;
@@ -449,22 +449,21 @@ em { font-style: italic; }
 .hero__scroll i { width: 1px; height: 70px; background: rgba(15, 26, 20, 0.3); position: relative; overflow: hidden; }
 .hero__scroll i::after { content: ""; position: absolute; inset: 0; background: var(--ivory); animation: scrollCue 2.4s var(--ease) infinite; }
 
-/* Booking bar — light chrome: a self-contained frosted card, legible on its own
-   regardless of the dark hero footage behind it. */
+/* Booking bar — sits on .hero-booking's own flat --ink background, so it needs a container
+   color visibly different from that backdrop rather than the near-identical cream it had. */
 .booking {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
   align-items: end;
-  background: rgba(247, 245, 238, 0.86);
+  background: #ffffff;
   color: #0f1a14;
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  border: 1px solid rgba(15, 26, 20, 0.12);
+  box-shadow: 0 20px 48px rgba(15, 26, 20, 0.14);
+  border: 1px solid rgba(15, 26, 20, 0.18);
   border-radius: 20px;
   padding: 10px 10px 10px 0;
 }
 .booking__field { display: grid; gap: 4px; padding: 10px 24px; border-right: 1px solid rgba(15, 26, 20, 0.12); min-width: 0; }
-.booking__field span { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.booking__field span { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #7a5530; }
 .booking__field select,
 .booking__field input {
   width: 100%; background: transparent; border: 0; padding: 4px 0; min-height: 32px;
@@ -480,7 +479,7 @@ em { font-style: italic; }
 .booking__date input.is-empty { color: transparent; }
 .booking__date-placeholder {
   position: absolute; inset: 4px 0 0 0; display: flex; align-items: center;
-  color: rgba(15, 26, 20, 0.56); font-size: 1rem; pointer-events: none;
+  color: rgba(15, 26, 20, 0.62); font-size: 1rem; pointer-events: none;
 }
 .booking__submit { margin-left: 10px; min-height: 56px; align-self: center; }
 .booking__note { grid-column: 1 / -1; padding: 10px 24px 4px; font-size: var(--fs-small); color: rgba(15, 26, 20, 0.56); }
@@ -1417,7 +1416,7 @@ em { font-style: italic; }
 /* Light chrome: the footer has no photography behind it, so — unlike the rest of the
    page — it reads better as a light cream panel with dark ink text. */
 .footer { background: var(--ink); color: rgba(15, 26, 20, 0.6); padding-top: clamp(72px, 9vw, 120px); overflow: hidden; font-size: 0.95rem; }
-.footer__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 40px; }
+.footer__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 40px; margin-bottom: clamp(48px, 6vw, 80px); }
 .footer__brand { display: grid; gap: 18px; align-content: start; }
 /* The brand mark's wordmark is baked into the image as near-white, illegible on this
    light footer — a small dark chip behind it keeps the lockup on-brand without a new asset. */
