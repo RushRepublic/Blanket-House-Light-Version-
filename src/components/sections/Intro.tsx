@@ -5,7 +5,7 @@ const statement = "Nature-led resorts in Kerala's Western Ghats.";
 
 export default function Intro() {
   return (
-    <section id="intro" className="intro dark" aria-labelledby="intro-title">
+    <section id="intro" className="intro" aria-labelledby="intro-title">
       <Backdrop image={img.introHilltopAerial} shade="full" parallax={0} />
 
       <div className="intro__stage wrap">

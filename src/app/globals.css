@@ -179,9 +179,9 @@ em { font-style: italic; }
 }
 .eyebrow--gold { color: var(--gold); }
 .eyebrow--light { color: var(--mist); }
-/* These three eyebrows sit directly on a photo behind a light wash (Backdrop/JourneyBackdrop),
-   not a solid panel — the standard --gold is too close in luminance to that wash to read. */
-.intro .eyebrow--gold,
+/* These eyebrows sit directly on a photo behind a light wash (Backdrop/JourneyBackdrop),
+   not a solid panel — the standard --gold is too close in luminance to that wash to read.
+   Intro is excluded: its backdrop is a dark wash, where plain --gold reads fine. */
 .journey__head .eyebrow--gold,
 .plan .eyebrow--gold {
   color: #7a5530;
@@ -200,6 +200,12 @@ em { font-style: italic; }
 .text-link:hover { background-size: 0% 1px; background-position: right bottom; }
 .text-link:hover::after { transform: translateX(4px); }
 .text-link--light { color: #0f1a14; }
+/* Hero and Intro sit on dark backgrounds (unlike the rest of this light-themed site), so their
+   links need the cream fill the --light variant originally meant. */
+.hero .text-link--light,
+.intro .text-link--light {
+  color: #f7f5ee;
+}
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -364,7 +370,7 @@ em { font-style: italic; }
   min-height: max(100svh, 720px);
   display: flex; flex-direction: column; justify-content: flex-end;
   padding-top: calc(var(--header-h) + 60px);
-  background: var(--ink);
+  background: #0f1a14;
 }
 .hero__media {
   position: absolute; inset: 0; z-index: -2; overflow: hidden; will-change: transform;
@@ -384,11 +390,11 @@ em { font-style: italic; }
   min-height: 100%; min-width: 177.78vh; /* 100 / 9 * 16 */
   animation: heroSettle 3s var(--ease) both;
 }
-/* No wash here — the photo/video shows through at full strength. Text legibility over it comes
-   from the cream fill + dark halo on .hero__eyebrow/.hero__title/.hero__lede below. */
+/* Dark atmospheric wash, peaking behind the text block rather than at the very bottom, so the
+   cream fill + dark halo on .hero__eyebrow/.hero__title/.hero__lede below stays legible. */
 .hero__shade {
   position: absolute; inset: 0; z-index: -1;
-  background: none;
+  background: linear-gradient(to top, rgba(8, 15, 11, 0.5) 0%, rgba(8, 15, 11, 0.45) 45%, rgba(8, 15, 11, 0.74) 70%, rgba(8, 15, 11, 0.22) 100%);
 }
 .hero__content { padding-bottom: clamp(28px, 5vh, 56px); }
 .hero__eyebrow, .hero__title, .hero__lede {
@@ -415,7 +421,7 @@ em { font-style: italic; }
 .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
 .hero-booking {
   position: relative; z-index: 1;
-  background: var(--ink);
+  background: #0f1a14;
   padding: clamp(20px, 4vh, 40px) 0;
   animation: fadeUp 1.4s var(--ease) 1.3s both;
 }
@@ -426,17 +432,17 @@ em { font-style: italic; }
 .hero-booking::after {
   content: ""; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none;
   height: clamp(40px, 8vh, 90px);
-  bottom: -1px; transform: translateY(100%); background: linear-gradient(to bottom, var(--ink), transparent);
+  bottom: -1px; transform: translateY(100%); background: linear-gradient(to bottom, #0f1a14, transparent);
 }
 .hero__mute {
   position: fixed; z-index: 50; right: clamp(16px, 3vw, 28px); bottom: clamp(16px, 3vw, 28px);
   width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0;
   border-radius: 50%;
-  background: rgba(247, 245, 238, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  color: var(--ivory); cursor: pointer; transition: background 0.3s;
+  background: rgba(8, 15, 11, 0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  color: #f7f5ee; cursor: pointer; transition: background 0.3s;
   animation: fadeUp 1.2s var(--ease) 1.1s both;
 }
-.hero__mute:hover { background: rgba(247, 245, 238, 0.75); }
+.hero__mute:hover { background: rgba(8, 15, 11, 0.65); }
 /* Hidden with CSS instead of unmounting from React: the button sits right next to the
    GSAP-pinned Intro section, and toggling it in/out of the tree on every scroll past that
    boundary caused a DOM "insertBefore" crash once GSAP had wrapped Intro in its pin-spacer. */
@@ -448,31 +454,30 @@ em { font-style: italic; }
   font-size: 0.6875rem; letter-spacing: 0.3em; text-transform: uppercase;
   writing-mode: vertical-rl;
 }
-.hero__scroll i { width: 1px; height: 70px; background: rgba(15, 26, 20, 0.3); position: relative; overflow: hidden; }
-.hero__scroll i::after { content: ""; position: absolute; inset: 0; background: var(--ivory); animation: scrollCue 2.4s var(--ease) infinite; }
+.hero__scroll i { width: 1px; height: 70px; background: rgba(247, 245, 238, 0.3); position: relative; overflow: hidden; }
+.hero__scroll i::after { content: ""; position: absolute; inset: 0; background: #f7f5ee; animation: scrollCue 2.4s var(--ease) infinite; }
 
-/* Booking bar — sits on .hero-booking's own flat --ink background, so it needs a container
-   color visibly different from that backdrop rather than the near-identical cream it had. */
+/* Translucent dark glass over the hero-booking bar's own flat dark background. */
 .booking {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
   align-items: end;
-  background: #ffffff;
-  color: #0f1a14;
-  box-shadow: 0 20px 48px rgba(15, 26, 20, 0.14);
-  border: 1px solid rgba(15, 26, 20, 0.18);
+  background: rgba(14, 24, 18, 0.4);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(247, 245, 238, 0.2);
   border-radius: 20px;
   padding: 10px 10px 10px 0;
 }
-.booking__field { display: grid; gap: 4px; padding: 10px 24px; border-right: 1px solid rgba(15, 26, 20, 0.12); min-width: 0; }
-.booking__field span { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #7a5530; }
+.booking__field { display: grid; gap: 4px; padding: 10px 24px; border-right: 1px solid rgba(247, 245, 238, 0.16); min-width: 0; }
+.booking__field span { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
 .booking__field select,
 .booking__field input {
   width: 100%; background: transparent; border: 0; padding: 4px 0; min-height: 32px;
-  color: #0f1a14; font-size: 1rem; cursor: pointer;
+  color: #f7f5ee; font-size: 1rem; cursor: pointer;
 }
 .booking__field select option { color: #0f1a14; background: #f7f5ee; }
-.booking__field:focus-within span { color: #0f1a14; }
+.booking__field:focus-within span { color: #f7f5ee; }
 /* An empty <input type="date"> renders its own locale placeholder (e.g. "dd/mm/yyyy") on most
    desktop browsers, but on Android Chrome it renders nothing at all until tapped, reading as a
    blank field. The .is-empty input's own text is hidden and a real placeholder span takes its
@@ -481,20 +486,25 @@ em { font-style: italic; }
 .booking__date input.is-empty { color: transparent; }
 .booking__date-placeholder {
   position: absolute; inset: 4px 0 0 0; display: flex; align-items: center;
-  color: rgba(15, 26, 20, 0.62); font-size: 1rem; pointer-events: none;
+  color: rgba(247, 245, 238, 0.56); font-size: 1rem; pointer-events: none;
 }
 .booking__submit { margin-left: 10px; min-height: 56px; align-self: center; }
-.booking__note { grid-column: 1 / -1; padding: 10px 24px 4px; font-size: var(--fs-small); color: rgba(15, 26, 20, 0.56); }
+.booking__note { grid-column: 1 / -1; padding: 10px 24px 4px; font-size: var(--fs-small); color: rgba(247, 245, 238, 0.56); }
 
 /* ==========================================================================
    Intro — pinned statement over an aerial photo
    ========================================================================== */
-.intro { min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.intro { min-height: 100svh; display: flex; align-items: center; overflow: hidden; color: #f7f5ee; background: #0f1a14; }
+/* Intro sits on a dark wash (unlike the rest of this light-themed site), so its heading and body
+   copy need an explicit cream fill plus a dark halo to stay legible over the photo. */
+.intro :is(h2, p) { text-shadow: 0 1px 24px rgba(0, 0, 0, 0.28); }
 .intro .backdrop__img { transform-origin: center; }
-/* Just the top fade, blending the hard line where the hero/booking area ends and this backdrop
-   begins — no wash over the photo itself; text legibility comes from the .dark text-shadow. */
+/* Top/bottom edge fade blending into the hero-booking bar and the next section, plus a
+   horizontal dark wash over the photo itself so the heading and copy panel stay legible. */
 .intro .backdrop__shade {
-  background: linear-gradient(to bottom, var(--ink) 0%, transparent 12%, transparent 86%, var(--ink) 100%);
+  background:
+    linear-gradient(to bottom, #0f1a14 0%, transparent 12%, transparent 86%, #0f1a14 100%),
+    linear-gradient(100deg, rgba(8, 15, 11, 0.72) 0%, rgba(8, 15, 11, 0.38) 55%, rgba(8, 15, 11, 0.2) 100%);
 }
 .intro__stage { position: relative; z-index: 2; padding-block: clamp(60px, 7vh, 100px); }
 .intro__statement {
@@ -510,9 +520,9 @@ em { font-style: italic; }
 .intro__copy {
   display: grid; gap: 14px; justify-items: start; max-width: 30rem; margin: clamp(20px, 3.5vh, 36px) 0 0 auto;
   padding: 22px 26px; border-radius: 16px;
-  background: rgba(247, 245, 238, 0.65); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: rgba(5, 10, 7, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.intro__lede { font-size: var(--fs-body); line-height: 1.55; color: var(--mist); }
+.intro__lede { font-size: var(--fs-body); line-height: 1.55; color: rgba(247, 245, 238, 0.78); }
 .intro__float { position: absolute; z-index: 1; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
 .intro__float img { object-fit: cover; }
 .intro__float--a { width: clamp(180px, 22vw, 360px); aspect-ratio: 3 / 2; left: 56%; top: 8%; }
