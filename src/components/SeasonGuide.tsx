@@ -49,9 +49,9 @@ export default function SeasonGuide() {
       <div className="seasons__body">
         <div className="seasons__top">
           <header className="dest__head">
-            <p className="eyebrow eyebrow--gold">Chapter VI · The turning of the seasons</p>
+            <p className="eyebrow eyebrow--gold">When to Visit</p>
             <h2 id="dest-title" className="h2" data-split>
-              Every season tells a different story
+              Best time to visit Munnar &amp; Thekkady
             </h2>
           </header>
 

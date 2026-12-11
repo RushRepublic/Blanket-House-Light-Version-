@@ -3,17 +3,17 @@
 import { useEffect, useState, type CSSProperties } from "react";
 
 const chapters = [
-  { id: "intro", roman: "I", title: "The call to leave" },
-  { id: "stays", roman: "II", title: "The houses hidden within" },
-  { id: "experiences", roman: "III", title: "The world comes alive" },
-  { id: "moments", roman: "IV", title: "A day that belongs to you" },
-  { id: "journeys", roman: "V", title: "The road between worlds" },
-  { id: "destinations", roman: "VI", title: "The turning of the seasons" },
-  { id: "offers", roman: "VII", title: "Gifts along the way" },
-  { id: "responsible", roman: "VIII", title: "What we protect" },
-  { id: "reviews", roman: "IX", title: "Travellers' tales" },
-  { id: "journal", roman: "Field notes", title: "A living landscape" },
-  { id: "plan", roman: "Epilogue", title: "Your story begins here" },
+  { id: "intro", roman: "01", title: "About" },
+  { id: "stays", roman: "02", title: "Our resorts" },
+  { id: "experiences", roman: "03", title: "Experiences" },
+  { id: "moments", roman: "04", title: "A day at Blanket" },
+  { id: "journeys", roman: "05", title: "Getting here" },
+  { id: "destinations", roman: "06", title: "When to visit" },
+  { id: "offers", roman: "07", title: "Offers" },
+  { id: "responsible", roman: "08", title: "Responsible tourism" },
+  { id: "reviews", roman: "09", title: "Guest reviews" },
+  { id: "journal", roman: "10", title: "Journal" },
+  { id: "plan", roman: "11", title: "Plan your stay" },
 ];
 
 export default function StoryReader() {
@@ -44,7 +44,7 @@ export default function StoryReader() {
   }, []);
 
   return (
-    <aside className="story-reader" aria-label="Story chapters">
+    <aside className="story-reader" aria-label="Page sections">
       <div className="story-reader__progress" aria-hidden="true">
         <span style={{ "--reading-progress": progress } as CSSProperties} />
       </div>
@@ -52,7 +52,7 @@ export default function StoryReader() {
         <span>{chapters[active].roman}</span>
         <strong>{chapters[active].title}</strong>
       </div>
-      <nav className="story-reader__chapters" aria-label="Jump to a chapter">
+      <nav className="story-reader__chapters" aria-label="Jump to a section">
         {chapters.map((chapter, index) => (
           <a
             key={chapter.id}

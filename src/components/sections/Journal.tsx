@@ -14,9 +14,9 @@ export default function Journal() {
     <section id="journal" className="journal dark" aria-labelledby="journal-title">
       <div className="wrap journal__inner">
         <header className="journal__head">
-          <p className="eyebrow eyebrow--gold">Field notes · Stories found along the way</p>
+          <p className="eyebrow eyebrow--gold">Journal</p>
           <h2 id="journal-title" className="h2" data-split>
-            Pages from a living landscape
+            Articles &amp; guides
           </h2>
         </header>
 
@@ -53,7 +53,7 @@ export default function Journal() {
                 </span>
                 <span className="story-card__category">{post.category}</span>
                 <h3 className="story-card__title">{post.title}</h3>
-                <span className="text-link text-link--light">Read the story</span>
+                <span className="text-link text-link--light">Read more</span>
               </a>
             </li>
           ))}

@@ -157,9 +157,9 @@ export default function Moments() {
       }}
     >
       <div className="moments__head moments__head-inner">
-        <p className="eyebrow eyebrow--gold">Chapter IV · A day that belongs to you</p>
-        <h2 id="moments-title" className="moments__title">From first light to <em>lantern glow</em></h2>
-        <p className="moments__sub">Four moments at a time. Turn the pages and let the day unfold.</p>
+        <p className="eyebrow eyebrow--gold">A Day at Blanket</p>
+        <h2 id="moments-title" className="moments__title">A typical day <em>at our resorts</em></h2>
+        <p className="moments__sub">Browse photos from across our resorts, four at a time.</p>
       </div>
 
       <div className={`moments-book ${ready ? "is-ready" : ""}`}>

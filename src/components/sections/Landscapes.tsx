@@ -9,10 +9,10 @@ export default function Landscapes() {
   return (
     <section className="lands dark" aria-labelledby="lands-title" data-lands>
       <div className="lands__chapter wrap" aria-hidden="true">
-        <p className="eyebrow eyebrow--gold">Chapter II · The three realms</p>
-        <p>Choose the world you enter</p>
+        <p className="eyebrow eyebrow--gold">Our Locations</p>
+        <p>Choose your landscape</p>
       </div>
-      <h2 id="lands-title" className="sr-only">Choose your world: forest, river or hills</h2>
+      <h2 id="lands-title" className="sr-only">Our resorts: forest, river and hills</h2>
       <div className="lands__stage">
         {landscapes.map((l, i) => (
           <div key={l.word} className="lands__slide" data-slide={i}>

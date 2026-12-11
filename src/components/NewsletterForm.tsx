@@ -13,7 +13,7 @@ export default function NewsletterForm() {
 
   return (
     <form className="newsletter" onSubmit={onSubmit}>
-      <label htmlFor="newsletter-email">Seasonal stories and offers, once a month</label>
+      <label htmlFor="newsletter-email">Seasonal updates and offers, once a month</label>
       <div className="newsletter__row">
         <input id="newsletter-email" name="email" type="email" required placeholder="Your email" autoComplete="email" />
         <button type="submit" className="newsletter__btn">

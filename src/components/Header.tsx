@@ -193,7 +193,7 @@ export default function Header() {
                   />
                 ))}
               </span>
-              <span className="eyebrow">Featured journey</span>
+              <span className="eyebrow">Featured route</span>
               <span className="mega__feature-title">
                 {journey.title}: {journey.subtitle}
               </span>

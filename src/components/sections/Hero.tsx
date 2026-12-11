@@ -15,28 +15,29 @@ export default function Hero() {
         <div className="hero__shade" aria-hidden="true" />
 
         <div className="hero__content wrap">
-          <p className="eyebrow eyebrow--gold hero__eyebrow">Prologue · The threshold</p>
+          <p className="eyebrow eyebrow--gold hero__eyebrow">Munnar &amp; Thekkady, Kerala</p>
           <h1 className="hero__title">
             <span className="hero__line">
-              <span>A forest</span>
+              <span>Luxury Nature</span>
             </span>
             <span className="hero__line">
-              <span>with a door in it.</span>
+              <span>Resorts in Kerala</span>
             </span>
           </h1>
           <div className="hero__foot">
             <p className="hero__lede">
-              Beyond it, the river slows, the hills disappear into cloud, and time begins to belong to you again.
+              Three boutique resorts across Munnar and Thekkady, set among tea plantations, rainforest and riverside —
+              with guided nature experiences, Ayurveda and spa, and Kerala cuisine.
             </p>
             <div className="hero__ctas">
-              <a href="#intro" className="btn btn--gold">Enter the story</a>
-              <a href="#stays" className="text-link text-link--light">Choose your landscape</a>
+              <a href="#intro" className="btn btn--gold">Explore our resorts</a>
+              <a href="#stays" className="text-link text-link--light">View all locations</a>
             </div>
           </div>
         </div>
 
         <span className="hero__scroll" aria-hidden="true">
-          <span>Turn the page</span>
+          <span>Scroll down</span>
           <i />
         </span>
       </section>

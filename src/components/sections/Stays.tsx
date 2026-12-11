@@ -6,12 +6,12 @@ export default function Stays() {
     <section id="stays" className="stays dark" aria-labelledby="stays-title">
       <header className="stays__head">
         <div className="wrap">
-          <p className="eyebrow eyebrow--gold">Chapter II · The houses hidden within</p>
+          <p className="eyebrow eyebrow--gold">Our Resorts</p>
           <h2 id="stays-title" className="h2 stays__title" data-split>
-            Places the landscape chose to keep
+            Three resorts in Munnar &amp; Thekkady
           </h2>
           <p className="stays__sub" data-fade>
-            Not hotels placed upon the land, but intimate places shaped by it. Begin with the feeling you want to carry home.
+            Each property has its own rooms, dining and activities. Select a resort below to see details.
           </p>
 
           <nav className="stays__picker" aria-label="Jump to a landscape" data-fade>
@@ -83,7 +83,7 @@ export default function Stays() {
                 </dl>
                 <div className="chapter__ctas">
                   <a href="#book" className="btn btn--gold">Check dates</a>
-                  <a href="#plan" className="text-link text-link--light">Step inside {s.short}</a>
+                  <a href="#plan" className="text-link text-link--light">View {s.short}</a>
                 </div>
               </div>
             </div>

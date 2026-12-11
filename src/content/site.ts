@@ -18,11 +18,11 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Choose your world", href: "#stays", mega: true },
-  { label: "Things to live", href: "#experiences" },
-  { label: "Follow the road", href: "#journeys" },
+  { label: "Our Resorts", href: "#stays", mega: true },
+  { label: "Experiences", href: "#experiences" },
+  { label: "Getting Here", href: "#journeys" },
   { label: "Seasons", href: "#destinations" },
-  { label: "Field notes", href: "#journal" },
+  { label: "Journal", href: "#journal" },
 ];
 
 export type Stay = {
@@ -546,8 +546,8 @@ export const moments = [
 
 export const offers = [
   { title: "Best available rate", text: "When our direct-booking promise is confirmed, its full terms will appear here." },
-  { title: "A welcome from the landscape", text: "Direct-booking experiences and inclusions will be shown here once confirmed." },
-  { title: "Room to change your plans", text: "Clear change and cancellation terms will accompany every available rate." },
+  { title: "Welcome amenities", text: "Direct-booking experiences and inclusions will be shown here once confirmed." },
+  { title: "Flexible change & cancellation", text: "Clear change and cancellation terms will accompany every available rate." },
 ];
 
 export const journal = [

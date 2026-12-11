@@ -11,16 +11,16 @@ export default function Experiences() {
 
       <div className="wrap exp__inner">
         <header className="exp__head">
-          <p className="eyebrow eyebrow--gold">Chapter III · The world comes alive</p>
+          <p className="eyebrow eyebrow--gold">Experiences</p>
           <h2 id="exp-title" className="exp__title">
-            Follow what stirs <em>your curiosity</em>
+            Things to do <em>at Blanket</em>
           </h2>
           <p className="exp__lede">
-            Before the forest wakes, after darkness falls, where the spices reach the fire — choose the moments that will
-            become part of your story.
+            From nature walks and wildlife tours to Ayurveda, cooking demonstrations and cultural activities — here is
+            what you can do during your stay.
           </p>
           <a href="#experiences" className="text-link text-link--light">
-            See where curiosity leads
+            View all experiences
           </a>
         </header>
 

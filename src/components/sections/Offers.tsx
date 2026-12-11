@@ -9,9 +9,9 @@ export default function Offers() {
     <section id="offers" className="offers dark" aria-labelledby="offers-title">
       <div className="wrap offers__inner">
         <header className="offers__head">
-          <p className="eyebrow eyebrow--gold offers__eyebrow">Chapter VII · Gifts along the way</p>
+          <p className="eyebrow eyebrow--gold offers__eyebrow">Special Offers</p>
           <h2 id="offers-title" className="h2" data-split>
-            A little more to your story
+            Why book direct
           </h2>
         </header>
 
@@ -36,9 +36,9 @@ export default function Offers() {
             />
           </div>
           <div className="offers__seasonal-copy">
-            <span className="eyebrow eyebrow--gold">A future seasonal chapter</span>
-            <span className="offers__seasonal-title">Stay a little longer</span>
-            <a href="#plan" className="btn btn--gold">Ask what is available</a>
+            <span className="eyebrow eyebrow--gold">Coming soon</span>
+            <span className="offers__seasonal-title">Seasonal packages</span>
+            <a href="#plan" className="btn btn--gold">Enquire about availability</a>
           </div>
         </div>
       </div>

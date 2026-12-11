@@ -24,9 +24,9 @@ export default function Responsible() {
 
       <div className="resp__body">
         <div className="resp__content">
-          <p className="eyebrow eyebrow--gold">Chapter VIII · Responsible Blanket</p>
+          <p className="eyebrow eyebrow--gold">Responsible Tourism</p>
           <h2 id="resp-title" className="h2 resp__title" data-split>
-            Looking after the places we call home
+            Our commitment to sustainability
           </h2>
           <p className="resp__lede" data-fade>
             Our stays depend on healthy forests, rivers and communities. Here is how we care for them.
