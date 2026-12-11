@@ -386,13 +386,17 @@ em { font-style: italic; }
   animation: heroSettle 3s var(--ease) both;
 }
 /* No wash here — the photo/video shows through at full strength. Text legibility over it comes
-   entirely from the .dark text-shadow halo (see line ~150). */
+   from the cream fill + dark halo on .hero__eyebrow/.hero__title/.hero__lede below. */
 .hero__shade {
   position: absolute; inset: 0; z-index: -1;
   background: none;
 }
 .hero__content { padding-bottom: clamp(28px, 5vh, 56px); }
-.hero__eyebrow { color: var(--ivory); animation: fadeUp 1.2s var(--ease) 0.7s both; }
+.hero__eyebrow, .hero__title, .hero__lede {
+  color: var(--ink);
+  text-shadow: 0 1px 3px rgba(15, 26, 20, 0.55), 0 2px 20px rgba(15, 26, 20, 0.4);
+}
+.hero__eyebrow { animation: fadeUp 1.2s var(--ease) 0.7s both; }
 .hero__title {
   font-family: var(--font-display); font-weight: 500;
   font-size: var(--fs-h2);
@@ -408,7 +412,7 @@ em { font-style: italic; }
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px;
   animation: fadeUp 1.4s var(--ease) 1.05s both;
 }
-.hero__lede { max-width: 34rem; font-size: var(--fs-body); color: var(--mist); }
+.hero__lede { max-width: 34rem; font-size: var(--fs-body); }
 .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
 .hero-booking {
   position: relative; z-index: 1;
