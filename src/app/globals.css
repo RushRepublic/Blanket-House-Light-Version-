@@ -494,7 +494,7 @@ em { font-style: italic; }
 .intro .backdrop__shade {
   background:
     linear-gradient(to bottom, var(--ink) 0%, transparent 12%, transparent 86%, var(--ink) 100%),
-    linear-gradient(100deg, rgba(247, 245, 238, 0.72) 0%, rgba(247, 245, 238, 0.38) 55%, rgba(247, 245, 238, 0.2) 100%);
+    linear-gradient(100deg, rgba(247, 245, 238, 0.32) 0%, rgba(247, 245, 238, 0.18) 55%, rgba(247, 245, 238, 0.08) 100%);
 }
 .intro__stage { position: relative; z-index: 2; padding-block: clamp(60px, 7vh, 100px); }
 .intro__statement {
@@ -1069,7 +1069,7 @@ em { font-style: italic; }
 .journey .backdrop__shade {
   background:
     linear-gradient(180deg, var(--ink) 0%, transparent 12%, transparent 85%, var(--ink) 100%),
-    linear-gradient(100deg, rgba(247, 245, 238, 0.68) 0%, rgba(247, 245, 238, 0.42) 45%, rgba(247, 245, 238, 0.16) 100%);
+    linear-gradient(100deg, rgba(247, 245, 238, 0.32) 0%, rgba(247, 245, 238, 0.2) 45%, rgba(247, 245, 238, 0.08) 100%);
 }
 .journey__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
 /* One photo per stop, stacked and crossfaded as the car on the road reaches each one
