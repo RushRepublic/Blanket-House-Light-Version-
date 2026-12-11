@@ -22,7 +22,7 @@ export default function BookingBar() {
   return (
     <form id="book" className="booking" onSubmit={onSubmit} aria-label="Check availability">
       <label className="booking__field booking__field--where">
-        <span>Choose your world</span>
+        <span>Select a resort</span>
         <select name="stay" defaultValue="all">
           <option value="all">All Blanket stays</option>
           {stays.map((s) => (
