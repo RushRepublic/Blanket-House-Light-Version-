@@ -334,6 +334,7 @@ export default function ScrollEffects() {
         const veil = document.querySelector<HTMLElement>(".chapter-veil");
         if (veil) {
           const chapterBoundary = (trigger: string) => {
+            if (!document.querySelector(trigger)) return;
             gsap
               .timeline({ scrollTrigger: { trigger, start: "top 85%", end: "top 40%", scrub: true } })
               .to(veil, { opacity: 0.22, ease: "none", duration: 1 }, 0)

@@ -26,11 +26,9 @@ export default function Hero() {
           </h1>
           <div className="hero__foot">
             <p className="hero__lede">
-              Three boutique resorts across Munnar and Thekkady, set among tea plantations, rainforest and riverside —
-              with guided nature experiences, Ayurveda and spa, and Kerala cuisine.
+              Three boutique resorts set among tea plantations, rainforest and riverside in Munnar and Thekkady.
             </p>
             <div className="hero__ctas">
-              <a href="#intro" className="text-link text-link--light">Explore our resorts</a>
               <a href="#stays" className="text-link text-link--light">View all locations</a>
             </div>
           </div>

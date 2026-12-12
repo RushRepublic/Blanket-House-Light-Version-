@@ -9,10 +9,8 @@ import { lockScroll } from "./SmoothScroll";
 const seasonFor = (month: number) => seasons.find((s) => s.months.includes(month)) ?? seasons[0];
 
 export default function SeasonGuide() {
-  // Start on the build month so server and browser render the same HTML, then move to today's month.
-  const [month, setMonth] = useState(() => new Date().getMonth() + 1);
+  const [month, setMonth] = useState(1);
   const [guideOpen, setGuideOpen] = useState(false);
-  useEffect(() => setMonth(new Date().getMonth() + 1), []);
   useEffect(() => {
     if (!guideOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -77,18 +75,6 @@ export default function SeasonGuide() {
             <p className="eyebrow eyebrow--light">{monthNames[month - 1]} · {season.name}</p>
             <h3 className="seasons__title">{season.title}</h3>
             <p>{season.summary}</p>
-          </div>
-          <div className="seasons__places">
-            <div>
-              <p className="eyebrow eyebrow--light">Munnar highlights</p>
-              <p>{season.highlights}</p>
-              <a href="#stays" className="text-link text-link--light">Find your Munnar stay</a>
-            </div>
-            <div>
-              <p className="eyebrow eyebrow--light">Seasonal experiences</p>
-              <p>{season.experience}</p>
-              <a href="#experiences" className="text-link text-link--light">Explore Munnar experiences</a>
-            </div>
           </div>
           <button type="button" className="text-link text-link--light seasons__read-more" onClick={() => setGuideOpen(true)}>
             Read the full {monthNames[month - 1]} guide

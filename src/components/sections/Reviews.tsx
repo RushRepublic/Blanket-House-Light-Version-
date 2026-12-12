@@ -6,9 +6,7 @@ const reviews = [
   {
     lead: "Fantastic experience at this hotel.",
     body: [
-      "The scenery is just stunning and we loved eating at the cafe in front of incredible views!",
-      "Note there is no alcohol there, but was honestly great to detox after partying in Delhi and Jaipur.",
-      "The service was also super attentive and helpful. Would recommend to anyone looking to visit Kerala!",
+      "The scenery is stunning, and the service was attentive and helpful. Would recommend to anyone looking to visit Kerala!",
     ],
     rating: 5,
     by: "Guest feedback",

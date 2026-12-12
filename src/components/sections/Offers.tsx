@@ -38,7 +38,7 @@ export default function Offers() {
           <div className="offers__seasonal-copy">
             <span className="eyebrow eyebrow--gold">Coming soon</span>
             <span className="offers__seasonal-title">Seasonal packages</span>
-            <a href="#plan" className="text-link text-link--light">Enquire about availability</a>
+            <a href="#book" className="text-link text-link--light">Enquire about availability</a>
           </div>
         </div>
       </div>

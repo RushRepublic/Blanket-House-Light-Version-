@@ -188,8 +188,13 @@ em { font-style: italic; }
 .text-link {
   display: inline-flex; align-items: center; gap: 10px;
   font-weight: 500; font-size: 0.95rem; letter-spacing: 0.02em;
-  padding-block: 6px;
-  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  padding-block: 6px; padding-inline: 0; border: 0;
+  /* Also applied to a couple of plain <button> triggers (e.g. "Read the full ... guide"), which
+     otherwise keep their native UA border/padding and show up as a boxed button instead of a
+     plain underlined link. */
+  background-color: transparent; cursor: pointer;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: left bottom; background-size: 100% 1px; background-repeat: no-repeat;
   transition: background-size 0.5s var(--ease);
 }
 .text-link::after { content: "→"; transition: transform 0.4s var(--ease); }
@@ -576,7 +581,7 @@ em { font-style: italic; }
    photo cards below (their own dark scrim + cream text) keep the original dark-photo treatment. */
 .exp {
   position: relative; z-index: 1; overflow: hidden; isolation: isolate;
-  padding-top: calc(var(--header-h) + clamp(24px, 5vh, 64px));
+  padding-top: calc(var(--header-h) + clamp(12px, 2vh, 28px));
   padding-bottom: 0;
   background: #f7f5ee;
 }
@@ -760,9 +765,9 @@ em { font-style: italic; }
 }
 .chapter__media { position: absolute; inset: 0; z-index: -2; transform-origin: center 30%; }
 .chapter-dwell { height: 70svh; }
-/* Breathing room after the last sticky card unsticks and before the Seasons section begins —
+/* Breathing room after the last sticky card unsticks and before the next section begins —
    without it the two sat flush against each other with no visible gap. */
-.chapters { padding-bottom: clamp(48px, 7vw, 100px); }
+.chapters { padding-bottom: clamp(20px, 3vw, 40px); }
 /* Dark, not cream: the next chapter sliding over dims this one toward black (see ScrollEffects.tsx),
    matching the moody dark-photo treatment below — cream would lighten it instead of dimming it. */
 .chapter__dim { position: absolute; inset: 0; z-index: -1; background: #0f1a14; opacity: 0; pointer-events: none; }
@@ -879,7 +884,7 @@ em { font-style: italic; }
 }
 .moments__head {
   position: relative; z-index: 2; text-align: center; display: grid; justify-items: center; gap: 4px;
-  max-width: 900px; margin: 0 auto clamp(44px, 5vw, 72px); pointer-events: auto;
+  max-width: 900px; margin: 0 auto clamp(20px, 2.4vw, 32px); pointer-events: auto;
 }
 .moments__head-inner { padding: 0; background: none; }
 .moments__title {
@@ -958,14 +963,15 @@ em { font-style: italic; }
 /* ==========================================================================
    Destinations — season guide
    ========================================================================== */
-.dest { background: var(--ink); }
+.dest { background: var(--ink); padding-top: clamp(40px, 6vw, 96px); }
 .dest__head .h2 { font-size: 38px; }
 .seasons__top { display: grid; gap: clamp(14px, 2vw, 24px); }
 /* Split layout: the photo and the copy sit side by side as their own panels, instead of the
    old full-bleed photo with text overlaid on top — the overlay text kept losing contrast
    against busier parts of the photo (the hillside, the building). A solid --ink panel for the
    text guarantees legibility regardless of what's happening in the photo. */
-.seasons { position: relative; isolation: isolate; min-height: 100svh; display: flex; background: var(--ink); }
+/* Boxed inside the page container like the Stays chapter cards, rather than bleeding edge-to-edge. */
+.seasons { position: relative; isolation: isolate; min-height: clamp(560px, 80vh, 760px); display: flex; background: var(--ink); max-width: var(--max); margin-inline: auto; }
 /* Same torn-paper deckle edge used on the Journal cards, the Responsible photo and the Stays
    chapter cards, instead of a plain rounded rect. */
 .seasons__media {
@@ -999,10 +1005,6 @@ em { font-style: italic; }
 /* A touch smaller/quieter than the shared --fs-body: on the solid --ink panel (no photo behind
    it to soften it) the same size read heavier than the same copy does elsewhere on the site. */
 .seasons__lead p:last-child { max-width: 36rem; font-size: 0.95rem; color: var(--faint); }
-.seasons__places { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-.seasons__places > div { display: grid; gap: 10px; align-content: start; justify-items: start; padding-top: 18px; border-top: 1px solid var(--hair); }
-.seasons__places .eyebrow { margin: 0; }
-.seasons__places p:not(.eyebrow) { color: var(--faint); font-size: 0.95rem; }
 .seasons__read-more { width: fit-content; margin-top: 2px; }
 .seasons__faq { display: grid; gap: 14px; padding-top: 8px; }
 .seasons__faq > .eyebrow { margin: 0; }
@@ -1231,7 +1233,7 @@ em { font-style: italic; }
    photo section, the empty space this used to leave above/below Journal's centered content
    (to pad it out to one full screen) read as a dead gap right after it — sized to its own
    content instead, same as Offers now is. */
-.journal { display: flex; align-items: center; overflow: hidden; padding-block: calc(var(--header-h) + clamp(24px, 4vh, 48px)) clamp(32px, 5vh, 56px); background: var(--ink); }
+.journal { display: flex; align-items: center; overflow: hidden; padding-block: clamp(24px, 3.5vh, 40px) clamp(32px, 5vh, 56px); background: var(--ink); }
 .journal__inner { display: grid; gap: clamp(20px, 3vh, 32px); }
 .journal__head {
   display: grid;
@@ -1311,9 +1313,11 @@ em { font-style: italic; }
    ========================================================================== */
 .resp {
   display: flex;
-  min-height: max(760px, 100svh);
+  min-height: clamp(560px, 80vh, 760px);
   padding-block: 0;
   background: var(--ink);
+  max-width: var(--max);
+  margin-inline: auto;
 }
 /* next/image's fill mode sizes itself to 100%/inset:0 of its positioned ancestor, which doesn't
    combine correctly with padding on that same element — an inner frame offset with inset
@@ -1351,7 +1355,7 @@ em { font-style: italic; }
    Reviews
    ========================================================================== */
 /* Reviews — light chrome: plain testimonial panel, no photography behind it. */
-.reviews { padding-block: clamp(100px, 12vw, 160px); background: var(--ink); color: var(--ivory); }
+.reviews { padding-block: clamp(48px, 6vw, 88px); background: var(--ink); color: var(--ivory); }
 .reviews__inner { display: grid; justify-items: center; text-align: center; }
 .review { display: grid; justify-items: center; gap: 14px; }
 .review__mark {
@@ -1437,10 +1441,10 @@ em { font-style: italic; }
 /* ==========================================================================
    Plan my stay
    ========================================================================== */
-.plan { overflow: hidden; padding-block: clamp(140px, 18vw, 260px); }
 /* Dark, not cream: this section keeps the original dark-photo treatment (cream text over a
    darkened image) rather than the light theme used elsewhere on this branch — same reasoning as
    .chapter__shade/.journey .backdrop__shade. */
+.plan { overflow: hidden; padding-block: clamp(140px, 18vw, 260px); }
 .plan .backdrop__shade {
   background:
     linear-gradient(0deg, transparent 0%, transparent 82%, rgba(15, 26, 20, 0.97) 100%),
@@ -1477,29 +1481,25 @@ em { font-style: italic; }
 /* ==========================================================================
    Footer
    ========================================================================== */
-/* Light chrome: the footer has no photography behind it, so — unlike the rest of the
-   page — it reads better as a light cream panel with dark ink text. */
-.footer { background: var(--ink); color: rgba(15, 26, 20, 0.6); padding-top: clamp(72px, 9vw, 120px); overflow: hidden; font-size: 0.95rem; }
+/* Dark chrome, not the page's light cream: a distinct closing band rather than blending into
+   whatever light section sits above it — literal hex rather than var(--ink)/var(--ivory)
+   (flipped on this branch), same reasoning as .chapter/.exp/.journey/.resp. */
+.footer { background: #0f1a14; color: rgba(247, 245, 238, 0.6); padding-top: clamp(72px, 9vw, 120px); overflow: hidden; font-size: 0.95rem; }
 .footer__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 40px; margin-bottom: clamp(48px, 6vw, 80px); }
 .footer__brand { display: grid; gap: 18px; align-content: start; }
-/* The brand mark's wordmark is baked into the image as near-white, illegible on this
-   light footer — a small dark chip behind it keeps the lockup on-brand without a new asset. */
-.footer__brand .logo {
-  background: #0f1a14; border-radius: 12px; padding: 14px 20px; width: fit-content;
-}
 .footer__brand .logo__mark { height: 78px; }
 .footer__brand address { font-style: italic; }
-.footer__title { color: var(--ivory); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 18px; }
+.footer__title { color: #f7f5ee; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 18px; }
 .footer__col ul { display: grid; gap: 10px; }
 .footer__col a:hover { color: var(--gold); }
 .footer__giant {
   font-family: var(--font-display); font-weight: 600;
   font-size: 20vw; line-height: 0.78; letter-spacing: 0.04em; margin-right: -0.04em; text-align: center; white-space: nowrap;
-  color: rgba(15, 26, 20, 0.06); margin-top: clamp(48px, 8vw, 120px); user-select: none;
+  color: rgba(247, 245, 238, 0.06); margin-top: clamp(48px, 8vw, 120px); user-select: none;
 }
 .footer__legal {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px;
-  padding-block: 24px max(24px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(15, 26, 20, 0.12);
+  padding-block: 24px max(24px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(247, 245, 238, 0.16);
   font-size: 0.8125rem;
 }
 .footer__legal-links { display: flex; flex-wrap: wrap; gap: 20px; }
@@ -1561,8 +1561,9 @@ em { font-style: italic; }
 @media (max-width: 900px) {
   /* The single-line, fixed-size headings above are sized for desktop; let them wrap
      at their normal responsive size again once the viewport gets too narrow for them. */
-  .journey .h2, .offers .h2, .journal__head .h2, .plan__title {
-    font-size: var(--fs-h2); max-width: 14ch; white-space: normal;
+  .journey .h2, .offers .h2, .journal__head .h2, .plan__title,
+  .exp__title, .dest__head .h2, .resp__title, .map .h2 {
+    font-size: clamp(1.9rem, 4.5vw, 2.6rem); max-width: 14ch; white-space: normal;
   }
   /* The side-by-side split has no room on a phone, so it stacks: photo on top, content below. */
   .resp { flex-direction: column; min-height: 0; }
@@ -1599,7 +1600,7 @@ em { font-style: italic; }
   .offers__seasonal-media { min-height: 220px; }
   .map { padding-block: clamp(56px, 12vw, 100px); }
   .plan { padding-block: clamp(64px, 14vw, 120px); }
-  .stays__title { font-size: var(--fs-h2); }
+  .stays__title { font-size: clamp(1.9rem, 4.5vw, 2.6rem); }
   .stays__sub { max-width: 32ch; white-space: normal; }
   .journey__feature-title, .offers__seasonal-title { font-size: var(--fs-h3); white-space: normal; }
   /* The header doesn't overlap these sections on a phone, so the desktop header-height top padding
@@ -1649,16 +1650,17 @@ em { font-style: italic; }
      offset to --header-h keeps the card below the header while still leaving headroom at the
      bottom. */
   .chapter { position: sticky; top: calc(var(--header-h) + 8px); min-height: min(calc(96svh - var(--header-h) - 8px), 680px); margin-inline: var(--gutter); }
-  /* The desktop shade was deliberately lightened so the photo reads clearly, but on the narrow
-     mobile card the text sits directly over the image with very little width to breathe, so it
-     needs its own minimal readability gradient right behind it. Extra inline padding keeps the
-     copy off the card's rounded edge instead of inheriting the page's slim 16px mobile gutter. */
+  /* On the narrow mobile card the text sits directly over the image with very little width to
+     breathe, so it needs its own minimal readability gradient right behind it, on top of
+     .chapter__shade's own wash. Extra inline padding keeps the copy off the card's rounded edge
+     instead of inheriting the page's slim 16px mobile gutter. Dark, not cream: same reasoning as
+     .chapter__shade above — this card keeps the original dark-photo treatment. */
   .chapter__body {
     /* Less top padding than before: the ghost row above .chapter__main already adds its own
        height and margin-bottom, so the old 48px on top of that was spending height twice over,
        pushing the total content closer to overflowing the card's fixed height. */
     padding-bottom: 40px; padding-top: 24px; padding-inline: 28px;
-    background: linear-gradient(to top, rgba(247, 245, 238, 0.85) 0%, rgba(247, 245, 238, 0.55) 60%, transparent 100%);
+    background: linear-gradient(to top, rgba(15, 26, 20, 0.85) 0%, rgba(15, 26, 20, 0.55) 60%, transparent 100%);
   }
   /* Each dwell adds to the Stays section's total scroll length three times over (once per
      resort) — the desktop value held a resort on screen for a while before the next slid over
@@ -1673,7 +1675,7 @@ em { font-style: italic; }
 
   .moments-book { width: 94vw; height: auto; min-height: 0; aspect-ratio: 8 / 5; }
 
-  .seasons__panel, .seasons__places { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .seasons__panel { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   /* Below 900px there's no room for a side-by-side split, so stack the photo above the copy
      instead; the copy keeps its solid --ink background rather than overlaying the photo. The
      header-height offset on the body's top padding was only needed when it sat behind the fixed
@@ -1701,7 +1703,7 @@ em { font-style: italic; }
 @media (max-width: 640px) {
   .hide-sm { display: none; }
   .hero { padding-top: calc(var(--header-h) + 40px); min-height: 100svh; }
-  .hero__title { font-size: clamp(3.1rem, 15vw, 4.5rem); }
+  .hero__title { font-size: clamp(2.6rem, 12vw, 3.6rem); }
   .hero__line:nth-child(2) > span { padding-left: 0; }
   .hero__ctas .text-link { display: none; }
   .booking { grid-template-columns: 1fr 1fr; border-radius: 16px; }
@@ -1711,7 +1713,7 @@ em { font-style: italic; }
   .booking__note { padding: 10px 6px 2px; }
   .footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 20px; }
   .map__pin text { font-size: 24px; }
-  .moments__title { max-width: 16ch; font-size: clamp(2.25rem, 10vw, 2.65rem); line-height: 1.08; }
+  .moments__title { max-width: 16ch; font-size: clamp(1.9rem, 8vw, 2.3rem); line-height: 1.08; }
   .moments { padding-inline: 10px; }
   .moments { padding-top: calc(var(--header-h) + 36px); }
   .moments-book { width: calc(100vw - 20px); height: auto; min-height: 0; aspect-ratio: 4 / 5; max-width: 480px; }
@@ -2031,7 +2033,7 @@ main > section {
   .resp__content > .eyebrow,
   .reviews__inner > .eyebrow,
   .plan__grid > div > .eyebrow { letter-spacing: 0.035em; }
-  .reviews__story-title { font-size: clamp(2.25rem, 10vw, 3rem); max-width: 12ch; }
+  .reviews__story-title { font-size: clamp(1.9rem, 8vw, 2.4rem); max-width: 12ch; }
 }
 
 /* Very small phones (e.g. 320–360 px) */
@@ -2039,10 +2041,10 @@ main > section {
   :root { --gutter: 16px; }
   .logo__mark { height: 34px; }
   .site-header__actions .btn { padding: 0 16px; }
-  .hero__title { font-size: 2.9rem; }
+  .hero__title { font-size: 2.5rem; }
   .booking__field input, .booking__field select { font-size: 0.95rem; }
-  .chapter__name { font-size: 2.6rem; }
-  .exp__title { font-size: 2.3rem; }
+  .chapter__name { font-size: 2.1rem; }
+  .exp__title { font-size: 2rem; }
 }
 
 /* Phones held sideways and other short screens: let full-screen sections grow with their content */

@@ -123,7 +123,7 @@ export default function Header() {
           </nav>
 
           <div className="site-header__actions">
-            <a href="#plan" className="text-link site-header__enquire">
+            <a href="#book" className="text-link site-header__enquire">
               Enquire
             </a>
             <a href="#book" className="btn btn--gold btn--sm">
@@ -175,7 +175,7 @@ export default function Header() {
               <ul>
                 {byTrip.map((l) => (
                   <li key={l}>
-                    <a href="#plan" onClick={closeAll}>{l}</a>
+                    <a href="#book" onClick={closeAll}>{l}</a>
                   </li>
                 ))}
               </ul>
@@ -218,7 +218,7 @@ export default function Header() {
           </ul>
         </nav>
         <div className="mobile-menu__foot">
-          <a href="#plan" onClick={closeAll}>WhatsApp {site.whatsapp}</a>
+          <a href="#book" onClick={closeAll}>WhatsApp {site.whatsapp}</a>
           <span>{site.phone}</span>
         </div>
       </div>

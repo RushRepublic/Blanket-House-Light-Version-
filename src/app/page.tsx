@@ -15,7 +15,6 @@ import Offers from "@/components/sections/Offers";
 import Journal from "@/components/sections/Journal";
 import Responsible from "@/components/sections/Responsible";
 import Reviews from "@/components/sections/Reviews";
-import Plan from "@/components/sections/Plan";
 import Footer from "@/components/sections/Footer";
 
 // The homepage is fully pre-rendered on the server: every heading, paragraph, link and image
@@ -37,7 +36,6 @@ export default function Home() {
         <Responsible />
         <Reviews />
         <Journal />
-        <Plan />
       </main>
       <Footer />
 

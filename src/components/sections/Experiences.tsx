@@ -16,8 +16,7 @@ export default function Experiences() {
             Things to do <em>at Blanket</em>
           </h2>
           <p className="exp__lede">
-            From nature walks and wildlife tours to Ayurveda, cooking demonstrations and cultural activities — here is
-            what you can do during your stay.
+            Nature walks, wildlife tours, Ayurveda, cooking demonstrations and cultural activities.
           </p>
           <a href="#experiences" className="text-link text-link--light">
             View all experiences

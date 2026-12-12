@@ -19,12 +19,8 @@ export default function Intro() {
         </h2>
         <div className="intro__copy">
           <p className="intro__lede">
-            Blanket Hotels &amp; Resorts operates three boutique properties in Munnar and Thekkady, Kerala — each set
-            directly within forest, riverside or tea-plantation landscapes.
-          </p>
-          <p>
-            Every resort offers nature-based experiences, Ayurveda and wellness treatments, locally sourced dining and
-            guided activities, while staying close to Kerala&apos;s forests, rivers and hill country.
+            Three boutique properties in Munnar and Thekkady, each set directly within forest, riverside or
+            tea-plantation landscapes.
           </p>
           <a href="#stays" className="text-link text-link--light">View our resorts</a>
         </div>

@@ -15,7 +15,7 @@ export default function Journeys() {
           </h2>
           <p className="journey__intro" data-fade>
             Blanket Riverside and Blanket Hotel &amp; Spa are in Munnar; Blanket Days Resort &amp; Spa is in Thekkady, a
-            scenic drive south through tea estates and spice plantations. Many guests combine a stay at both.
+            scenic drive south through tea estates and spice plantations.
           </p>
           <p className="journey__feature" data-fade>
             <span className="eyebrow eyebrow--gold">Featured route</span>
@@ -24,8 +24,8 @@ export default function Journeys() {
             </span>
           </p>
           <div className="journey__ctas" data-fade>
-            <a href="#plan" className="btn btn--gold">Follow this journey</a>
-            <a href="#plan" className="text-link text-link--light">Shape my own</a>
+            <a href="#book" className="btn btn--gold">Follow this journey</a>
+            <a href="#book" className="text-link text-link--light">Shape my own</a>
           </div>
         </header>
 
