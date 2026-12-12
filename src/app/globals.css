@@ -1565,8 +1565,9 @@ em { font-style: italic; }
   .exp__title, .dest__head .h2, .resp__title, .map .h2 {
     font-size: clamp(1.9rem, 4.5vw, 2.6rem); max-width: 14ch; white-space: normal;
   }
-  /* The side-by-side split has no room on a phone, so it stacks: photo on top, content below. */
-  .resp { flex-direction: column; min-height: 0; }
+  /* Hidden on mobile: this section's content is non-essential on a phone and the stacked photo +
+     stats panel added a lot of extra scrolling for little payoff at this width. */
+  .resp { display: none; }
   .resp__media { flex: none; height: 56vh; min-height: 360px; max-height: 620px; }
   .resp__media-frame { inset: 16px var(--gutter); }
   .resp__body { padding-block: clamp(48px, 10vw, 80px); }
@@ -1587,15 +1588,17 @@ em { font-style: italic; }
   .intro { min-height: 0; }
   .journey { min-height: 0; }
   .offers { padding-block: clamp(64px, 12vw, 120px); }
-  /* Same horizontal, one-card-peek carousel as Journal/Experiences/Reviews, rather than three
-     full-width cards stacked one after another. */
+  /* A horizontal scrolling strip rather than three full-width cards stacked one after another —
+     full-width within the same left/right gutter as the rest of the page, not a peek carousel,
+     so the card edges line up with the heading above instead of being cut off mid-card. */
   .offers__grid {
-    display: flex; align-items: stretch; grid-template-columns: unset; gap: 14px; max-width: none;
+    display: flex; align-items: stretch; grid-template-columns: unset; gap: var(--gutter); max-width: none;
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    width: calc(100% + var(--gutter) * 2);
     margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
   }
   .offers__grid::-webkit-scrollbar { display: none; }
-  .offer-card { flex: 0 0 78vw; scroll-snap-align: start; }
+  .offer-card { flex: 0 0 100%; scroll-snap-align: start; }
   .offers__seasonal { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
   .offers__seasonal-media { min-height: 220px; }
   .map { padding-block: clamp(56px, 12vw, 100px); }
@@ -1686,10 +1689,16 @@ em { font-style: italic; }
     gap: 48px; padding: 32px var(--gutter) clamp(40px, 8vw, 64px);
   }
 
-  /* Below 900px there's no room for 2-3 cards side by side, so it becomes a single-card-peek
-     scrolling strip, the same pattern used for the Journal and Experiences cards. */
-  .review-carousel__track { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
-  .review-carousel__card { flex: 0 0 82vw; max-width: none; }
+  /* Below 900px there's no room for 2-3 cards side by side, so it becomes a single-card
+     scrolling strip — full-width within the same left/right gutter as the rest of the page,
+     not a Journal/Experiences-style peek, since a card this text-heavy reads better without a
+     sliver of the next one cut off at the edge. */
+  .review-carousel__track {
+    gap: var(--gutter);
+    width: calc(100% + var(--gutter) * 2);
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .review-carousel__card { flex: 0 0 100%; max-width: none; }
 
   .journey__grid, .map__grid, .plan__grid { grid-template-columns: minmax(0, 1fr); }
   .journey { padding-block: 104px 80px; }
