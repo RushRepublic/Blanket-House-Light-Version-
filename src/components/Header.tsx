@@ -127,7 +127,7 @@ export default function Header() {
               Enquire
             </a>
             <a href="#book" className="btn btn--gold btn--sm">
-              Begin<span className="hide-sm">&nbsp;your stay</span>
+              Begin&nbsp;<span className="hide-sm">your stay</span>
             </a>
           </div>
         </div>

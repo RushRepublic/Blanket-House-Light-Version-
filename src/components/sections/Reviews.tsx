@@ -21,6 +21,16 @@ const reviews = [
     by: "Guest feedback",
     source: "Source to be verified",
   },
+  // Dummy placeholder — swap for a real guest quote once one is confirmed.
+  {
+    lead: "Peaceful, beautifully designed, and the staff went above and beyond.",
+    body: [
+      "Waking up to the tea gardens every morning was unforgettable. The staff anticipated everything, from the right time for a sunrise trek to the best chair for watching the mist roll in.",
+    ],
+    rating: 5,
+    by: "Dummy review",
+    source: "Placeholder content",
+  },
   // Placeholder reviews below — swap in real guest quotes once they're confirmed.
   {
     lead: "[Review headline goes here]",
@@ -60,7 +70,7 @@ const reviews = [
   },
 ];
 
-const publishedReviews = reviews.slice(0, 2);
+const publishedReviews = reviews.slice(0, 3);
 
 export default function Reviews() {
   return (

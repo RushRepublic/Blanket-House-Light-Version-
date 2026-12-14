@@ -9,7 +9,6 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, EASE } from "@/lib/gsap";
   data-split      heading rises line by line
   data-fade       block fades up
   data-parallax   background photo drifts at a different speed (value = strength)
-  data-read       words brighten as the statement is scrolled past
   data-lands      forest → river → hills sequence (pinned)
   data-route      journey line draws itself
   data-map        map contours, route and pins draw in
@@ -31,9 +30,8 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, EASE } from "@/lib/gsap";
               block. The absence of extra motion *is* the register: these chapters pause to
               speak plainly.
 
-  A map pin "dropping" (back.out) and the chapter-boundary veil (a flat scrub, no easing) are
-  the two intentional exceptions — a distinct physical gesture and a pure scroll-position effect,
-  neither of which belongs to the arrival/discovery/practical scale above.
+  A map pin "dropping" (back.out) is an intentional exception — a distinct physical gesture that
+  doesn't belong to the arrival/discovery/practical scale above.
 */
 export default function ScrollEffects() {
   useGSAP(() => {
@@ -123,36 +121,30 @@ export default function ScrollEffects() {
           .to(".hero__shade", { opacity: 0.9, ease: "none" }, 0)
           .to(".hero__content", { yPercent: -25, autoAlpha: 0, ease: "none" }, 0);
 
-        /* ---------- [arrival] Intro: pinned; the statement is fully legible by the time the section
-           arrives, then brightens its last touch while pinned ---------- */
-        const words = gsap.utils.toArray<HTMLElement>(".intro .read-w");
-        if (desktop) {
-          // Finishes brightening the words while the section is still scrolling into place,
-          // well before the pin below engages — so the heading is never stuck half-dim on arrival.
-          gsap.fromTo(words, { opacity: 0.45 }, {
-            opacity: 1,
-            stagger: 0.03,
-            ease: "none",
-            scrollTrigger: { trigger: ".intro", start: "top 95%", end: "top 55%", scrub: true },
+        /* ---------- [arrival] Intro: the statement types itself in word by word at hand-placed
+           angles, like it's being set on the page; the snapshots land one at a time just after,
+           each dropping in at its own tilt as if just pinned to the journal page. */
+        const words = gsap.utils.toArray<HTMLElement>(".intro .word-w");
+        gsap.from(words, {
+          autoAlpha: 0,
+          y: 16,
+          rotate: (i) => (i % 2 === 0 ? -6 : 6),
+          duration: 0.6,
+          stagger: 0.05,
+          ease: "back.out(1.7)",
+          scrollTrigger: { trigger: ".intro__statement", start: "top 85%", once: true },
+        });
+        gsap.utils.toArray<HTMLElement>(".intro__snap").forEach((snap, i) => {
+          gsap.from(snap, {
+            autoAlpha: 0,
+            y: 60,
+            rotate: 0,
+            duration: 0.9,
+            delay: i * 0.18,
+            ease: "back.out(1.6)",
+            scrollTrigger: { trigger: ".intro__scrapbook", start: "top 82%", once: true },
           });
-          gsap
-            .timeline({
-              // anticipatePin: without it there's a one-tick gap between the scroll crossing "top
-              // top" and the browser actually applying position: fixed — in that gap the pin-spacer
-              // (no background of its own) can flash the page's cream body color through, right at
-              // this section seam, regardless of scroll speed.
-              scrollTrigger: { trigger: ".intro", start: "top top", end: "+=55%", pin: true, scrub: true, anticipatePin: 1 },
-            })
-            .fromTo(".intro .backdrop__img", { scale: 1.3 }, { scale: 1, ease: "none", duration: 1 }, 0)
-            .from(".intro__copy", { y: 40, autoAlpha: 0, ease: "power2.out", duration: 0.35 }, 0.08);
-        } else {
-          gsap.fromTo(words, { opacity: 0.14 }, {
-            opacity: 1,
-            stagger: 0.1,
-            ease: "none",
-            scrollTrigger: { trigger: ".intro__statement", start: "top 80%", end: "bottom 45%", scrub: true },
-          });
-        }
+        });
 
         /* ---------- [arrival] Landscapes: a window opens, then forest → river → hills ---------- */
         const lands = document.querySelector<HTMLElement>("[data-lands]");
@@ -325,24 +317,6 @@ export default function ScrollEffects() {
             .from(map.querySelectorAll(".map__pin"), { y: -30, autoAlpha: 0, duration: 0.9, stagger: 0.18, ease: "back.out(2)" }, 1.6);
         }
 
-
-        /* ---------- Chapter-boundary veil: a brief, subtle darkening as the page turns from one
-           chapter to the next — only at the handful of boundaries that most deserve to feel like
-           a chapter closing (Hero→Intro, the end of Stays, Reviews→Plan), not at every section
-           seam. Driven by scrub against the next section's own entrance, so it's exactly as long
-           as that stretch of scroll and never drifts out of sync with it. */
-        const veil = document.querySelector<HTMLElement>(".chapter-veil");
-        if (veil) {
-          const chapterBoundary = (trigger: string) => {
-            if (!document.querySelector(trigger)) return;
-            gsap
-              .timeline({ scrollTrigger: { trigger, start: "top 85%", end: "top 40%", scrub: true } })
-              .to(veil, { opacity: 0.22, ease: "none", duration: 1 }, 0)
-              .to(veil, { opacity: 0, ease: "none", duration: 1 }, 1);
-          };
-          ["#intro", "#destinations", "#plan"].forEach(chapterBoundary);
-        }
-
         return () => {
           lands?.classList.remove("lands--anim");
           document.querySelector("[data-road]")?.classList.remove("is-live");
@@ -371,5 +345,5 @@ export default function ScrollEffects() {
     };
   });
 
-  return <div className="chapter-veil" aria-hidden="true" />;
+  return null;
 }
