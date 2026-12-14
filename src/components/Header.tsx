@@ -180,7 +180,7 @@ export default function Header() {
                 ))}
               </ul>
             </div>
-            <a href="#journeys" className="mega__feature" onClick={closeAll}>
+            <a href="#stays" className="mega__feature" onClick={closeAll}>
               <span className="mega__photos">
                 {stays.map((s, i) => (
                   <Image

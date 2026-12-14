@@ -10,8 +10,6 @@ import Experiences from "@/components/sections/Experiences";
 import Stays from "@/components/sections/Stays";
 import Moments from "@/components/sections/Moments";
 import Destinations from "@/components/sections/Destinations";
-import Journeys from "@/components/sections/Journeys";
-import Offers from "@/components/sections/Offers";
 import Journal from "@/components/sections/Journal";
 import Responsible from "@/components/sections/Responsible";
 import Reviews from "@/components/sections/Reviews";
@@ -30,9 +28,7 @@ export default function Home() {
         <Stays />
         <Experiences />
         <Moments />
-        <Journeys />
         <Destinations />
-        <Offers />
         <Responsible />
         <Reviews />
         <Journal />

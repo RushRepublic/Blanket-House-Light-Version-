@@ -686,6 +686,12 @@ em { font-style: italic; }
 }
 .exp-card::after { display: none; }
 
+/* The leading/trailing clone cards only exist to make the mobile swipe row loop; desktop's
+   hover-grow row has no concept of looping and must keep its real card count. */
+@media (min-width: 901px) {
+  .exp-card[data-clone] { display: none; }
+}
+
 /* Desktop: only react when the cursor is on a card (not in the gaps between them) */
 @media (hover: hover) and (min-width: 901px) {
   .exp__cards:has(.exp-card:hover, .exp-card:focus-within) .exp-card { flex-grow: var(--rest-share); }
@@ -1323,7 +1329,9 @@ em { font-style: italic; }
    combine correctly with padding on that same element — an inner frame offset with inset
    (rather than padding) is what actually produces the gap, and gives the rounded corners
    something to clip against. */
-.resp__media { position: relative; flex: 1 1 46%; }
+/* Same 50/50 split as the Seasons section above it, with the photo on the right instead of
+   the left — `order` flips the visual side without touching the DOM/markup order. */
+.resp__media { position: relative; flex: 1 1 50%; order: 1; }
 /* Same torn-paper deckle edge as the Journal story cards, rather than a plain rounded rect. */
 .resp__media-frame {
   position: absolute;
@@ -1334,7 +1342,7 @@ em { font-style: italic; }
   filter: drop-shadow(0 0 1.5px #d8b273);
 }
 .resp__media-frame img { object-fit: cover; }
-.resp__body { flex: 1 1 54%; display: flex; align-items: center; }
+.resp__body { flex: 1 1 50%; order: 0; display: flex; align-items: center; }
 .resp__content { width: 100%; max-width: 46rem; padding-inline: clamp(32px, 6vw, 96px); }
 /* .btn--line-light is tuned for sitting on photography; this panel is solid --ink (now light),
    so the light border/text it relies on there would vanish against it. */
@@ -1565,12 +1573,12 @@ em { font-style: italic; }
   .exp__title, .dest__head .h2, .resp__title, .map .h2 {
     font-size: clamp(1.9rem, 4.5vw, 2.6rem); max-width: 14ch; white-space: normal;
   }
-  /* Hidden on mobile: this section's content is non-essential on a phone and the stacked photo +
-     stats panel added a lot of extra scrolling for little payoff at this width. */
-  .resp { display: none; }
-  .resp__media { flex: none; height: 56vh; min-height: 360px; max-height: 620px; }
+  /* Stacked single column again below 900px; the desktop `order` swap that puts the photo on the
+     right only makes sense in a side-by-side row, so it's reset here back to photo-above-copy. */
+  .resp { flex-direction: column; min-height: 0; }
+  .resp__media { flex: none; height: 56vh; min-height: 360px; max-height: 620px; order: 0; }
   .resp__media-frame { inset: 16px var(--gutter); }
-  .resp__body { padding-block: clamp(48px, 10vw, 80px); }
+  .resp__body { padding-block: clamp(20px, 4vw, 32px) clamp(48px, 10vw, 80px); order: 1; }
   .resp__content { padding-inline: var(--gutter); max-width: none; }
   /* Three stacked stat cards read as a lot of extra scrolling on a phone — the same horizontal,
      one-card-peek carousel pattern used for Journal/Experiences/Reviews instead. */
@@ -1662,7 +1670,7 @@ em { font-style: italic; }
     /* Less top padding than before: the ghost row above .chapter__main already adds its own
        height and margin-bottom, so the old 48px on top of that was spending height twice over,
        pushing the total content closer to overflowing the card's fixed height. */
-    padding-bottom: 40px; padding-top: 24px; padding-inline: 28px;
+    padding-bottom: 40px; padding-top: 24px; padding-inline: 18px;
     background: linear-gradient(to top, rgba(15, 26, 20, 0.85) 0%, rgba(15, 26, 20, 0.55) 60%, transparent 100%);
   }
   /* Each dwell adds to the Stays section's total scroll length three times over (once per
@@ -1675,19 +1683,34 @@ em { font-style: italic; }
   .chapter__rooms li { padding: 6px 12px; font-size: 0.75rem; }
   .chapter__ctas { margin-top: 18px; gap: 14px 24px; }
   .chapter__ghost-row { height: clamp(44px, 11vw, 90px); margin-bottom: clamp(6px, 1.5vw, 14px); }
+  /* Only the eyebrow moves up to sit right under the ghost word — the resort name, line, room
+     list and CTA stay bottom-anchored exactly as before. .chapter__main is flattened (display:
+     contents) so the eyebrow becomes a direct flex item of .chapter__body, free to sit right
+     after .chapter__ghost-row instead of travelling with the rest of the block; the margin-top:
+     auto that used to live on .chapter__main moves onto .chapter__name, the next item, so the
+     same flexible gap still pushes everything from the resort name down to the bottom. */
+  .chapter__main { display: contents; }
+  .chapter__main > .eyebrow { text-align: right; }
+  .chapter__name { margin-top: auto; }
 
   .moments-book { width: 94vw; height: auto; min-height: 0; aspect-ratio: 8 / 5; }
 
   .seasons__panel { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  /* Below 900px there's no room for a side-by-side split, so stack the photo above the copy
-     instead; the copy keeps its solid --ink background rather than overlaying the photo. The
-     header-height offset on the body's top padding was only needed when it sat behind the fixed
-     header, overlapping the photo — stacked in normal flow below the photo it just left a big gap. */
-  .seasons { flex-direction: column; min-height: 0; }
-  .seasons__media { flex: none; height: 42vh; min-height: 260px; }
-  .seasons__body {
-    gap: 48px; padding: 32px var(--gutter) clamp(40px, 8vw, 64px);
+  /* Below 900px there's no room for a side-by-side split: the heading goes above the photo, the
+     month tabs and copy below it. .seasons__body and .seasons__top are flattened (display:
+     contents) so their children — the heading, the tabs, the panel — become direct flex items of
+     .seasons alongside the photo, and can be reordered independently; the gutter and block
+     padding that .seasons__body used to carry move up onto .seasons itself since its own box no
+     longer exists to carry them. The header-height offset on the body's top padding was only
+     needed when it sat behind the fixed header, overlapping the photo — stacked in normal flow it
+     just left a big gap. */
+  .seasons {
+    flex-direction: column; min-height: 0; gap: 24px;
+    padding: 32px var(--gutter) clamp(40px, 8vw, 64px);
   }
+  .seasons__media { flex: none; height: 42vh; min-height: 260px; margin: 0; }
+  .seasons__body, .seasons__top { display: contents; }
+  .dest__head { order: -1; }
 
   /* Below 900px there's no room for 2-3 cards side by side, so it becomes a single-card
      scrolling strip — full-width within the same left/right gutter as the rest of the page,

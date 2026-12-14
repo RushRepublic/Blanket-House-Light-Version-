@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { PageFlip } from "page-flip";
 import { moments } from "@/content/site";
 
@@ -112,7 +113,14 @@ export default function Moments() {
 
   useEffect(() => {
     if (lightboxIndex === null) return;
-    const previousOverflow = document.body.style.overflow;
+    // `overflow: hidden` alone doesn't stop touch-driven scrolling on iOS Safari — pinning the
+    // body in place with its scroll position preserved (and restored on close) is the reliable
+    // fix on mobile as well as desktop.
+    const scrollY = window.scrollY;
+    const { position, top, width, overflow } = document.body.style;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = "100%";
     document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setLightboxIndex(null);
@@ -121,7 +129,11 @@ export default function Moments() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.position = position;
+      document.body.style.top = top;
+      document.body.style.width = width;
+      document.body.style.overflow = overflow;
+      window.scrollTo(0, scrollY);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [galleryItems.length, lightboxIndex]);
@@ -195,7 +207,11 @@ export default function Moments() {
       </div>
       <p className="moments-book__hint">Drag a page corner to turn · Click a photograph to enlarge</p>
 
-      {lightboxIndex !== null && (
+      {lightboxIndex !== null && createPortal(
+        // Rendered via a portal straight onto <body>: .moments has `overflow: hidden` and
+        // `isolation: isolate` for its own scroll effects, which would otherwise clip this
+        // fixed-position overlay to the section's box and trap it (and its stacking order)
+        // below the fixed header instead of covering the whole viewport.
         <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" onMouseDown={(event) => { if (event.target === event.currentTarget) setLightboxIndex(null); }}>
           <button type="button" className="gallery-lightbox__close" onClick={() => setLightboxIndex(null)} aria-label="Close image viewer">×</button>
           <button type="button" className="gallery-lightbox__nav gallery-lightbox__nav--prev" onClick={() => setLightboxIndex((lightboxIndex - 1 + galleryItems.length) % galleryItems.length)} aria-label="Previous image">←</button>
@@ -209,7 +225,8 @@ export default function Moments() {
             </figcaption>
           </figure>
           <button type="button" className="gallery-lightbox__nav gallery-lightbox__nav--next" onClick={() => setLightboxIndex((lightboxIndex + 1) % galleryItems.length)} aria-label="Next image">→</button>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

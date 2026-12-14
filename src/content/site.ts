@@ -20,7 +20,6 @@ export const site = {
 export const nav = [
   { label: "Our Resorts", href: "#stays", mega: true },
   { label: "Experiences", href: "#experiences" },
-  { label: "Getting Here", href: "#journeys" },
   { label: "Seasons", href: "#destinations" },
   { label: "Journal", href: "#journal" },
 ];
