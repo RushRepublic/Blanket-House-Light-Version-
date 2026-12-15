@@ -579,7 +579,9 @@ em { font-style: italic; }
 .exp {
   position: relative; z-index: 1; overflow: hidden; isolation: isolate;
   padding-top: calc(var(--header-h) + clamp(12px, 2vh, 28px));
-  padding-bottom: 0;
+  /* Matches the gap the other section boundaries get from their own top/bottom padding — this
+     section's cards used to butt straight up against Moments with none of their own. */
+  padding-bottom: clamp(60px, 8vw, 115px);
   background: #f7f5ee;
 }
 /* The colour-wash veil below tints the solid ivory ground, which otherwise cuts off as a hard
@@ -726,7 +728,7 @@ em { font-style: italic; }
   color: var(--ivory); text-decoration: none;
 }
 .stays__picker-icon {
-  position: relative; display: block; width: clamp(64px, 7vw, 88px); aspect-ratio: 1;
+  position: relative; display: block; width: clamp(76px, 8.5vw, 108px); aspect-ratio: 1;
   border-radius: 50%; overflow: hidden;
   box-shadow: 0 0 0 1px var(--hair), 0 18px 34px rgba(0, 0, 0, 0.4);
   transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
@@ -737,7 +739,7 @@ em { font-style: italic; }
   transform: translateY(-4px);
 }
 .stays__picker-label {
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0; text-transform: uppercase; color: var(--faint);
   transition: color 0.3s;
 }
 .stays__picker-item:hover .stays__picker-label,
@@ -867,7 +869,7 @@ em { font-style: italic; }
 .moments {
   position: relative; isolation: isolate; overflow: hidden; outline: none;
   margin-top: -1px;
-  padding: clamp(56px, 5vw, 78px) var(--gutter) clamp(64px, 6vw, 96px);
+  padding: clamp(56px, 5vw, 78px) var(--gutter) clamp(56px, 5vw, 72px);
   background:
     linear-gradient(to bottom, #f7f5ee 0, #f7f5ee 150px, transparent 320px),
     radial-gradient(ellipse at 50% 58%, rgba(183, 139, 79, 0.11), transparent 40%),
@@ -977,7 +979,7 @@ em { font-style: italic; }
 /* ==========================================================================
    Destinations — season guide
    ========================================================================== */
-.dest { background: var(--ink); padding-top: clamp(24px, 3vw, 48px); }
+.dest { background: var(--ink); padding-top: clamp(16px, 2vw, 32px); }
 .dest__head .h2 { font-size: 38px; }
 .seasons__top { display: grid; gap: clamp(14px, 2vw, 24px); }
 /* Split layout: the photo and the copy sit side by side as their own panels, instead of the
@@ -1000,7 +1002,7 @@ em { font-style: italic; }
 .seasons__media img.is-active { opacity: 1; transform: scale(1); }
 .seasons__body {
   flex: 1 1 50%; min-width: 0; background: var(--ink);
-  padding: calc(var(--header-h) + clamp(20px, 3vw, 40px)) clamp(32px, 4.5vw, 72px) clamp(48px, 6vw, 80px);
+  padding: calc(var(--header-h) + clamp(12px, 1.5vw, 24px)) clamp(32px, 4.5vw, 72px) clamp(48px, 6vw, 80px);
   display: flex; flex-direction: column; justify-content: space-between; gap: 56px;
 }
 .months { display: flex; gap: 4px clamp(14px, 2.4vw, 34px); overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
@@ -1744,6 +1746,44 @@ em { font-style: italic; }
   .seasons__media { flex: none; height: 42vh; min-height: 260px; margin: 0; }
   .seasons__body, .seasons__top { display: contents; }
   .dest__head { order: -1; }
+
+  /* These three heading blocks keep their desktop side-by-side-with-media left alignment, but
+     once the media stacks above/below them on a phone, a left-aligned block reads off-centre
+     against the rest of the page's centred mobile section heads (Experiences, Moments, Reviews). */
+  .dest__head,
+  .resp__content,
+  .intro__stage {
+    text-align: center;
+  }
+  .dest__head > .eyebrow,
+  .resp__content > .eyebrow,
+  .intro__stage > .eyebrow {
+    justify-content: center;
+  }
+  .dest__head::before,
+  .resp__content::before,
+  .intro__stage::before {
+    margin-inline: auto;
+  }
+  /* text-align:center only centres inline content — these headings/ledes are block boxes with
+     their own max-width (ch/rem units for a readable line length), so without an auto inline
+     margin they still hug the left edge of the now-centred parent instead of sitting in it.
+     The shared cross-section heading rule further down resets `margin: 0` on these same h2s
+     (its `:is(...)` selector list carries higher specificity than any plain class combination
+     here, via one of its other, unrelated entries), so !important is needed for this override to
+     actually win rather than being silently cancelled out. */
+  .dest__head .h2,
+  .resp__title,
+  .intro__statement,
+  .resp__lede,
+  .intro__lede {
+    margin-inline: auto !important;
+  }
+  .resp__lede::first-letter,
+  .intro__lede::first-letter {
+    float: none;
+    margin: 0;
+  }
 
   /* Below 900px there's no room for 2-3 cards side by side, so it becomes a single-card
      scrolling strip — full-width within the same left/right gutter as the rest of the page,
