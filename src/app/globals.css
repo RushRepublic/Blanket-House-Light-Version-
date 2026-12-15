@@ -522,7 +522,7 @@ em { font-style: italic; }
 .intro__statement .word-w { display: inline-block; }
 /* Three tilted, tape-pinned snapshots scattered beside the statement — a travel-journal page
    instead of one full-bleed photo moment, which the video hero right above already owns. */
-.intro__scrapbook { position: relative; flex: 1 1 42%; min-height: clamp(380px, 42vw, 520px); }
+.intro__scrapbook { position: relative; flex: 1 1 42%; min-height: clamp(460px, 50vw, 640px); }
 .intro__snap {
   position: absolute; margin: 0;
   padding: 14px 14px 44px; background: #fffdf7;
@@ -541,14 +541,13 @@ em { font-style: italic; }
   position: absolute; top: -10px; left: 50%; width: 64px; height: 22px;
   background: rgba(247, 232, 199, 0.75); box-shadow: 0 2px 4px rgba(15, 26, 20, 0.12);
 }
-.intro__snap--1 { top: 0; right: 4%; width: 46%; rotate: -6deg; z-index: 3; }
+.intro__snap--1 { top: 0; right: 2%; width: 52%; rotate: -6deg; z-index: 3; }
 .intro__snap--1 .intro__snap-tape { transform: translateX(-50%) rotate(5deg); }
 .intro__snap--2 {
-  top: 30%; right: 36%; width: 30%; rotate: 8deg; z-index: 2;
+  top: 34%; right: 42%; width: 48%; rotate: 8deg; z-index: 2;
 }
-.intro__snap--2 .intro__snap-photo { aspect-ratio: 3 / 4; }
 .intro__snap--2 .intro__snap-tape { transform: translateX(-50%) rotate(-8deg); }
-.intro__snap--3 { top: 56%; right: 12%; width: 32%; rotate: -3deg; z-index: 1; }
+.intro__snap--3 { top: 62%; right: 6%; width: 50%; rotate: -3deg; z-index: 1; }
 .intro__snap--3 .intro__snap-tape { transform: translateX(-50%) rotate(4deg); }
 
 /* ==========================================================================
@@ -1400,10 +1399,15 @@ em { font-style: italic; }
 .review-carousel { width: 100%; display: grid; justify-items: center; gap: 28px; margin-top: 12px; }
 /* Exactly three cards per row — never more, however many reviews there are — with any extra
    ones scrolled to via the arrows rather than everyone shrinking to cram into view. */
+/* overflow-x: auto forces overflow-y to compute as auto too (not visible), per the CSS Overflow
+   spec's visible->auto promotion when the two axes would otherwise differ — so the cards' own
+   box-shadow (20px offset, 50px blur, ~70px of bleed) needs real padding to land inside the
+   scroll container's clipped box, not just visual spacing. Padding and margin below each grew by
+   the same amount so the net space around the cards stays the same as before. */
 .review-carousel__track {
   width: 100%; display: flex; gap: clamp(18px, 2.2vw, 28px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-  padding: 30px 34px 42px;
-  margin: -26px -34px -34px;
+  padding: 30px 34px 80px;
+  margin: -26px -34px -72px;
   width: calc(100% + 68px);
   scroll-padding-inline: 34px;
 }
@@ -1500,7 +1504,34 @@ em { font-style: italic; }
 /* Dark chrome, not the page's light cream: a distinct closing band rather than blending into
    whatever light section sits above it — literal hex rather than var(--ink)/var(--ivory)
    (flipped on this branch), same reasoning as .chapter/.exp/.journey/.resp. */
-.footer { background: #0f1a14; color: rgba(247, 245, 238, 0.6); padding-top: clamp(72px, 9vw, 120px); overflow: hidden; font-size: 0.95rem; }
+.footer {
+  position: relative;
+  background: linear-gradient(to bottom, #15261b 0%, #0f1a14 45%, #0a120d 100%);
+  color: rgba(247, 245, 238, 0.6);
+  padding-top: clamp(72px, 9vw, 120px);
+  overflow: hidden;
+  font-size: 0.95rem;
+}
+/* Same torn-paper deckle idea as the Stays/Journal/Experiences cards, but used the other way
+   round: a cream strip (matching the light section above) sitting flush against the footer's own
+   top edge, so its rough top is invisible (cream meeting cream) while its rough underside dips
+   raggedly down into the dark footer, reading as the page literally tearing into it. Uses its own
+   wide SVG mask rather than the square /torn-edge.svg those cards share — stretching that one
+   this wide flattened it to a near-straight line, and tiling it instead looked like a repeating
+   comb. This one is drawn at the strip's own proportions, so the roughness reads as organic. */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 52px;
+  background: #f7f5ee;
+  -webkit-mask-image: url("/torn-edge-wide.svg");
+  mask-image: url("/torn-edge-wide.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
 .footer__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 40px; margin-bottom: clamp(48px, 6vw, 80px); }
 .footer__brand { display: grid; gap: 18px; align-content: start; }
 .footer__brand .logo__mark { height: 78px; }
@@ -1637,7 +1668,7 @@ em { font-style: italic; }
      capped-width scrapbook. */
   .intro { --gutter: 20px; }
   .intro__inner { flex-direction: column; align-items: stretch; gap: clamp(32px, 9vw, 48px); }
-  .intro__scrapbook { width: 100%; max-width: 360px; min-height: clamp(260px, 82vw, 340px); margin: 0 auto 0 0; }
+  .intro__scrapbook { width: 100%; max-width: 360px; min-height: clamp(480px, 145vw, 580px); margin: 0 auto 0 0; }
 
   /* Experiences: cards become a swipeable row with their details always shown */
   .exp__cards {

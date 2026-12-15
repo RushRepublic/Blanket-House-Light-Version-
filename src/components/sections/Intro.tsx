@@ -6,7 +6,7 @@ const statement = "A collection of distinctive stays in the Western Ghats.";
 // Scrapbook opener: the statement types itself in word by word at hand-placed angles, with three
 // tilted, tape-pinned snapshots scattered beside it — a travel-journal page, not a photo grid.
 const snaps = [
-  { image: img.introHilltopAerial, caption: "Tea gardens before sunrise" },
+  { image: img.introHilltopAerial, caption: "Breakfast above the falls, Munnar" },
   { image: img.introPepperVine, caption: "Pepper vines, Thekkady" },
   { image: img.introCoffeeBlossom, caption: "Coffee in bloom, Munnar" },
 ];

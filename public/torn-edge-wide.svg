@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="70" viewBox="0 0 1600 70" preserveAspectRatio="none">
+  <filter id="roughWide" x="-2%" y="-10%" width="104%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018 0.07" numOctaves="3" seed="7" result="noise" />
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+  <!-- The rect's top edge sits well above the viewBox (y=-40), so only its roughened BOTTOM edge
+       (at y=70, the canvas's own bottom edge) ever appears — the top of the canvas stays solid
+       fill all the way, giving a clean flush seam above and a torn edge only below. -->
+  <rect x="1" y="-40" width="1598" height="110" fill="#fff" filter="url(#roughWide)" />
+</svg>
