@@ -86,10 +86,10 @@ export default function Experiences() {
         <header className="exp__head">
           <p className="eyebrow eyebrow--gold">Experiences</p>
           <h2 id="exp-title" className="exp__title">
-            Things to do <em>at Blanket</em>
+            From dawn to dusk <em>at Blanket</em>
           </h2>
           <p className="exp__lede">
-            Nature walks, wildlife tours, Ayurveda, cooking demonstrations and cultural activities.
+            Spend your hours exploring soil, spice, forest, and open sky.
           </p>
           <a href="#experiences" className="text-link text-link--light">
             View all experiences

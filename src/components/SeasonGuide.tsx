@@ -47,9 +47,9 @@ export default function SeasonGuide() {
       <div className="seasons__body">
         <div className="seasons__top">
           <header className="dest__head">
-            <p className="eyebrow eyebrow--gold">When to Visit</p>
+            <p className="eyebrow eyebrow--gold">The hills through the year</p>
             <h2 id="dest-title" className="h2" data-split>
-              Best time to visit Munnar &amp; Thekkady
+              A seasonal guide to Munnar &amp; Thekkady
             </h2>
           </header>
 
@@ -77,7 +77,7 @@ export default function SeasonGuide() {
             <p>{season.summary}</p>
           </div>
           <button type="button" className="text-link text-link--light seasons__read-more" onClick={() => setGuideOpen(true)}>
-            Read the full {monthNames[month - 1]} guide
+            Read more about the {monthNames[month - 1]} experience
           </button>
         </div>
       </div>

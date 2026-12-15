@@ -26,10 +26,10 @@ export default function Responsible() {
         <div className="resp__content">
           <p className="eyebrow eyebrow--gold">Responsible Tourism</p>
           <h2 id="resp-title" className="h2 resp__title" data-split>
-            Our commitment to sustainability
+            Looking after our home
           </h2>
           <p className="resp__lede" data-fade>
-            Our stays depend on healthy forests, rivers and communities. Here is how we care for them.
+            Our doors stay open thanks to the trees, waters, and locals nearby. Here is how we care for them.
           </p>
 
           <dl className="resp__stats">
@@ -41,7 +41,7 @@ export default function Responsible() {
             ))}
           </dl>
 
-          <a href="#responsible" className="text-link text-link--light">Read our commitments</a>
+          <a href="#responsible" className="text-link text-link--light">Read more</a>
         </div>
       </div>
     </section>

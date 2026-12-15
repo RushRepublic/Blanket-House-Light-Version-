@@ -1,85 +1,40 @@
 import ReviewsCarousel from "../ReviewsCarousel";
 
-// Only verified reviews go here (name, city, rating and source). Until the guest's name/city and
-// the review's source are confirmed, those two fields stay as clear placeholders.
 const reviews = [
   {
-    lead: "Fantastic experience at this hotel.",
+    lead: "The best balance of forest adventure and calm.",
     body: [
-      "The scenery is stunning, and the service was attentive and helpful. Would recommend to anyone looking to visit Kerala!",
+      "We stayed at Blanket Days expecting a slow-paced family trip and were pleasantly surprised by how much there was to do right on the grounds. Combined with great food and genuinely kind staff, it's a stay we'd happily recommend to family and friends.",
     ],
     rating: 5,
-    by: "Guest feedback",
-    source: "Source to be verified",
+    by: "Rithisha",
   },
   {
-    lead: "Overall, a very pleasant and memorable stay.",
+    lead: "Everything you hope for in a Munnar stay.",
     body: [
-      "A well-deserved 5/5 rating! Highly recommended for anyone looking for a relaxing luxury getaway in Munnar.",
+      "Away from the busy town roads, this hotel feels serene and welcoming from the start. The rooms are cosy and well-designed, and the food is delicious. Blanket Hotel & Spa was definitely a place to genuinely rest, take in the scenery, and let the outside world fade away.",
     ],
     rating: 5,
-    by: "Guest feedback",
-    source: "Source to be verified",
+    by: "Ashraf Mohammed",
   },
-  // Dummy placeholder — swap for a real guest quote once one is confirmed.
   {
-    lead: "Peaceful, beautifully designed, and the staff went above and beyond.",
+    lead: "A completely authentic side of southern India.",
     body: [
-      "Waking up to the tea gardens every morning was unforgettable. The staff anticipated everything, from the right time for a sunrise trek to the best chair for watching the mist roll in.",
+      "We wanted to experience Kerala's forests without sacrificing comfort, and Blanket Days delivered beyond expectations. Our Ayurveda treatment was easily one of the most relaxing afternoons we've had on holiday. Thoughtful activities, wonderful meals, and views you simply never get tired of looking at.",
     ],
     rating: 5,
-    by: "Dummy review",
-    source: "Placeholder content",
-  },
-  // Placeholder reviews below — swap in real guest quotes once they're confirmed.
-  {
-    lead: "[Review headline goes here]",
-    body: [
-      "[Placeholder body copy. Replace with the guest's actual review text once it's confirmed.]",
-    ],
-    rating: 5,
-    by: "[Guest name, city]",
-    source: "[Source]",
-  },
-  {
-    lead: "[Review headline goes here]",
-    body: [
-      "[Placeholder body copy. Replace with the guest's actual review text once it's confirmed.]",
-    ],
-    rating: 5,
-    by: "[Guest name, city]",
-    source: "[Source]",
-  },
-  {
-    lead: "[Review headline goes here]",
-    body: [
-      "[Placeholder body copy. Replace with the guest's actual review text once it's confirmed.]",
-    ],
-    rating: 4,
-    by: "[Guest name, city]",
-    source: "[Source]",
-  },
-  {
-    lead: "[Review headline goes here]",
-    body: [
-      "[Placeholder body copy. Replace with the guest's actual review text once it's confirmed.]",
-    ],
-    rating: 5,
-    by: "[Guest name, city]",
-    source: "[Source]",
+    by: "Melina Rosario",
   },
 ];
-
-const publishedReviews = reviews.slice(0, 3);
 
 export default function Reviews() {
   return (
     <section id="reviews" className="reviews dark" aria-labelledby="reviews-title">
       <div className="wrap reviews__inner">
-        <p className="eyebrow eyebrow--gold">Guest Reviews</p>
-        <h2 id="reviews-title" className="h2 reviews__story-title">What our guests say</h2>
-        <p className="reviews__story-intro">Reviews from guests who have stayed at our resorts.</p>
-        <ReviewsCarousel reviews={publishedReviews} />
+        <p className="eyebrow eyebrow--gold">Traveller Tales</p>
+        <h2 id="reviews-title" className="h2 reviews__story-title">Words from our guests</h2>
+        <p className="reviews__story-intro">Thoughts and experiences from travellers who have stayed with us recently.</p>
+        <ReviewsCarousel reviews={reviews} />
       </div>
     </section>
   );

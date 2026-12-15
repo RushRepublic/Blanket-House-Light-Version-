@@ -18,15 +18,15 @@ export default function Hero() {
           <p className="eyebrow eyebrow--gold hero__eyebrow">Munnar &amp; Thekkady, Kerala</p>
           <h1 className="hero__title">
             <span className="hero__line">
-              <span>Luxury Nature</span>
+              <span>Nature-Led Retreats</span>
             </span>
             <span className="hero__line">
-              <span>Resorts in Kerala</span>
+              <span>in Three Landscapes</span>
             </span>
           </h1>
           <div className="hero__foot">
             <p className="hero__lede">
-              Three boutique resorts set among tea plantations, rainforest and riverside in Munnar and Thekkady.
+              Experience Kerala across our three boutique resorts: in tea mist, by the river, beneath the forest canopy.
             </p>
             <div className="hero__ctas">
               <a href="#stays" className="text-link text-link--light">View all locations</a>

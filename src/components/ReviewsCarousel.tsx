@@ -7,7 +7,6 @@ type Review = {
   body: string[];
   rating: number;
   by: string;
-  source: string;
 };
 
 export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
@@ -46,7 +45,6 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
 
             <figcaption>
               <span className="review__by">{r.by}</span>
-              <span className="review__source">{r.source}</span>
             </figcaption>
           </figure>
         ))}

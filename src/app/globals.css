@@ -799,8 +799,8 @@ em { font-style: italic; }
      which clips its overflow — was the item that gave way, squashing the ghost word until only
      the tops of its letters showed. */
   flex-shrink: 0;
-  position: relative; width: 100%; height: clamp(56px, 16vw, 150px);
-  margin-bottom: clamp(8px, 2vw, 20px); overflow: hidden; pointer-events: none;
+  position: relative; width: 100%; height: clamp(50px, 11vw, 96px);
+  margin-bottom: clamp(0px, 0.4vw, 4px); overflow: hidden; pointer-events: none;
 }
 /* The outlined word and its frosted-glass mask are both plain SVG <text>, drawn at the same x/y
    (set as plain SVG attributes, not CSS — CSS x/y on SVG text is unreliable across browsers; when
@@ -836,7 +836,7 @@ em { font-style: italic; }
    would otherwise live here moves onto .chapter__name, the next item, so the same flexible gap
    still pushes the resort name, line, room list and CTA down to the bottom. */
 .chapter__main { display: contents; }
-.chapter__main > .eyebrow { text-align: right; }
+.chapter__main > .eyebrow { text-align: right; font-size: 1.15rem; }
 .chapter__name {
   margin-top: auto;
   font-family: var(--font-display); font-weight: 500;
@@ -926,7 +926,16 @@ em { font-style: italic; }
   opacity: 0.5;
 }
 .moments-book__photo { position: relative; min-height: 0; overflow: hidden; margin: 0; background: #17241c; cursor: zoom-in; }
-.moments-book__photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(239, 221, 183, 0.24), inset 0 -72px 70px -34px rgba(2, 8, 5, 0.88); }
+/* A taller, stronger bottom scrim than a soft box-shadow alone can give — needed so the caption
+   stays readable even over bright photos (pale grass, sky), not just the darker ones. */
+.moments-book__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(239, 221, 183, 0.24);
+  background: linear-gradient(to top, rgba(2, 8, 5, 0.92) 0%, rgba(2, 8, 5, 0.72) 14%, rgba(2, 8, 5, 0.32) 32%, transparent 52%);
+}
 .moments-book__image { object-fit: cover; transition: transform 1.2s var(--ease); }
 .moments-book__photo:hover .moments-book__image { transform: scale(1.035); }
 .moments-book__photo figcaption { position: absolute; z-index: 2; left: clamp(12px, 1.8vw, 22px); right: 14px; bottom: 12px; color: rgba(247, 245, 238, 0.9); font-size: clamp(0.65rem, 0.9vw, 0.78rem); line-height: 1.35; letter-spacing: 0.01em; }
@@ -1387,7 +1396,6 @@ em { font-style: italic; }
   font-size: 0.8125rem; letter-spacing: 0.08em; color: rgba(15, 26, 20, 0.62);
 }
 .review__by { color: var(--ivory); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; }
-.review__source { color: rgba(15, 26, 20, 0.56); }
 
 .review-carousel { width: 100%; display: grid; justify-items: center; gap: 28px; margin-top: 12px; }
 /* Exactly three cards per row — never more, however many reviews there are — with any extra

@@ -8,10 +8,10 @@ export default function Stays() {
         <div className="wrap">
           <p className="eyebrow eyebrow--gold">Our Resorts</p>
           <h2 id="stays-title" className="h2 stays__title" data-split>
-            Three resorts in Munnar &amp; Thekkady
+            Choose your corner of Kerala
           </h2>
           <p className="stays__sub" data-fade>
-            Each property has its own rooms, dining and activities. Select a resort below to see details.
+            Luxurious suites, regional kitchens, and terrain-led experiences define our resorts. Select a stay below to explore further.
           </p>
 
           <nav className="stays__picker" aria-label="Jump to a landscape" data-fade>
@@ -82,7 +82,7 @@ export default function Stays() {
                   </div>
                 </dl>
                 <div className="chapter__ctas">
-                  <a href="#book" className="btn btn--gold">Step inside<span className="hide-sm"> {s.short}</span></a>
+                  <a href="#book" className="btn btn--gold">Step inside →</a>
                 </div>
               </div>
             </div>

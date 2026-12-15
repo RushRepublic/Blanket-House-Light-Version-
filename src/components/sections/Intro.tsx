@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { img } from "@/content/images";
 
-const statement = "Nature-led resorts in Kerala's Western Ghats.";
+const statement = "A collection of distinctive stays in the Western Ghats.";
 
 // Scrapbook opener: the statement types itself in word by word at hand-placed angles, with three
 // tilted, tape-pinned snapshots scattered beside it — a travel-journal page, not a photo grid.
@@ -25,10 +25,10 @@ export default function Intro() {
             ))}
           </h2>
           <p className="intro__lede" data-fade>
-            Three boutique properties in Munnar and Thekkady, each set directly within forest, riverside or
-            tea-plantation landscapes.
+            Spanning Munnar and Thekkady, each resort honours the land and its traditions, for travellers
+            seeking wind, water, and wilderness.
           </p>
-          <a href="#stays" className="text-link">View our resorts</a>
+          <a href="#stays" className="text-link">View our getaways</a>
         </div>
 
         <div className="intro__scrapbook" aria-hidden="true">
