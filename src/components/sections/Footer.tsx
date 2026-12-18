@@ -1,7 +1,14 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Logo from "../Logo";
 import { footerColumns, site } from "@/content/site";
 
 export default function Footer() {
+  // Same reasoning as Header's toHome: a bare "#id" href only resolves on the homepage itself.
+  const pathname = usePathname();
+  const toHome = (href: string) => (href.startsWith("#") && pathname !== "/" ? `/${href}` : href);
+
   return (
     <footer className="footer">
       <div className="wrap footer__grid">
@@ -16,7 +23,7 @@ export default function Footer() {
             <ul>
               {col.links.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href}>{l.label}</a>
+                  <a href={toHome(l.href)}>{l.label}</a>
                 </li>
               ))}
             </ul>

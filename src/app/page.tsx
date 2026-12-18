@@ -2,7 +2,6 @@ import Header from "@/components/Header";
 import ScrollEffects from "@/components/ScrollEffects";
 import MistLayer from "@/components/MistLayer";
 import Fireflies from "@/components/Fireflies";
-import FeatherSpellTrail from "@/components/FeatherSpellTrail";
 import StructuredData from "@/components/StructuredData";
 import Hero from "@/components/sections/Hero";
 import Intro from "@/components/sections/Intro";
@@ -37,7 +36,6 @@ export default function Home() {
 
       <MistLayer />
       <Fireflies />
-      <FeatherSpellTrail />
       <ScrollEffects />
     </>
   );

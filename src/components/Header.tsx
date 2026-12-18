@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { lockScroll } from "./SmoothScroll";
 import { nav, site, stays, journey } from "@/content/site";
@@ -10,6 +11,11 @@ const byLandscape = ["Forest and wildlife", "Tea hills and plantations", "River 
 const byTrip = ["Couples", "Families", "Celebrations and weddings", "Long stays"];
 
 export default function Header() {
+  // Lenis's anchor handling only matches a bare "#id" href, so that stays untouched on the
+  // homepage; everywhere else (e.g. a /seasons/january page) the same link needs the leading
+  // "/" or it tries to jump to an id that doesn't exist on the current page.
+  const pathname = usePathname();
+  const toHome = (href: string) => (href.startsWith("#") && pathname !== "/" ? `/${href}` : href);
   const [scrolled, setScrolled] = useState(false);
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -92,7 +98,7 @@ export default function Header() {
             <span />
           </button>
 
-          <a href="#top" className="site-header__logo" aria-label="Blanket Hotels & Resorts, home" onClick={closeAll}>
+          <a href={toHome("#top")} className="site-header__logo" aria-label="Blanket Hotels & Resorts, home" onClick={closeAll}>
             <Logo />
           </a>
 
@@ -113,7 +119,7 @@ export default function Header() {
                   </li>
                 ) : (
                   <li key={item.label}>
-                    <a className="main-nav__link" href={item.href}>
+                    <a className="main-nav__link" href={toHome(item.href)}>
                       {item.label}
                     </a>
                   </li>
@@ -123,10 +129,10 @@ export default function Header() {
           </nav>
 
           <div className="site-header__actions">
-            <a href="#book" className="text-link site-header__enquire">
+            <a href={toHome("#book")} className="text-link site-header__enquire">
               Enquire
             </a>
-            <a href="#book" className="btn btn--gold btn--sm">
+            <a href={toHome("#book")} className="btn btn--gold btn--sm">
               Begin&nbsp;<span className="hide-sm">your stay</span>
             </a>
           </div>
@@ -147,14 +153,14 @@ export default function Header() {
               <ul>
                 {stays.map((s, i) => (
                   <li key={s.slug}>
-                    <a href="#stays" className="mega__stay" onMouseEnter={() => setPreview(i)} onFocus={() => setPreview(i)} onClick={closeAll}>
+                    <a href={toHome("#stays")} className="mega__stay" onMouseEnter={() => setPreview(i)} onFocus={() => setPreview(i)} onClick={closeAll}>
                       <span className="mega__place">{s.location}</span>
                       <span className="mega__name">{s.name}</span>
                     </a>
                   </li>
                 ))}
                 <li>
-                  <a href="#stays" className="text-link" onClick={closeAll}>
+                  <a href={toHome("#stays")} className="text-link" onClick={closeAll}>
                     Explore all stays
                   </a>
                 </li>
@@ -165,7 +171,7 @@ export default function Header() {
               <ul>
                 {byLandscape.map((l) => (
                   <li key={l}>
-                    <a href="#stays" onClick={closeAll}>{l}</a>
+                    <a href={toHome("#stays")} onClick={closeAll}>{l}</a>
                   </li>
                 ))}
               </ul>
@@ -175,12 +181,12 @@ export default function Header() {
               <ul>
                 {byTrip.map((l) => (
                   <li key={l}>
-                    <a href="#book" onClick={closeAll}>{l}</a>
+                    <a href={toHome("#book")} onClick={closeAll}>{l}</a>
                   </li>
                 ))}
               </ul>
             </div>
-            <a href="#stays" className="mega__feature" onClick={closeAll}>
+            <a href={toHome("#stays")} className="mega__feature" onClick={closeAll}>
               <span className="mega__photos">
                 {stays.map((s, i) => (
                   <Image
@@ -210,7 +216,7 @@ export default function Header() {
           <ul className="mobile-menu__list">
             {nav.map((item, i) => (
               <li key={item.label} style={{ transitionDelay: mobileOpen ? `${0.12 + i * 0.05}s` : "0s" }}>
-                <a href={item.href} onClick={closeAll}>
+                <a href={toHome(item.href)} onClick={closeAll}>
                   {item.label}
                 </a>
               </li>
@@ -218,7 +224,7 @@ export default function Header() {
           </ul>
         </nav>
         <div className="mobile-menu__foot">
-          <a href="#book" onClick={closeAll}>WhatsApp {site.whatsapp}</a>
+          <a href={toHome("#book")} onClick={closeAll}>WhatsApp {site.whatsapp}</a>
           <span>{site.phone}</span>
         </div>
       </div>

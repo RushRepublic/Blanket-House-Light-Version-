@@ -1,34 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { createPortal } from "react-dom";
-import { monthFaqs, monthGuideDetails, monthImages, monthNames, seasons } from "@/content/site";
-import { lockScroll } from "./SmoothScroll";
+import Link from "next/link";
+import { monthImages, monthNames, seasons } from "@/content/site";
 
 const seasonFor = (month: number) => seasons.find((s) => s.months.includes(month)) ?? seasons[0];
 
 export default function SeasonGuide() {
   const [month, setMonth] = useState(1);
-  const [guideOpen, setGuideOpen] = useState(false);
-  useEffect(() => {
-    if (!guideOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setGuideOpen(false);
-    };
-    lockScroll(true);
-    window.addEventListener("keydown", closeOnEscape);
-    return () => {
-      lockScroll(false);
-      window.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [guideOpen]);
-
   const season = seasonFor(month);
-  const fullGuide = monthGuideDetails[month - 1];
 
   return (
-    <>
     <div className="seasons">
       <div className="seasons__media" aria-hidden="true">
         {monthImages.map((m, i) => (
@@ -62,7 +45,7 @@ export default function SeasonGuide() {
                 aria-selected={month === i + 1}
                 aria-controls="season-panel"
                 className="months__tab"
-                onClick={() => { setMonth(i + 1); setGuideOpen(false); }}
+                onClick={() => setMonth(i + 1)}
               >
                 {name}
               </button>
@@ -76,96 +59,11 @@ export default function SeasonGuide() {
             <h3 className="seasons__title">{season.title}</h3>
             <p>{season.summary}</p>
           </div>
-          <button type="button" className="text-link text-link--light seasons__read-more" onClick={() => setGuideOpen(true)}>
+          <Link href={`/seasons/${season.id}`} className="text-link text-link--light seasons__read-more">
             Read more about the {monthNames[month - 1]} experience
-          </button>
+          </Link>
         </div>
       </div>
     </div>
-    {guideOpen && createPortal(
-      <div className="season-modal" role="presentation" onMouseDown={() => setGuideOpen(false)}>
-        <section
-          className="season-modal__dialog"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="season-modal-title"
-          data-lenis-prevent
-          onMouseDown={(event) => event.stopPropagation()}
-        >
-          <button type="button" className="season-modal__close" aria-label="Close month guide" onClick={() => setGuideOpen(false)} autoFocus>×</button>
-          <div className="season-modal__hero">
-            <Image src={monthImages[month - 1].image} alt={monthImages[month - 1].alt} fill sizes="(max-width: 700px) 100vw, 760px" placeholder="blur" />
-          </div>
-          <div className="season-modal__content">
-            <p className="eyebrow eyebrow--gold">Munnar in {monthNames[month - 1]} · {season.name}</p>
-            <h2 id="season-modal-title" className="season-modal__title">{season.title}</h2>
-            <p className="season-modal__intro">{season.summary}</p>
-            <div className="season-modal__details">
-              <div>
-                <p className="eyebrow eyebrow--gold">Places and seasonal highlights</p>
-                <p>{season.highlights}</p>
-              </div>
-              <div>
-                <p className="eyebrow eyebrow--gold">What to experience</p>
-                <p>{season.experience}</p>
-              </div>
-            </div>
-            <div className="season-modal__guide-grid">
-              <article>
-                <p className="eyebrow eyebrow--gold">Weather and conditions</p>
-                <p>{fullGuide.weather}</p>
-              </article>
-              <article>
-                <p className="eyebrow eyebrow--gold">Nature and seasonal colour</p>
-                <ul>{fullGuide.nature.map((item) => <li key={item}>{item}</li>)}</ul>
-              </article>
-              <article>
-                <p className="eyebrow eyebrow--gold">Festivals and local culture</p>
-                <ul>{fullGuide.culture.map((item) => <li key={item}>{item}</li>)}</ul>
-              </article>
-              <article>
-                <p className="eyebrow eyebrow--gold">Farms and local produce</p>
-                <ul>{fullGuide.produce.map((item) => <li key={item}>{item}</li>)}</ul>
-              </article>
-              <article>
-                <p className="eyebrow eyebrow--gold">Places to explore</p>
-                <ul>{fullGuide.places.map((item) => <li key={item}>{item}</li>)}</ul>
-              </article>
-              <article>
-                <p className="eyebrow eyebrow--gold">Things to do</p>
-                <ul>{fullGuide.activities.map((item) => <li key={item}>{item}</li>)}</ul>
-              </article>
-            </div>
-            <div className="season-modal__planning">
-              <div>
-                <p className="eyebrow eyebrow--gold">What to wear and carry</p>
-                <p>{fullGuide.planning}</p>
-              </div>
-              <div>
-                <p className="eyebrow eyebrow--gold">Who will enjoy this month?</p>
-                <p>{fullGuide.bestFor}</p>
-              </div>
-            </div>
-            <div className="seasons__faq" aria-labelledby="season-modal-faq-title">
-              <p id="season-modal-faq-title" className="eyebrow eyebrow--gold">Frequently asked questions</p>
-              <div className="seasons__faq-list">
-                {monthFaqs[month - 1].map((faq) => (
-                  <details key={faq.question} className="seasons__faq-item">
-                    <summary>{faq.question}</summary>
-                    <p>{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-            <div className="season-modal__actions">
-              <a href="#stays" className="text-link" onClick={() => setGuideOpen(false)}>Find your Munnar stay</a>
-              <a href="#experiences" className="text-link" onClick={() => setGuideOpen(false)}>Explore experiences</a>
-            </div>
-          </div>
-        </section>
-      </div>,
-      document.body,
-    )}
-    </>
   );
 }

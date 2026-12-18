@@ -8,7 +8,7 @@ const statement = "A collection of distinctive stays in the Western Ghats.";
 const snaps = [
   { image: img.introHilltopAerial, caption: "Breakfast above the falls, Munnar" },
   { image: img.introPepperVine, caption: "Pepper vines, Thekkady" },
-  { image: img.introCoffeeBlossom, caption: "Coffee in bloom, Munnar" },
+  { image: img.seasonMonsoon, caption: "A rainy afternoon, Munnar" },
 ];
 
 export default function Intro() {
