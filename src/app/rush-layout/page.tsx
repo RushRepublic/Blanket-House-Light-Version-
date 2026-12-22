@@ -14,7 +14,7 @@ import Journeys from "@/components/sections/Journeys";
 import Offers from "@/components/sections/Offers";
 import Journal from "@/components/sections/Journal";
 import Responsible from "@/components/sections/Responsible";
-import Reviews from "@/components/sections/Reviews";
+// import Reviews from "@/components/sections/Reviews"; // hidden until the client supplies the review details
 import MapSection from "@/components/sections/MapSection";
 import Plan from "@/components/sections/Plan";
 import Footer from "@/components/sections/Footer";
@@ -39,7 +39,7 @@ export default function RushLayout() {
         <Offers />
         <Journal />
         <Responsible />
-        <Reviews />
+        {/* <Reviews /> hidden until the client supplies the review details */}
         <MapSection />
         <Plan />
       </main>

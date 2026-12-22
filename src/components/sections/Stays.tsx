@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { stays } from "@/content/site";
+import LiveWeather from "../LiveWeather";
 
 export default function Stays() {
   return (
@@ -65,6 +66,7 @@ export default function Stays() {
                 <p className="eyebrow eyebrow--gold">
                   {s.location} · {s.landscape}
                 </p>
+                <LiveWeather location={s.location} />
                 <h3 id={`stay-${s.slug}`} className="chapter__name">
                   {s.name}
                 </h3>

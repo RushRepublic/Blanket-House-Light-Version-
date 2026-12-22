@@ -9,9 +9,10 @@ import Experiences from "@/components/sections/Experiences";
 import Stays from "@/components/sections/Stays";
 import Moments from "@/components/sections/Moments";
 import Destinations from "@/components/sections/Destinations";
+import Attractions from "@/components/sections/Attractions";
 import Journal from "@/components/sections/Journal";
 import Responsible from "@/components/sections/Responsible";
-import Reviews from "@/components/sections/Reviews";
+// import Reviews from "@/components/sections/Reviews"; // hidden until the client supplies the review details
 import Footer from "@/components/sections/Footer";
 
 // The homepage is fully pre-rendered on the server: every heading, paragraph, link and image
@@ -28,8 +29,9 @@ export default function Home() {
         <Experiences />
         <Moments />
         <Destinations />
+        <Attractions />
         <Responsible />
-        <Reviews />
+        {/* <Reviews /> hidden until the client supplies the review details */}
         <Journal />
       </main>
       <Footer />

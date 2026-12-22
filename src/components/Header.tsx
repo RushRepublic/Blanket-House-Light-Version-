@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { lockScroll } from "./SmoothScroll";
 import { nav, site, stays, journey } from "@/content/site";
+import StickyWidget from "./StickyWidget";
 
 const byLandscape = ["Forest and wildlife", "Tea hills and plantations", "River and valley"];
 const byTrip = ["Couples", "Families", "Celebrations and weddings", "Long stays"];
@@ -21,6 +22,7 @@ export default function Header() {
   const [hidden, setHidden] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [staysOpen, setStaysOpen] = useState(false);
   const [preview, setPreview] = useState(0);
   const lastY = useRef(0);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -84,6 +86,7 @@ export default function Header() {
 
   return (
     <>
+      <StickyWidget menuOpen={mobileOpen} onMenu={() => setMobileOpen((o) => !o)} reserveHref={toHome("#book")} />
       <header className={state}>
         <div className="site-header__inner">
           <button
@@ -210,22 +213,54 @@ export default function Header() {
 
       <div className={`mega-scrim ${megaOpen ? "is-open" : ""}`} onClick={() => setMegaOpen(false)} aria-hidden="true" />
 
-      {/* Full-screen mobile menu */}
+      {/* Slide-in menu drawer (opens from the left; the page stays visible behind a dim veil) */}
+      <div className={`menu-scrim ${mobileOpen ? "is-open" : ""}`} onClick={closeAll} aria-hidden="true" />
       <div id="mobile-menu" className={`mobile-menu ${mobileOpen ? "is-open" : ""}`} aria-hidden={!mobileOpen} inert={!mobileOpen}>
-        <nav aria-label="Mobile">
+        <nav aria-label="Menu">
           <ul className="mobile-menu__list">
-            {nav.map((item, i) => (
-              <li key={item.label} style={{ transitionDelay: mobileOpen ? `${0.12 + i * 0.05}s` : "0s" }}>
-                <a href={toHome(item.href)} onClick={closeAll}>
-                  {item.label}
-                </a>
+            {nav.map((item) => (
+              <li key={item.label}>
+                {item.mega ? (
+                  <>
+                    <button
+                      type="button"
+                      className="mobile-menu__row"
+                      aria-expanded={staysOpen}
+                      aria-controls="mobile-menu-stays"
+                      onClick={() => setStaysOpen((o) => !o)}
+                    >
+                      <span>{item.label}</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                    <ul id="mobile-menu-stays" className={`mobile-menu__sub ${staysOpen ? "is-open" : ""}`}>
+                      <li>
+                        <div>
+                          {stays.map((s) => (
+                            <a key={s.slug} href={toHome("#stays")} onClick={closeAll}>
+                              {s.name}
+                              <small>{s.location}</small>
+                            </a>
+                          ))}
+                        </div>
+                      </li>
+                    </ul>
+                  </>
+                ) : (
+                  <a className="mobile-menu__row" href={toHome(item.href)} onClick={closeAll}>
+                    <span>{item.label}</span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>
         </nav>
         <div className="mobile-menu__foot">
-          <a href={toHome("#book")} onClick={closeAll}>WhatsApp {site.whatsapp}</a>
-          <span>{site.phone}</span>
+          <ul className="mobile-menu__social" aria-label="Follow us">
+            <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.8" /></svg></a></li>
+            <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.4-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.4l.6-3.5H14V9.2c0-.5.2-.7.7-.7Z" /></svg></a></li>
+            <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5" /><path d="M10.5 9.5v5l4.2-2.5-4.2-2.5Z" /></svg></a></li>
+            <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.5 9.5v8M6.5 6.2v.1M10.5 17.5v-8M10.5 12.5c0-1.8 1.2-3 2.8-3s2.7 1.1 2.7 3v5" /></svg></a></li>
+          </ul>
         </div>
       </div>
     </>

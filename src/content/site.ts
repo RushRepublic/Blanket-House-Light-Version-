@@ -13,6 +13,8 @@ export const site = {
   whatsapp: "[WhatsApp number]",
   phone: "[Phone number]",
   email: "[Reservations email]",
+  careersEmail: "[Careers email]",
+  careersPhone: "[Careers phone number]",
   address: "[Registered office address]",
   directBenefit: "[direct-booking benefit]",
 };
@@ -22,6 +24,7 @@ export const nav = [
   { label: "Experiences", href: "#experiences" },
   { label: "Destinations", href: "#destinations" },
   { label: "Journal", href: "#journal" },
+  { label: "Careers", href: "/careers" },
 ];
 
 export type Stay = {
@@ -575,6 +578,14 @@ export const journal = [
     thumb: img.journalSeasonsThumb,
     thumbAlt: "Lamp-lit villas above the river weir at dusk in Munnar",
   },
+  {
+    category: "Nature",
+    title: "Walking the forests and shola woods of the Western Ghats",
+    image: img.landForest,
+    alt: "Dense green forest canopy in the Western Ghats",
+    thumb: img.landForest,
+    thumbAlt: "Dense green forest canopy in the Western Ghats",
+  },
 ];
 
 export const commitments = [
@@ -585,10 +596,10 @@ export const commitments = [
 
 export const footerColumns = [
   { title: "Stays", links: stays.map((s) => ({ label: s.short, href: "#stays" })) },
-  { title: "Explore", links: nav.slice(1, 6).map(({ label, href }) => ({ label, href })) },
+  { title: "Explore", links: nav.slice(1, 4).map(({ label, href }) => ({ label, href })) },
   {
     title: "Blanket",
-    links: ["Our story", "Responsible Blanket", "Press", "Careers", "Travel partners", "Contact"].map((label) => ({ label, href: label === "Responsible Blanket" ? "#responsible" : "#book" })),
+    links: ["Our story", "Responsible Blanket", "Press", "Careers", "Travel partners", "Contact"].map((label) => ({ label, href: label === "Responsible Blanket" ? "#responsible" : label === "Careers" ? "/careers" : "#book" })),
   },
   { title: "Follow", links: ["Instagram", "Facebook", "YouTube", "LinkedIn"].map((label) => ({ label, href: "#" })) },
 ];

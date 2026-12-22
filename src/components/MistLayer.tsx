@@ -198,7 +198,7 @@ export default function MistLayer() {
     const SIM = small ? 64 : 128; // air resolution (short side)
     const MIST = small ? 160 : 288; // mist resolution (short side)
     const DISPLAY_SCALE = small ? 0.35 : 0.5;
-    const PRESSURE_STEPS = small ? 10 : 18;
+    const PRESSURE_STEPS = small ? 8 : 10;
     const STRENGTH = small ? 0.17 : 0.26;
 
     /* ---------- WebGL helpers ---------- */
@@ -487,7 +487,9 @@ export default function MistLayer() {
 
     let raf = 0;
     let last = performance.now();
-    const minFrame = small ? 1000 / 30 : 0;
+    // Cap the simulation at ~30fps everywhere: slow-rolling mist looks identical, but on a 90/120/144Hz
+    // screen it used to run the whole fluid solve every refresh, competing with scrolling for the GPU.
+    const minFrame = 1000 / 30 - 4;
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       if (now - last < minFrame) return;
