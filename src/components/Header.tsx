@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { lockScroll } from "./SmoothScroll";
-import { nav, site, stays, journey } from "@/content/site";
+import { nav, site, stays, journey, experiences } from "@/content/site";
 import StickyWidget from "./StickyWidget";
 
 const byLandscape = ["Forest and wildlife", "Tea hills and plantations", "River and valley"];
@@ -23,6 +24,7 @@ export default function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [staysOpen, setStaysOpen] = useState(false);
+  const [expOpen, setExpOpen] = useState(false);
   const [preview, setPreview] = useState(0);
   const lastY = useRef(0);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -241,6 +243,35 @@ export default function Header() {
                               <small>{s.location}</small>
                             </a>
                           ))}
+                        </div>
+                      </li>
+                    </ul>
+                  </>
+                ) : item.label === "Experiences" ? (
+                  <>
+                    <button
+                      type="button"
+                      className="mobile-menu__row"
+                      aria-expanded={expOpen}
+                      aria-controls="mobile-menu-exp"
+                      onClick={() => setExpOpen((o) => !o)}
+                    >
+                      <span>{item.label}</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                    <ul id="mobile-menu-exp" className={`mobile-menu__sub ${expOpen ? "is-open" : ""}`}>
+                      <li>
+                        <div>
+                          <Link href="/experiences" onClick={closeAll}>
+                            All experiences
+                          </Link>
+                          {experiences
+                            .filter((x) => x.slug)
+                            .map((x) => (
+                              <Link key={x.slug} href={`/experiences/${x.slug}`} onClick={closeAll}>
+                                {x.title}
+                              </Link>
+                            ))}
                         </div>
                       </li>
                     </ul>
