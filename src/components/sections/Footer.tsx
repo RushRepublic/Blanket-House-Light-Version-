@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Logo from "../Logo";
+import SocialIcon from "../SocialIcon";
 import { footerColumns, site } from "@/content/site";
 
 export default function Footer() {
@@ -20,10 +21,16 @@ export default function Footer() {
         {footerColumns.map((col) => (
           <nav key={col.title} className="footer__col" aria-label={col.title}>
             <p className="footer__title">{col.title}</p>
-            <ul>
+            <ul className={col.title === "Follow" ? "footer__social" : undefined}>
               {col.links.map((l) => (
                 <li key={l.label}>
-                  <a href={toHome(l.href)}>{l.label}</a>
+                  {col.title === "Follow" ? (
+                    <a href={toHome(l.href)} aria-label={l.label} title={l.label}>
+                      <SocialIcon name={l.label} />
+                    </a>
+                  ) : (
+                    <a href={toHome(l.href)}>{l.label}</a>
+                  )}
                 </li>
               ))}
             </ul>
