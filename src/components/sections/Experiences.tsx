@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { experiences } from "@/content/site";
 
 function Card({ e, i, clone }: { e: (typeof experiences)[number]; i: number; clone?: boolean }) {
@@ -91,9 +92,9 @@ export default function Experiences() {
           <p className="exp__lede">
             Spend your hours exploring soil, spice, forest, and open sky.
           </p>
-          <a href="/experiences" className="text-link text-link--light">
+          <Link href="/experiences" className="text-link text-link--light">
             View all experiences
-          </a>
+          </Link>
         </header>
 
         <ul className="exp__cards" ref={listRef}>
