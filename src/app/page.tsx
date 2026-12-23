@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import ScrollEffects from "@/components/ScrollEffects";
-import MistLayer from "@/components/MistLayer";
 import Fireflies from "@/components/Fireflies";
 import StructuredData from "@/components/StructuredData";
 import Hero from "@/components/sections/Hero";
@@ -36,7 +35,6 @@ export default function Home() {
       </main>
       <Footer />
 
-      <MistLayer />
       <Fireflies />
       <ScrollEffects />
     </>

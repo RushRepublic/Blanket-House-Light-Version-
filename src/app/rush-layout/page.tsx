@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import ScrollEffects from "@/components/ScrollEffects";
-import MistLayer from "@/components/MistLayer";
 import Drizzle from "@/components/Drizzle";
 import StructuredData from "@/components/StructuredData";
 import Hero from "@/components/sections/Hero";
@@ -45,7 +44,6 @@ export default function RushLayout() {
       </main>
       <Footer />
 
-      <MistLayer />
       <Drizzle />
       <ScrollEffects />
     </div>
