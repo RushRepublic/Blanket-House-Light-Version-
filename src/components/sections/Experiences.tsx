@@ -12,7 +12,7 @@ function Card({ e, i, clone }: { e: (typeof experiences)[number]; i: number; clo
       data-clone={clone ? "true" : undefined}
       aria-hidden={clone ? true : undefined}
     >
-      <a href="#experiences" className="exp-card__link" tabIndex={clone ? -1 : undefined}>
+      <a href={e.slug ? `/experiences/${e.slug}` : "/experiences"} className="exp-card__link" tabIndex={clone ? -1 : undefined}>
         {/* The photo keeps the open card's width; the card only reveals more of it, so it never rescales. */}
         <span className="exp-card__img">
           <Image src={e.image} alt={e.alt} fill placeholder="blur" sizes="(max-width: 900px) 74vw, 640px" />
@@ -24,7 +24,7 @@ function Card({ e, i, clone }: { e: (typeof experiences)[number]; i: number; clo
           <div className="exp-card__more">
             <div className="exp-card__more-inner">
               <span className="exp-card__text">{e.text}</span>
-              <span className="exp-card__tags">{e.tags.join(" · ")}</span>
+              <span className="exp-card__tags">{e.tags.slice(0, 5).join(" · ")}</span>
             </div>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function Experiences() {
           <p className="exp__lede">
             Spend your hours exploring soil, spice, forest, and open sky.
           </p>
-          <a href="#experiences" className="text-link text-link--light">
+          <a href="/experiences" className="text-link text-link--light">
             View all experiences
           </a>
         </header>

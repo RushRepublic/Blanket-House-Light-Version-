@@ -68,6 +68,56 @@ import stayRiversideAerial from "@/assets/images/stay-riverside-aerial.jpg";
 import stayRiversideExterior132 from "@/assets/images/stay-riverside-exterior-132.jpg";
 import stayRiversideDeck from "@/assets/images/stay-riverside-deck.jpg";
 import staysHeadWaterfall from "@/assets/images/stays-head-waterfall.jpg";
+import daysArchery from "@/assets/images/days-archery.jpg";
+import daysCampfireNight from "@/assets/images/days-campfire-night.jpg";
+import daysCycling from "@/assets/images/days-cycling.jpg";
+import daysKidsSlide from "@/assets/images/days-kids-slide.jpg";
+import daysOutdoorGym from "@/assets/images/days-outdoor-gym.jpg";
+import daysRopeBridge from "@/assets/images/days-rope-bridge.jpg";
+import daysRopeCanopyWalk from "@/assets/images/days-rope-canopy-walk.jpg";
+import daysZipline from "@/assets/images/days-zipline.jpg";
+import daysIndoorGames from "@/assets/images/days-indoor-games.jpg";
+import daysArtCorner from "@/assets/images/days-art-corner.jpg";
+import daysNatureSpider from "@/assets/images/days-nature-spider.jpg";
+import daysNatureTreeFrog from "@/assets/images/days-nature-tree-frog.jpg";
+import daysNatureWalkAerial from "@/assets/images/days-nature-walk-aerial.jpg";
+import daysNatureMinivet from "@/assets/images/days-nature-minivet.jpg";
+import daysSpiceChefPepper from "@/assets/images/days-spice-chef-pepper.jpg";
+import daysPepperPicking from "@/assets/images/days-pepper-picking.jpg";
+import daysSpiceWalkGuide from "@/assets/images/days-spice-walk-guide.jpg";
+import daysSpiceWalkGuest from "@/assets/images/days-spice-walk-guest.jpg";
+import riversideBurmaBridge from "@/assets/images/riverside-burma-bridge.jpg";
+import riversideArchery from "@/assets/images/riverside-archery.jpg";
+import riversideBambooRafting from "@/assets/images/riverside-bamboo-rafting.jpg";
+import riversideCampfire from "@/assets/images/riverside-campfire.jpg";
+import riversideCookingDemo from "@/assets/images/riverside-cooking-demo.jpg";
+import riversideCycling from "@/assets/images/riverside-cycling.jpg";
+import riversideHorseRidePath from "@/assets/images/riverside-horse-ride-path.jpg";
+import riversideHorseRideRiver from "@/assets/images/riverside-horse-ride-river.jpg";
+import riversideKolam from "@/assets/images/riverside-kolam.jpg";
+import riversideSpiceWalk from "@/assets/images/riverside-spice-walk.jpg";
+import riversideWatchTowerAerial from "@/assets/images/riverside-watch-tower-aerial.jpg";
+import riversideWatchTower from "@/assets/images/riverside-watch-tower.jpg";
+import daysAyurvedaRoom from "@/assets/images/days-ayurveda-room.jpg";
+import daysAyurvedaHerbalBolus from "@/assets/images/days-ayurveda-herbal-bolus.jpg";
+import daysCandleDinnerPoolDeck from "@/assets/images/days-candle-dinner-pool-deck.jpg";
+import daysPicnicFamily from "@/assets/images/days-picnic-family.jpg";
+import daysYogaPranayama from "@/assets/images/days-yoga-pranayama.jpg";
+import daysYogaTrianglePose from "@/assets/images/days-yoga-triangle-pose.jpg";
+import munnarAyurvedaRoom from "@/assets/images/munnar-ayurveda-room.jpg";
+import riversideAirgunShooting from "@/assets/images/riverside-airgun-shooting.jpg";
+import riversideFishing from "@/assets/images/riverside-fishing.jpg";
+import riversideFishFeeding from "@/assets/images/riverside-fish-feeding.jpg";
+import riversideBoardGames from "@/assets/images/riverside-board-games.jpg";
+import daysAirgunShooting from "@/assets/images/days-airgun-shooting.jpg";
+import riversideMultiGym from "@/assets/images/riverside-multi-gym.jpg";
+import riversideCandlelightDinner from "@/assets/images/riverside-candlelight-dinner.jpg";
+import daysTableTennis from "@/assets/images/days-table-tennis.jpg";
+import daysHilltopDeck from "@/assets/images/days-hilltop-deck.jpg";
+import daysInfinityPool from "@/assets/images/days-infinity-pool.jpg";
+import munnarInfinityPool from "@/assets/images/munnar-infinity-pool.jpg";
+import daysParradice from "@/assets/images/days-parradice.jpg";
+import riversidePicnicWaterfall from "@/assets/images/riverside-picnic-waterfall.jpg";
 
 export const img = {
   daysHoneymoonPool,
@@ -138,4 +188,54 @@ export const img = {
   stayRiversideExterior132,
   stayRiversideDeck,
   staysHeadWaterfall,
+  daysArchery,
+  daysCampfireNight,
+  daysCycling,
+  daysKidsSlide,
+  daysOutdoorGym,
+  daysRopeBridge,
+  daysRopeCanopyWalk,
+  daysZipline,
+  daysIndoorGames,
+  daysArtCorner,
+  daysNatureSpider,
+  daysNatureTreeFrog,
+  daysNatureWalkAerial,
+  daysNatureMinivet,
+  daysSpiceChefPepper,
+  daysPepperPicking,
+  daysSpiceWalkGuide,
+  daysSpiceWalkGuest,
+  riversideBurmaBridge,
+  riversideArchery,
+  riversideBambooRafting,
+  riversideCampfire,
+  riversideCookingDemo,
+  riversideCycling,
+  riversideHorseRidePath,
+  riversideHorseRideRiver,
+  riversideKolam,
+  riversideSpiceWalk,
+  riversideWatchTowerAerial,
+  riversideWatchTower,
+  daysAyurvedaRoom,
+  daysAyurvedaHerbalBolus,
+  daysCandleDinnerPoolDeck,
+  daysPicnicFamily,
+  daysYogaPranayama,
+  daysYogaTrianglePose,
+  munnarAyurvedaRoom,
+  riversideAirgunShooting,
+  riversideFishing,
+  riversideFishFeeding,
+  riversideBoardGames,
+  daysAirgunShooting,
+  riversideMultiGym,
+  riversideCandlelightDinner,
+  daysTableTennis,
+  daysHilltopDeck,
+  daysInfinityPool,
+  munnarInfinityPool,
+  daysParradice,
+  riversidePicnicWaterfall,
 };

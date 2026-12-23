@@ -107,9 +107,20 @@ export const stays: Stay[] = [
   },
 ];
 
-export const experiences = [
+export type Experience = {
+  title: string;
+  slug?: string; // only experiences with their own page have one
+  text: string;
+  image: StaticImageData;
+  alt: string;
+  focus?: string;
+  tags: string[];
+};
+
+export const experiences: Experience[] = [
   {
     title: "Nature & wildlife",
+    slug: "nature-wildlife",
     text: "Get close to wildlife at sunrise, sunset, and the quiet hours in between with naturalists who grew up here.",
     image: img.journalForestBird,
     alt: "Bird perched on a branch in the Thekkady forest",
@@ -118,6 +129,7 @@ export const experiences = [
   },
   {
     title: "Local culture & craft",
+    slug: "crafting-local-culture",
     text: "Drape classic kasavu sarees, draw traditional floor art, and share laughs with local artisans during mehendi sessions.",
     image: img.expCultureAttire,
     alt: "Host draping a guest in a traditional Kerala kasavu saree",
@@ -125,6 +137,7 @@ export const experiences = [
   },
   {
     title: "Food & plantations",
+    slug: "plantation",
     text: "Follow a naturalist through pepper and coffee groves before visiting the warm, wood-fired drying chamber.",
     image: img.expFoodSpiceGarden,
     alt: "Chef gathering spices among cardamom plants in the resort garden",
@@ -132,6 +145,7 @@ export const experiences = [
   },
   {
     title: "Wellness & slow living",
+    slug: "wellness-slow-living",
     text: "Take a proper break with soothing treatments, fresh mountain air, and space to truly unwind.",
     image: img.expWellnessAyurveda,
     alt: "Ayurveda therapist preparing a guest for a treatment with misty hills behind",
@@ -139,10 +153,11 @@ export const experiences = [
   },
   {
     title: "Adventure & play",
-    text: "Make great memories outdoors with active games, fun water rides, and scenic drives.",
+    slug: "adventure-play",
+    text: "Make great memories outdoors on rope courses, bamboo rafts, horse rides and lawn games.",
     image: img.expAdventureRopeCanopy,
     alt: "Guest on a rope activity through the forest canopy at Blanket Days",
-    tags: ["Rope activities", "Archery", "Bamboo rafting", "Jeep safari", "Cycling"],
+    tags: ["Rope activities", "Archery", "Bamboo rafting", "Cycling", "Horse riding", "Airgun shooting", "Fishing", "Fish feeding", "Camp fire", "Outdoor games", "Board games"],
   },
 ];
 
