@@ -2873,10 +2873,11 @@ main > section {
 
 /* Offers page: dark hero band + ticket-style offer rows (deliberately unlike the experiences page) */
 .of { background: #f7f5ee; }
-.of-hero { position: relative; isolation: isolate; overflow: hidden; padding-top: calc(var(--header-h) + clamp(24px, 4vw, 56px)); padding-bottom: clamp(28px, 4vw, 52px); background: #0f1a14; color: #f7f5ee; }
-.of-hero__img { object-fit: cover; opacity: 0; transition: opacity 0.9s ease; z-index: -2; }
+.of-hero { position: relative; z-index: 2; isolation: isolate; padding-top: calc(var(--header-h) + clamp(24px, 4vw, 56px)); padding-bottom: clamp(28px, 4vw, 52px); background: #0f1a14; color: #f7f5ee; }
+.of-hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.of-hero__img { object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
 .of-hero__img[data-on="true"] { opacity: 0.9; }
-.of-hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(15, 26, 20, 0.88) 0%, rgba(15, 26, 20, 0.55) 50%, rgba(15, 26, 20, 0.12) 100%), linear-gradient(180deg, transparent 60%, rgba(15, 26, 20, 0.85)); }
+.of-hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 26, 20, 0.88) 0%, rgba(15, 26, 20, 0.55) 50%, rgba(15, 26, 20, 0.12) 100%), linear-gradient(180deg, transparent 60%, rgba(15, 26, 20, 0.85)); }
 .of-hero__inner { display: grid; gap: 18px; }
 .of-crumbs { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(247, 245, 238, 0.7); }
 .of-crumbs a { color: inherit; }

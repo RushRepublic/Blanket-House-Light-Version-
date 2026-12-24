@@ -83,10 +83,12 @@ export default function OfferFilter({
   return (
     <>
       <section className="of-hero" aria-labelledby="of-title">
+        <div className="of-hero__bg" aria-hidden="true">
         {Object.entries(heroes).map(([key, h]) => (
           <Image key={key} src={h.image} alt="" fill sizes="100vw" quality={70} placeholder="blur" priority={key === initialTab} className="of-hero__img" data-on={key === tab} aria-hidden="true" />
         ))}
-        <div className="of-hero__shade" aria-hidden="true" />
+        <div className="of-hero__shade" />
+        </div>
 
         <div className="wrap of-hero__inner">
           <nav className="of-crumbs" aria-label="Breadcrumb">

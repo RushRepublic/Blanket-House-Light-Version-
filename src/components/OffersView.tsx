@@ -63,7 +63,7 @@ export default function OffersView({ slug }: { slug?: string }) {
           headings={headings}
           heroes={heroes}
           intro={intro}
-          meta={{ notice: packagesConfirmed ? null : journeyPage.notice, priceUnit: journeyPage.priceUnit, indicative: !packagesConfirmed, driveNote: journeyPage.driveNote }}
+          meta={{ notice: null, priceUnit: journeyPage.priceUnit, indicative: !packagesConfirmed, driveNote: journeyPage.driveNote }}
         />
       </main>
       <Footer />
