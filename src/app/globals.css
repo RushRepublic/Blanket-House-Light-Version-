@@ -2836,3 +2836,37 @@ main > section {
   .xf-dd__btn { width: 100%; }
   .xf-dd__list { width: 100%; max-width: none; }
 }
+
+/* Journeys page (shares the experiences page look) */
+.jv-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 18px clamp(32px, 6vw, 96px); padding-bottom: clamp(24px, 3vw, 40px); border-bottom: 1px solid var(--hair); }
+.jv-head .xp__crumbs { grid-column: 1 / -1; }
+.jv-head .season-modal__title { margin: 0; }
+.jv-head__side { display: grid; gap: 16px; padding-top: 10px; }
+.jv-head__side .season-modal__intro { margin: 0; }
+@media (max-width: 900px) { .jv-head { grid-template-columns: 1fr; } }
+.jv-note { max-width: 62ch; padding: 10px 16px; border-left: 3px solid var(--gold); background: rgba(174, 137, 88, 0.12); font-size: 0.86rem; line-height: 1.6; color: #0f1a14; }
+.jv-section { display: grid; gap: 18px; padding-block: clamp(24px, 3vw, 40px) 0; }
+.jv-section + .jv-section { margin-top: clamp(20px, 3vw, 36px); border-top: 1px solid var(--hair); }
+.jv-h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.15; color: #0f1a14; }
+.jv-sub { max-width: 70ch; color: var(--faint); line-height: 1.7; }
+.jv-grid { margin-top: 8px; }
+.jv-resorts { margin: 0; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.jv-own { display: grid; gap: 14px; align-content: center; justify-items: start; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--hair); border-radius: 6px; background: rgba(174, 137, 88, 0.08); list-style: none; }
+.jv-own__text { margin: 0; line-height: 1.65; color: var(--faint); }
+.jv-own__note { font-size: 0.85rem; line-height: 1.6; color: var(--faint); }
+.jv-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 6px; }
+.jv-price { display: grid; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+.jv-price strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #0f1a14; }
+.jv-price small { margin-top: 2px; font-size: 0.74rem; letter-spacing: 0; text-transform: none; }
+
+
+/* macOS-style scrollbars: slim rounded thumb, no visible track, same on every page */
+::-webkit-scrollbar { width: 14px; height: 14px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { min-height: 48px; min-width: 48px; border: 4px solid transparent; border-radius: 999px; background-color: rgba(90, 90, 90, 0.42); background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(70, 70, 70, 0.7); }
+::-webkit-scrollbar-thumb:active { background-color: rgba(50, 50, 50, 0.85); }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: rgba(90, 90, 90, 0.5) transparent; }
+}

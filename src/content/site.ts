@@ -22,6 +22,7 @@ export const site = {
 export const nav = [
   { label: "Our Resorts", href: "#stays", mega: true },
   { label: "Experiences", href: "#experiences" },
+  { label: "Journeys", href: "/journeys" },
   { label: "Destinations", href: "#destinations" },
   { label: "Journal", href: "#journal" },
   { label: "Careers", href: "/careers" },
@@ -611,7 +612,7 @@ export const commitments = [
 
 export const footerColumns = [
   { title: "Stays", links: stays.map((s) => ({ label: s.short, href: "#stays" })) },
-  { title: "Explore", links: nav.slice(1, 4).map(({ label, href }) => ({ label, href })) },
+  { title: "Explore", links: nav.slice(1, 5).map(({ label, href }) => ({ label, href })) },
   {
     title: "Blanket",
     links: ["Our story", "Responsible Blanket", "Press", "Careers", "Travel partners", "Contact"].map((label) => ({ label, href: label === "Responsible Blanket" ? "#responsible" : label === "Careers" ? "/careers" : "#book" })),

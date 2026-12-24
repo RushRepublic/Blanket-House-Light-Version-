@@ -1,3 +1,4 @@
+import Link from "next/link";
 import JourneyBackdrop from "../JourneyBackdrop";
 import JourneyRoad from "../JourneyRoad";
 import { journey } from "@/content/site";
@@ -24,8 +25,8 @@ export default function Journeys() {
             </span>
           </p>
           <div className="journey__ctas" data-fade>
-            <a href="#book" className="btn btn--gold">Follow this journey</a>
-            <a href="#book" className="text-link text-link--light">Shape my own</a>
+            <Link href="/journeys" className="btn btn--gold">See sample journeys</Link>
+            <Link href="/#book" className="text-link text-link--light">Shape my own</Link>
           </div>
         </header>
 
