@@ -11,6 +11,7 @@ export const offersIndex = {
   metaDescription:
     "Browse Kerala resorts packages from Blanket Hotels & Resorts: multi-night stays across Munnar and Thekkady, family tour packages and honeymoon packages.",
   h1: "Kerala resorts packages",
+  cover: { image: img.stayRiversideExterior132, alt: "Blanket Riverside on a green hillside above the river in Munnar" },
   intro:
     "Choose a package that suits how you travel. Every one pairs our resorts in Munnar and Thekkady, with the drive between them planned for you.",
 };

@@ -10,8 +10,9 @@ export type OfferCard = {
   name: string;
   tagline: string;
   tags: string[]; // journey | family | honeymoon
+  bestFor: string;
   nights: number;
-  route: string; // e.g. "2N Munnar → 1N Thekkady"
+  legs: { nights: number; place: string }[]; // consecutive stays in the same place already merged
   resorts: string[]; // short resort names, e.g. "Riverside"
   image: StaticImageData;
   alt: string;
@@ -20,11 +21,13 @@ export type OfferCard = {
 
 export type OfferTab = { slug: string; path: string; label: string; tag: string };
 export type OfferHeading = { h1: string; title: string };
+export type HeroImage = { image: StaticImageData; alt: string };
 
 type Meta = { notice: string | null; priceUnit: string; indicative: boolean; driveNote: string };
 
 const BASE = "/offers";
 const nightsLabel = (n: number) => `${n} night${n > 1 ? "s" : ""}`;
+const placeClass = (p: string) => (p === "Thekkady" ? "of-leg--forest" : "of-leg--hills");
 
 export default function OfferFilter({
   cards,
@@ -32,6 +35,7 @@ export default function OfferFilter({
   initialTab,
   headings,
   intro,
+  heroes,
   meta,
 }: {
   cards: OfferCard[];
@@ -39,6 +43,7 @@ export default function OfferFilter({
   initialTab: string;
   headings: Record<string, OfferHeading>;
   intro: Record<string, string>;
+  heroes: Record<string, HeroImage>;
   meta: Meta;
 }) {
   const [tab, setTab] = useState(initialTab);
@@ -77,47 +82,52 @@ export default function OfferFilter({
 
   return (
     <>
-      <div className="wrap xf__head jv-head">
-        <nav className="xp__crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
-          {tab === "all" ? (
-            <span>Offers</span>
-          ) : (
-            <>
-              <Link href={BASE} onClick={(e) => { e.preventDefault(); choose("all"); }}>Offers</Link> <span aria-hidden="true">/</span> <span>{current?.label}</span>
-            </>
-          )}
-        </nav>
-        <h1 className="season-modal__title">{head.h1}</h1>
-        <div className="jv-head__side">
-          <p className="season-modal__intro">{intro[tab] ?? intro.all}</p>
+      <section className="of-hero" aria-labelledby="of-title">
+        {Object.entries(heroes).map(([key, h]) => (
+          <Image key={key} src={h.image} alt="" fill sizes="100vw" quality={70} placeholder="blur" priority={key === initialTab} className="of-hero__img" data-on={key === tab} aria-hidden="true" />
+        ))}
+        <div className="of-hero__shade" aria-hidden="true" />
+
+        <div className="wrap of-hero__inner">
+          <nav className="of-crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
+            {tab === "all" ? (
+              <span>Offers</span>
+            ) : (
+              <>
+                <Link href={BASE} onClick={(e) => { e.preventDefault(); choose("all"); }}>Offers</Link> <span aria-hidden="true">/</span> <span>{current?.label}</span>
+              </>
+            )}
+          </nav>
+          <h1 id="of-title" className="of-hero__title">{head.h1}</h1>
+          <p className="of-hero__intro">{intro[tab] ?? intro.all}</p>
           {meta.notice && (
-            <p className="jv-note" role="note">
+            <p className="of-hero__note" role="note">
               {meta.notice}
             </p>
           )}
-        </div>
-      </div>
 
-      <div className="wrap xf__body">
-        <div className="xf__bar">
-          <div className="xf__tabs" role="tablist" aria-label="Filter by package type">
-            <button type="button" role="tab" aria-selected={tab === "all"} className="xf__tab" data-active={tab === "all"} onClick={() => choose("all")}>
-              All offers ({count("all")})
-            </button>
-            {tabs.map((t) => (
-              <button key={t.slug} type="button" role="tab" aria-selected={tab === t.slug} className="xf__tab" data-active={tab === t.slug} onClick={() => choose(t.slug)}>
-                {t.label} ({count(t.slug)})
+          <div className="of-controls">
+            <div className="of-tabs" role="tablist" aria-label="Filter by package type">
+              <button type="button" role="tab" aria-selected={tab === "all"} className="of-tab" data-active={tab === "all"} onClick={() => choose("all")}>
+                All offers <b>{count("all")}</b>
               </button>
-            ))}
-          </div>
-          <div className="xf__selects">
-            <Dropdown label="Filter by resort" value={resort} onChange={setResort} options={[{ value: "all", label: "All resorts" }, ...resorts.map((r) => ({ value: r, label: r }))]} />
-            <Dropdown label="Filter by length of stay" value={nights} onChange={setNights} options={[{ value: "all", label: "Any length" }, ...lengths.map((n) => ({ value: String(n), label: nightsLabel(n) }))]} />
+              {tabs.map((t) => (
+                <button key={t.slug} type="button" role="tab" aria-selected={tab === t.slug} className="of-tab" data-active={tab === t.slug} onClick={() => choose(t.slug)}>
+                  {t.label} <b>{count(t.slug)}</b>
+                </button>
+              ))}
+            </div>
+            <div className="xf__selects">
+              <Dropdown label="Filter by resort" value={resort} onChange={setResort} options={[{ value: "all", label: "All resorts" }, ...resorts.map((r) => ({ value: r, label: r }))]} />
+              <Dropdown label="Filter by length of stay" value={nights} onChange={setNights} options={[{ value: "all", label: "Any length" }, ...lengths.map((n) => ({ value: String(n), label: nightsLabel(n) }))]} />
+            </div>
           </div>
         </div>
+      </section>
 
-        <div className="xf__status" aria-live="polite">
+      <div className="wrap of-body">
+        <div className="of-status" aria-live="polite">
           <span>
             Showing {shown.length} of {cards.length} packages
           </span>
@@ -131,45 +141,59 @@ export default function OfferFilter({
         {shown.length === 0 ? (
           <p className="xf__empty">No packages match these filters. Try another resort or length of stay, or reset the filters.</p>
         ) : (
-          <ul className="xf__grid">
+          <ul className="of-list">
             {shown.map((c, i) => (
-              <li key={c.id} className="xf-card">
-                <article className="xf-card__link">
-                  <span className="story-card__frame xf-card__frame">
-                    <Image src={c.image} alt={c.alt} fill sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 34vw" quality={80} placeholder="blur" priority={i < 3} />
-                    <span className="xf-card__chip">{nightsLabel(c.nights)}</span>
-                    <span className="xf-card__prop">
-                      <i aria-hidden="true" />
-                      {c.route}
-                    </span>
-                  </span>
-                  <span className="xf-card__body">
-                    <h2 className="xf-card__title">{c.name}</h2>
-                    <p className="xf-card__text">{c.tagline}</p>
-                    <p className="jv-resorts">{c.resorts.join(" · ")}</p>
-                    <span className="jv-foot">
-                      <span className="jv-price">
-                        From <strong>{c.price}</strong>
-                        <small>
-                          {meta.priceUnit}
-                          {meta.indicative ? ", indicative" : ""}
-                        </small>
-                      </span>
-                      <Link href="/#book" className="text-link">
-                        Enquire
-                      </Link>
-                    </span>
-                  </span>
+              <li key={c.id} className="of-item">
+                <article className="of-ticket">
+                  <div className="of-ticket__media">
+                    <Image src={c.image} alt={c.alt} fill sizes="(max-width: 800px) 92vw, 280px" quality={75} placeholder="blur" priority={i < 2} />
+                    <span className="of-ticket__no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+
+                  <div className="of-ticket__main">
+                    <p className="of-ticket__meta">
+                      <strong>{nightsLabel(c.nights)}</strong> · {c.bestFor}
+                    </p>
+                    <h2 className="of-ticket__title">{c.name}</h2>
+                    <p className="of-ticket__text">{c.tagline}</p>
+
+                    <ol className="of-route" aria-label={`Route: ${c.legs.map((l) => `${l.nights} nights ${l.place}`).join(", then ")}`}>
+                      {c.legs.map((l, n) => (
+                        <li key={n} className={`of-leg ${placeClass(l.place)}`} style={{ flexGrow: l.nights }}>
+                          <span>{l.nights}N</span> {l.place}
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="of-ticket__resorts">{c.resorts.join(" · ")}</p>
+                  </div>
+
+                  <div className="of-ticket__stub">
+                    <p className="of-ticket__price">
+                      <span>From</span>
+                      <strong>{c.price}</strong>
+                      <small>
+                        {meta.priceUnit}
+                        {meta.indicative ? ", indicative" : ""}
+                      </small>
+                    </p>
+                    <Link href="/#book" className="btn btn--gold of-ticket__cta">
+                      Enquire
+                    </Link>
+                  </div>
                 </article>
               </li>
             ))}
-            <li className="jv-own">
-              <h2 className="xf-card__title">Your own mix</h2>
-              <p className="jv-own__text">More nights in one place, a honeymoon villa or a family room. Tell us your dates and we will plan it.</p>
-              <p className="jv-own__note">{meta.driveNote}</p>
-              <Link href="/#book" className="btn btn--gold">
-                Plan my journey
-              </Link>
+
+            <li className="of-item">
+              <div className="of-own">
+                <div>
+                  <h2 className="of-ticket__title">Want a different split of nights?</h2>
+                  <p className="of-ticket__text">More nights in one place, a honeymoon villa or a family room. Tell us your dates and we will plan it. {meta.driveNote}</p>
+                </div>
+                <Link href="/#book" className="btn btn--gold">
+                  Plan my journey
+                </Link>
+              </div>
             </li>
           </ul>
         )}

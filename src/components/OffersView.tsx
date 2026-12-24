@@ -7,16 +7,14 @@ import { site } from "@/content/site";
 
 const SUFFIX = " | Blanket Hotels & Resorts";
 
-const routeLabel = (segments: { nights: number; place: string }[]) =>
-  segments
-    .reduce<{ nights: number; place: string }[]>((acc, s) => {
-      const last = acc[acc.length - 1];
-      if (last && last.place === s.place) last.nights += s.nights;
-      else acc.push({ nights: s.nights, place: s.place });
-      return acc;
-    }, [])
-    .map((s) => `${s.nights}N ${s.place}`)
-    .join(" → ");
+// "2 nights Munnar, 2 nights Munnar, 2 nights Thekkady" becomes "4 nights Munnar, 2 nights Thekkady".
+const mergeLegs = (segments: { nights: number; place: string }[]) =>
+  segments.reduce<{ nights: number; place: string }[]>((acc, s) => {
+    const last = acc[acc.length - 1];
+    if (last && last.place === s.place) last.nights += s.nights;
+    else acc.push({ nights: s.nights, place: s.place });
+    return acc;
+  }, []);
 
 // /offers and the three package slugs are one filterable listing; `slug` picks the tab it opens on.
 export default function OffersView({ slug }: { slug?: string }) {
@@ -26,7 +24,8 @@ export default function OffersView({ slug }: { slug?: string }) {
     tagline: p.tagline,
     tags: p.tags,
     nights: totalNights(p),
-    route: routeLabel(p.segments),
+    bestFor: p.bestFor,
+    legs: mergeLegs(p.segments),
     resorts: [...new Set(p.segments.map((x) => x.resort.replace("Blanket ", "").replace(" Resort & Spa", "")))],
     image: p.cover.image,
     alt: p.cover.alt,
@@ -38,6 +37,7 @@ export default function OffersView({ slug }: { slug?: string }) {
     ...Object.fromEntries(offerPages.map((o) => [o.slug, { h1: o.h1, title: o.metaTitle + SUFFIX }])),
   };
   const intro = { all: offersIndex.intro, ...Object.fromEntries(offerPages.map((o) => [o.slug, o.intro])) };
+  const heroes = { all: { image: offersIndex.cover.image, alt: offersIndex.cover.alt }, ...Object.fromEntries(offerPages.map((o) => [o.slug, o.cover])) };
   const tabs = offerPages.map((o) => ({ slug: o.slug, path: o.path, label: o.label, tag: o.tag }));
   const current = offerPages.find((o) => o.slug === slug);
 
@@ -55,12 +55,13 @@ export default function OffersView({ slug }: { slug?: string }) {
     <>
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <main id="main" className="xp xf">
+      <main id="main" className="of">
         <OfferFilter
           cards={cards}
           tabs={tabs}
           initialTab={slug ?? "all"}
           headings={headings}
+          heroes={heroes}
           intro={intro}
           meta={{ notice: packagesConfirmed ? null : journeyPage.notice, priceUnit: journeyPage.priceUnit, indicative: !packagesConfirmed, driveNote: journeyPage.driveNote }}
         />
