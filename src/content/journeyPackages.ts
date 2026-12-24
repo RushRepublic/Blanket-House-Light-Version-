@@ -11,7 +11,8 @@ export const packagesConfirmed = false;
 
 export const journeyPage = {
   // Keyword and URL come from the client's SEO sheet (Journeys row: "Best time to visit kerala").
-  path: "/journeys",
+  // The page file is src/app/journeys; next.config.ts serves it at this URL (the sheet's slug, spelled as given).
+  path: "/best-time-to-voisit-kerala",
   keyword: "Best time to visit Kerala",
   metaTitle: "Best time to visit Kerala: Munnar and Thekkady stays",
   metaDescription:
@@ -24,7 +25,7 @@ export const journeyPage = {
   currency: "₹",
   priceUnit: "per couple, twin sharing",
   notice:
-    "The journeys below are samples with indicative rates. Final packages and prices are being confirmed, so please enquire for the latest offer.",
+    "The packages below are samples with indicative rates. Final packages and prices are being confirmed, so please enquire for the latest offer.",
   driveNote: "The drive between Munnar and Thekkady takes about four hours through tea estates, cardamom hills and spice plantations.",
 };
 
@@ -71,8 +72,11 @@ export type Segment = {
   alt: string;
 };
 
+export type PackageTag = "journey" | "family" | "honeymoon";
+
 export type JourneyPackage = {
   slug: string;
+  tags: PackageTag[]; // which pages list this package
   name: string;
   tagline: string;
   bestFor: string;
@@ -93,6 +97,7 @@ const common = ["Daily breakfast", "Transfer between the resorts", "Welcome drin
 export const journeyPackages: JourneyPackage[] = [
   {
     slug: "weekend-hills-and-forest",
+    tags: ["journey", "family"],
     name: "Weekend hills and forest",
     tagline: "One night in each place, for a short break that still feels like two trips.",
     bestFor: "Short breaks",
@@ -109,6 +114,7 @@ export const journeyPackages: JourneyPackage[] = [
   },
   {
     slug: "hills-to-forest",
+    tags: ["journey", "honeymoon"],
     name: "Hills to forest",
     tagline: "Two nights in the mist of Munnar, then one in the forest of Thekkady.",
     bestFor: "Couples",
@@ -126,6 +132,7 @@ export const journeyPackages: JourneyPackage[] = [
   },
   {
     slug: "forest-to-hills",
+    tags: ["journey", "family"],
     name: "Forest to hills",
     tagline: "Begin among the trees of Thekkady and finish above the clouds in Munnar.",
     bestFor: "Families",
@@ -143,6 +150,7 @@ export const journeyPackages: JourneyPackage[] = [
   },
   {
     slug: "river-to-rainforest",
+    tags: ["journey", "family"],
     name: "River to rainforest",
     tagline: "Two nights by the river and two in the forest, an even split for a proper stay.",
     bestFor: "Families and friends",
@@ -159,6 +167,7 @@ export const journeyPackages: JourneyPackage[] = [
   },
   {
     slug: "the-grand-hills-trail",
+    tags: ["journey", "family"],
     name: "The grand hills trail",
     tagline: "All three Blanket resorts in six nights, from river to waterfall to forest.",
     bestFor: "Longer holidays",
@@ -174,6 +183,75 @@ export const journeyPackages: JourneyPackage[] = [
       { title: "Days 5 to 6: Blanket Days, Thekkady", text: "Forest walks, a herping tour and a candlelight dinner to close the trip." },
     ],
   },
+  {
+    slug: "family-adventure-trail",
+    tags: ["family"],
+    name: "Family adventure trail",
+    tagline: "Rope courses, archery and forest walks at Thekkady, then river games and a bamboo raft in Munnar.",
+    bestFor: "Families with children",
+    segments: [days(2), riverside(2)],
+    cover: { image: img.stayDaysNest, alt: "Thatched Blanket Nest tree house rising above the forest canopy" },
+    fromPrice: 46000,
+    highlights: ["Kids play area", "Rope activities", "Bamboo rafting"],
+    includes: [...common, "One guided family activity at each resort"],
+    itinerary: [
+      { title: "Days 1 to 2: Thekkady", text: "Blanket Days with rope activities, archery, a kids' play area and an easy guided nature walk." },
+      { title: "Day 3: The drive north", text: "Drive to Munnar through the hills, with a stop for a spice-garden walk on the way." },
+      { title: "Days 3 to 4: Munnar", text: "Blanket Riverside with bamboo rafting, fish feeding, board games and a campfire." },
+    ],
+  },
+  {
+    slug: "honeymoon-hills-and-forest",
+    tags: ["honeymoon"],
+    name: "Honeymoon hills and forest",
+    tagline: "A honeymoon pavilion above the tea hills, then a private-pool villa in the forest.",
+    bestFor: "Honeymooners",
+    segments: [hotel(2), days(2)],
+    cover: { image: img.daysHoneymoonPool, alt: "Guest relaxing in the private pool of the Honeymoon Villa" },
+    fromPrice: 58000,
+    highlights: ["Honeymoon Pavilion", "Honeymoon Villa", "Candlelight dinner"],
+    includes: [...common, "One candlelight dinner", "Flower bed decoration on arrival"],
+    itinerary: [
+      { title: "Days 1 to 2: Munnar", text: "Blanket Hotel & Spa's Honeymoon Pavilion, with waterfall views and a couples' Ayurveda session." },
+      { title: "Day 3: The drive south", text: "A slow drive through tea and spice country to Thekkady." },
+      { title: "Days 3 to 4: Thekkady", text: "The Honeymoon Villa and its private pool at Blanket Days, with a candlelight dinner among the trees." },
+    ],
+  },
+  {
+    slug: "honeymoon-weekend",
+    tags: ["honeymoon"],
+    name: "Honeymoon weekend",
+    tagline: "Three quiet nights: two in the clouds of Munnar and one in the forest.",
+    bestFor: "Short honeymoons",
+    segments: [hotel(2), days(1)],
+    cover: { image: img.munnarSuiteBalcony, alt: "Guest on the Presidential Suite balcony above the waterfall" },
+    fromPrice: 42000,
+    highlights: ["Suite balcony", "Couples' Ayurveda", "Forest walk"],
+    includes: [...common, "Flower bed decoration on arrival"],
+    itinerary: [
+      { title: "Days 1 to 2: Munnar", text: "A suite at Blanket Hotel & Spa, a slow morning and a couples' Ayurveda session." },
+      { title: "Days 3 to 4: Thekkady", text: "Drive south to Blanket Days for an evening on the hilltop deck and a guided forest walk." },
+    ],
+  },
+  {
+    slug: "honeymoon-river-and-forest",
+    tags: ["honeymoon"],
+    name: "Honeymoon river and forest",
+    tagline: "A private-pool villa by the river, then the forest, for a longer, unhurried honeymoon.",
+    bestFor: "Longer honeymoons",
+    segments: [riverside(3), days(2)],
+    cover: { image: img.riversidePoolVilla, alt: "Riverside Pool Villa with its private pool above the river" },
+    fromPrice: 72000,
+    highlights: ["Pool Villa", "Honeymoon Villa", "Tea tasting"],
+    includes: [...common, "One candlelight dinner", "Flower bed decoration on arrival"],
+    itinerary: [
+      { title: "Days 1 to 3: Munnar", text: "A Pool Villa at Blanket Riverside, with tea tasting and a riverside dinner." },
+      { title: "Day 4: The drive south", text: "Drive to Thekkady through the cardamom hills." },
+      { title: "Days 4 to 5: Thekkady", text: "The Honeymoon Villa at Blanket Days, with its private pool and forest views." },
+    ],
+  },
 ];
 
 export const totalNights = (p: JourneyPackage) => p.segments.reduce((n, s) => n + s.nights, 0);
+
+export const packagesByTag = (tag?: PackageTag) => (tag ? journeyPackages.filter((p) => p.tags.includes(tag)) : journeyPackages);

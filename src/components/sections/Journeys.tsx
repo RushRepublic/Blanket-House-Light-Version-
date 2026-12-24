@@ -25,7 +25,7 @@ export default function Journeys() {
             </span>
           </p>
           <div className="journey__ctas" data-fade>
-            <Link href="/journeys" className="btn btn--gold">See sample journeys</Link>
+            <Link href="/best-time-to-voisit-kerala" className="btn btn--gold">See sample journeys</Link>
             <Link href="/#book" className="text-link text-link--light">Shape my own</Link>
           </div>
         </header>

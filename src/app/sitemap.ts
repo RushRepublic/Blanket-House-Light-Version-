@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site, experiences } from "@/content/site";
+import { offerPages } from "@/content/offerPages";
 import { destinationList } from "@/content/destinations";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -7,7 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${site.url}/careers`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.5 },
-    { url: `${site.url}/journeys`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/best-time-to-voisit-kerala`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/offers`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    ...offerPages.map((o) => ({ url: `${site.url}${o.path}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${site.url}/experiences`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     ...experiences.filter((e) => e.slug).map((e) => ({
       url: `${site.url}/experiences/${e.slug}`,

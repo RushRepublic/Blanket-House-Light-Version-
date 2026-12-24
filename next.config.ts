@@ -6,6 +6,13 @@ const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
   distDir: isDev ? ".next-dev" : ".next",
+  // The Journeys page lives in src/app/journeys but is published at the SEO slug from the keyword sheet.
+  async rewrites() {
+    return [{ source: "/best-time-to-voisit-kerala", destination: "/journeys" }];
+  },
+  async redirects() {
+    return [{ source: "/journeys", destination: "/best-time-to-voisit-kerala", permanent: false }];
+  },
   images: {
     // Serve modern formats; Next picks the best one each browser supports.
     formats: ["image/avif", "image/webp"],

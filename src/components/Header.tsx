@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { lockScroll } from "./SmoothScroll";
 import { nav, site, stays, journey, experiences } from "@/content/site";
+import { offerPages } from "@/content/offerPages";
 import StickyWidget from "./StickyWidget";
 
 const byLandscape = ["Forest and wildlife", "Tea hills and plantations", "River and valley"];
@@ -25,6 +26,7 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [staysOpen, setStaysOpen] = useState(false);
   const [expOpen, setExpOpen] = useState(false);
+  const [offersOpen, setOffersOpen] = useState(false);
   const [preview, setPreview] = useState(0);
   const lastY = useRef(0);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -272,6 +274,33 @@ export default function Header() {
                                 {x.title}
                               </Link>
                             ))}
+                        </div>
+                      </li>
+                    </ul>
+                  </>
+                ) : item.label === "Offers" ? (
+                  <>
+                    <button
+                      type="button"
+                      className="mobile-menu__row"
+                      aria-expanded={offersOpen}
+                      aria-controls="mobile-menu-offers"
+                      onClick={() => setOffersOpen((o) => !o)}
+                    >
+                      <span>{item.label}</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                    <ul id="mobile-menu-offers" className={`mobile-menu__sub ${offersOpen ? "is-open" : ""}`}>
+                      <li>
+                        <div>
+                          <Link href="/offers" onClick={closeAll}>
+                            All offers
+                          </Link>
+                          {offerPages.map((o) => (
+                            <Link key={o.slug} href={o.path} onClick={closeAll}>
+                              {o.label}
+                            </Link>
+                          ))}
                         </div>
                       </li>
                     </ul>
