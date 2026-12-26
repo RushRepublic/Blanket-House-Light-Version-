@@ -1,14 +1,18 @@
 import type { MetadataRoute } from "next";
 import { site, experiences } from "@/content/site";
+import { getPostSlugs } from "@/lib/blog";
 import { offerPages } from "@/content/offerPages";
 import { destinationList } from "@/content/destinations";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPostSlugs();
   // Add each new page here as it is built (resort pages, experiences, journal...).
   return [
     { url: site.url, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${site.url}/careers`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.5 },
     { url: `${site.url}/best-time-to-voisit-kerala`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
+    ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}`, lastModified: new Date(p.publishedAt), changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: `${site.url}/offers`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     ...offerPages.map((o) => ({ url: `${site.url}${o.path}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${site.url}/experiences`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },

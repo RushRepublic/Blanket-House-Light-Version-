@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
     deviceSizes: [480, 640, 828, 1080, 1280, 1600, 1920, 2560],
     qualities: [70, 75, 80],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    // Blog photos uploaded in Sanity are served from Sanity's image CDN.
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },
 };
 

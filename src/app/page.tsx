@@ -13,10 +13,25 @@ import Journal from "@/components/sections/Journal";
 import Responsible from "@/components/sections/Responsible";
 // import Reviews from "@/components/sections/Reviews"; // hidden until the client supplies the review details
 import Footer from "@/components/sections/Footer";
+import { coverUrl, getPosts } from "@/lib/blog";
+
+// Re-built every few minutes so new blog posts reach the Journal section without a redeploy.
+export const revalidate = 300; // seconds (Next needs a literal here)
 
 // The homepage is fully pre-rendered on the server: every heading, paragraph, link and image
 // is in the HTML that Google receives. Animation only runs after the page has loaded.
-export default function Home() {
+export default async function Home() {
+  const latest = await getPosts(8);
+  const journalPosts = latest.map((p) => ({
+    id: p._id,
+    category: p.category,
+    title: p.title,
+    href: `/blog/${p.slug}`,
+    thumb: coverUrl(p.cover, 640),
+    thumbAlt: p.cover?.alt ?? p.title,
+    blur: p.cover?.asset?.metadata?.lqip,
+  }));
+
   return (
     <>
       <StructuredData />
@@ -31,7 +46,7 @@ export default function Home() {
         <Attractions />
         <Responsible />
         {/* <Reviews /> hidden until the client supplies the review details */}
-        <Journal />
+        <Journal posts={journalPosts} />
       </main>
       <Footer />
 
