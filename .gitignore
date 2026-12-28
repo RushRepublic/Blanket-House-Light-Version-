@@ -33,6 +33,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -43,3 +44,8 @@ next-env.d.ts
 
 # Raw photo library supplied by the client (several GB). Never commit; optimised copies go in src/assets/images.
 /Images/
+
+# blog admin app: built into public/admin-app by `npm run build:admin`
+/public/admin-app
+/admin/node_modules
+/uploads
