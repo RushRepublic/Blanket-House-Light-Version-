@@ -8,10 +8,24 @@ const nextConfig: NextConfig = {
   distDir: isDev ? ".next-dev" : ".next",
   // The Journeys page lives in src/app/journeys but is published at the SEO slug from the keyword sheet.
   async rewrites() {
-    return [{ source: "/best-time-to-voisit-kerala", destination: "/journeys" }];
+    return [
+      { source: "/best-time-to-voisit-kerala", destination: "/journeys" },
+      // The blog admin is its own app (see /admin). Its built files are served from /admin-app; every /admin address opens it.
+      { source: "/admin/:path*", destination: "/admin-app/index.html" },
+    ];
   },
   async redirects() {
     return [{ source: "/journeys", destination: "/best-time-to-voisit-kerala", permanent: false }];
+  },
+  // Lint the backend folder as well as src when building.
+  eslint: { dirs: ["src", "backend"] },
+  async headers() {
+    const keepOut = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/admin/:path*", headers: keepOut },
+      { source: "/admin-app/:path*", headers: keepOut },
+      { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
+    ];
   },
   images: {
     // Serve modern formats; Next picks the best one each browser supports.
