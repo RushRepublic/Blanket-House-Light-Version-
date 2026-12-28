@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: site.url, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${site.url}/careers`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.5 },
-    { url: `${site.url}/best-time-to-voisit-kerala`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/best-time-to-visit-kerala`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
     ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}`, lastModified: new Date(p.updatedAt), changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: `${site.url}/offers`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },

@@ -9,13 +9,17 @@ const nextConfig: NextConfig = {
   // The Journeys page lives in src/app/journeys but is published at the SEO slug from the keyword sheet.
   async rewrites() {
     return [
-      { source: "/best-time-to-voisit-kerala", destination: "/journeys" },
+      { source: "/best-time-to-visit-kerala", destination: "/journeys" },
       // The blog admin is its own app (see /admin). Its built files are served from /admin-app; every /admin address opens it.
       { source: "/admin/:path*", destination: "/admin-app/index.html" },
     ];
   },
   async redirects() {
-    return [{ source: "/journeys", destination: "/best-time-to-voisit-kerala", permanent: false }];
+    return [
+      { source: "/journeys", destination: "/best-time-to-visit-kerala", permanent: false },
+      // The address used to be spelled "voisit"; keep old links working.
+      { source: "/best-time-to-voisit-kerala", destination: "/best-time-to-visit-kerala", permanent: true },
+    ];
   },
   // Lint the backend folder as well as src when building.
   eslint: { dirs: ["src", "backend"] },

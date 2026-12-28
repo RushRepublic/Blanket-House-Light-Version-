@@ -1,4 +1,5 @@
 import { MANUAL_AS_OF, getTripAdvisorCards, type TaCard } from "@/lib/tripadvisor";
+import TaCarousel from "./TaCarousel";
 
 // Three cards, one per resort: the overall TripAdvisor rating on top, the best review below.
 // Shows live TripAdvisor data once the API key is set, and the typed-in ratings until then (see src/lib/tripadvisor.ts).
@@ -72,7 +73,7 @@ export default async function TripAdvisorReviews() {
           <h2 id="tac-title" className="h2 tac__title">Loved by our guests</h2>
           <p className="tac__lede">What travellers say about each Blanket stay, straight from TripAdvisor.</p>
         </header>
-        <ul className="tac__grid" style={{ "--n": cards.length } as React.CSSProperties}>{cards.map((c) => <Card key={c.slug} c={c} />)}</ul>
+        <TaCarousel count={cards.length}>{cards.map((c) => <Card key={c.slug} c={c} />)}</TaCarousel>
         <p className="tac__attrib">{manual ? `Ratings from TripAdvisor, as of ${MANUAL_AS_OF}.` : "Ratings and reviews are from TripAdvisor and refresh weekly."}</p>
       </div>
     </section>

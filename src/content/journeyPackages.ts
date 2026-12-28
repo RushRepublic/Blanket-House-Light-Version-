@@ -12,7 +12,7 @@ export const packagesConfirmed = false;
 export const journeyPage = {
   // Keyword and URL come from the client's SEO sheet (Journeys row: "Best time to visit kerala").
   // The page file is src/app/journeys; next.config.ts serves it at this URL (the sheet's slug, spelled as given).
-  path: "/best-time-to-voisit-kerala",
+  path: "/best-time-to-visit-kerala",
   keyword: "Best time to visit Kerala",
   metaTitle: "Best time to visit Kerala: Munnar and Thekkady stays",
   metaDescription:

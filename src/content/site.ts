@@ -22,7 +22,7 @@ export const site = {
 export const nav = [
   { label: "Our Resorts", href: "#stays", mega: true },
   { label: "Experiences", href: "#experiences" },
-  { label: "Journeys", href: "/best-time-to-voisit-kerala" },
+  { label: "Journeys", href: "/best-time-to-visit-kerala" },
   { label: "Offers", href: "/offers" },
   { label: "Destinations", href: "#destinations" },
   { label: "Journal", href: "/blog" },

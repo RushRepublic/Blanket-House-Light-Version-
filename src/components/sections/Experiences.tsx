@@ -49,7 +49,11 @@ export default function Experiences() {
 
     const jumpTo = (index: number) => {
       const card = list.children[index] as HTMLElement | undefined;
-      card?.scrollIntoView({ inline: "start", block: "nearest" });
+      // Move only the carousel sideways. (scrollIntoView would also scroll the whole page down to it.)
+      if (card) {
+        const inset = parseFloat(getComputedStyle(list).scrollPaddingLeft) || 0;
+        list.scrollLeft += card.getBoundingClientRect().left - list.getBoundingClientRect().left - inset;
+      }
     };
 
     const onScroll = () => {
