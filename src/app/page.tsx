@@ -11,6 +11,7 @@ import Destinations from "@/components/sections/Destinations";
 import Attractions from "@/components/sections/Attractions";
 import Journal from "@/components/sections/Journal";
 import Responsible from "@/components/sections/Responsible";
+import TripAdvisorReviews from "@/components/sections/TripAdvisorReviews";
 // import Reviews from "@/components/sections/Reviews"; // hidden until the client supplies the review details
 import Footer from "@/components/sections/Footer";
 import { getPublishedPosts } from "@backend/posts";
@@ -44,6 +45,7 @@ export default async function Home() {
         <Destinations />
         <Attractions />
         <Responsible />
+        <TripAdvisorReviews />
         {/* <Reviews /> hidden until the client supplies the review details */}
         <Journal posts={journalPosts} />
       </main>

@@ -2989,3 +2989,36 @@ main > section {
 .bp-more__title { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; color: #0f1a14; }
 .bp-more__list a:hover .bp-more__title { color: var(--gold); }
 @media (max-width: 800px) { .bp-more__list { grid-template-columns: 1fr; } .bp-article__cover { aspect-ratio: 4 / 3; } }
+
+/* ==========================================================================
+   TripAdvisor review cards: one per resort, overall rating on top, best review below
+   ========================================================================== */
+.tac { background: #f7f5ee; color: #0f1a14; padding-block: clamp(64px, 8vw, 120px); }
+.tac__head { text-align: center; display: grid; justify-items: center; margin-bottom: clamp(32px, 4vw, 56px); }
+.tac__title { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 14px; }
+.tac__lede { max-width: 38rem; color: rgba(15, 26, 20, 0.68); font-size: var(--fs-body); }
+.tac__grid { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); max-width: calc(var(--n, 3) * 460px); gap: clamp(18px, 2.2vw, 32px); align-items: stretch; }
+.tac__card {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(26px, 2.6vw, 40px);
+  background: #1f3729; color: #f7f5ee; border: 1px solid rgba(214, 178, 115, 0.35); border-radius: 20px;
+  box-shadow: 0 28px 56px -26px rgba(15, 26, 20, 0.5);
+}
+.tac__where { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #d8b273; margin: 0 0 6px; }
+.tac__name { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.15; margin: 0 0 22px; }
+.tac__rating { display: flex; align-items: center; justify-content: center; align-self: stretch; gap: 18px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid rgba(247, 245, 238, 0.16); }
+.tac__score { font-family: var(--font-display); font-weight: 500; font-size: clamp(3.2rem, 4.4vw, 4.2rem); line-height: 1; color: #d8b273; }
+.tac__rating > div { display: grid; gap: 6px; justify-items: start; text-align: left; }
+.tac__stars { width: 120px; height: 24px; display: block; }
+.tac__stars-bg path { fill: rgba(247, 245, 238, 0.22); }
+.tac__stars-fg path { fill: #d8b273; }
+.tac__count { font-size: 0.8125rem; color: rgba(247, 245, 238, 0.72); }
+.tac__review { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; flex: 1; }
+.tac__lead { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; line-height: 1.25; margin: 0; }
+.tac__quote { margin: 0; font-size: 0.95rem; line-height: 1.7; color: rgba(247, 245, 238, 0.86); display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.tac__quote--none { flex: 1; }
+.tac__by { margin-top: auto; padding-top: 6px; display: grid; justify-items: center; gap: 6px; font-size: 0.8125rem; color: rgba(247, 245, 238, 0.7); }
+.tac__by .tac__stars { width: 84px; height: 17px; }
+.tac__link { margin-top: 24px; align-self: center; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d8b273; text-decoration: none; border-bottom: 1px solid rgba(216, 178, 115, 0.5); padding-bottom: 3px; transition: color 0.3s, border-color 0.3s; }
+.tac__link:hover { color: #f7f5ee; border-color: #f7f5ee; }
+.tac__attrib { text-align: center; margin-top: clamp(22px, 3vw, 36px); font-size: 0.75rem; color: rgba(15, 26, 20, 0.5); }
+@media (max-width: 960px) { .tac__grid { grid-template-columns: 1fr; max-width: 560px; } }

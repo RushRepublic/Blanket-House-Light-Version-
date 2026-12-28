@@ -91,3 +91,21 @@ The side bar's Reserve, Call, WhatsApp and Email buttons are counted separately 
 - **Bookings page:** search and filter, change a status from the list (New, Confirmed, Cancelled), edit or delete, and **Download for Excel** (a CSV of whatever the filters show).
 - **Spam protection:** the public endpoints only accept requests from the site itself, are rate limited per visitor, and the enquiry form has a hidden trap field for bots.
 - **When the real booking engine is connected:** the widget's TODO in `src/components/BookingBar.tsx` is where to hand the search to it. The click is already counted before that.
+
+## TripAdvisor review cards
+
+The homepage has a "Loved by our guests" section after Responsible Tourism: one card per resort, with the overall TripAdvisor rating and star row on top, and below it the resort's best review. The code is `src/lib/tripadvisor.ts` (data) and `src/components/sections/TripAdvisorReviews.tsx` (cards).
+
+**Right now (no API key yet):** the cards show the ratings and review counts typed into `LISTINGS` in `src/lib/tripadvisor.ts`, copied from each resort's TripAdvisor page on the date in `MANUAL_AS_OF` (Days 5.0 / 1,733, Riverside 4.8 / 2,379, Hotel 4.9 / 4,294). They are real numbers but do not update by themselves, there is no review text, and the footer line says "as of" that date. To refresh them by hand, edit those numbers and the date.
+
+**To go live** (needs the client's TripAdvisor Content API key, free "Discover" plan):
+1. The client opens tripadvisor.com/developers, picks Discover, adds a card, and sends the API key.
+2. Add one environment variable in Hostinger and redeploy: `TRIPADVISOR_API_KEY`.
+3. The three resorts' TripAdvisor ids are already built in, so nothing else is needed. (To override one, set `TRIPADVISOR_LOCATION_BLANKET_DAYS_THEKKADY`, `..._BLANKET_RIVERSIDE_MUNNAR` or `..._BLANKET_HOTEL_MUNNAR`.)
+
+**How it behaves**
+- Each resort uses live data when the key works for it, and falls back to the typed-in numbers if TripAdvisor does not answer, so the section never breaks.
+- The best review is the highest star rating (4 stars or more), then the fuller text, then the newest. Long reviews are shortened. Low-rated reviews are never chosen.
+- TripAdvisor is called at most once a week per resort (results are cached); visitors never wait on it.
+- Review text is shown as plain text, and the links only ever go to a tripadvisor address.
+- TripAdvisor's display rules ask for its logo and a link back with its content. The cards link back; add the official TripAdvisor logo if the client's agreement requires it.
