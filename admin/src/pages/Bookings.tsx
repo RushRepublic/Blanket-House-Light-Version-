@@ -123,8 +123,8 @@ export default function BookingsPage() {
             {STAY_OPTIONS.map((s) => <option key={s.slug} value={s.slug}>{s.label}</option>)}
           </select>
         </label>
-        <label className="adm-filter"><span>Received from</span><input type="date" className="adm-input adm-input--sm" value={params.get("from") ?? ""} onChange={(e) => setParam("from", e.target.value)} /></label>
-        <label className="adm-filter"><span>Received to</span><input type="date" className="adm-input adm-input--sm" value={params.get("to") ?? ""} onChange={(e) => setParam("to", e.target.value)} /></label>
+        <label className="adm-filter adm-filter--date"><span>Received from</span><input type="date" className="adm-input adm-input--sm" value={params.get("from") ?? ""} onChange={(e) => setParam("from", e.target.value)} /></label>
+        <label className="adm-filter adm-filter--date"><span>Received to</span><input type="date" className="adm-input adm-input--sm" value={params.get("to") ?? ""} onChange={(e) => setParam("to", e.target.value)} /></label>
         {filtered && <button type="button" className="adm-link adm-filters__clear" onClick={() => { setQ(""); setParams({}, { replace: true }); }}>Clear filters</button>}
       </div>
 

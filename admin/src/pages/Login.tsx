@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth";
+import logo from "../../../src/assets/logo-blanket.webp";
 
 export default function LoginPage() {
   const { admin, loading, login } = useAuth();
@@ -29,9 +30,12 @@ export default function LoginPage() {
     <div className="adm">
       <main className="adm-login">
         <div className="adm-login__card">
-          <p className="adm-brand adm-brand--lg">Blanket <span>Blog admin</span></p>
+          <div className="adm-login__logo">
+            <img src={logo} alt="Blanket Hotel & Spa" className="adm-logo adm-logo--lg" />
+            <span>Admin</span>
+          </div>
           <h1 className="adm-h1">Log in</h1>
-          <p className="adm-hint">Sign in to write and manage blog posts.</p>
+          <p className="adm-hint">Sign in to manage bookings and blog posts.</p>
           <form onSubmit={submit} className="adm-login__form">
             {error && <p className="adm-alert adm-alert--bad" role="alert">{error}</p>}
             <label className="adm-label" htmlFor="email">Email</label>
