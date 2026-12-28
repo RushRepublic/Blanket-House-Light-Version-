@@ -79,6 +79,65 @@ export async function listAllPosts(): Promise<Post[]> {
   return rows.map(toPost);
 }
 
+function checkCategory(category: string): string {
+  if (!category) return "Please choose a category.";
+  if (category.length > 40) return "Keep the category name under 40 characters.";
+  if (/[<>]/.test(category)) return "Please use letters and numbers only in the category name.";
+  return "";
+}
+
+const isBuiltIn = (name: string) => POST_CATEGORIES.some((c) => c.toLowerCase() === name.toLowerCase());
+
+/** Built-in categories first (unless deleted), then the ones staff added, then any that posts still use. */
+export async function listCategories(): Promise<string[]> {
+  const added = await query<{ name: string }>(`SELECT name FROM categories ORDER BY name`);
+  const used = await query<{ category: string }>(`SELECT DISTINCT category FROM posts WHERE category <> '' ORDER BY category`);
+  const hidden = (await query<{ name: string }>(`SELECT name FROM hidden_categories`)).map((r) => r.name.toLowerCase());
+  const all: string[] = POST_CATEGORIES.filter((c) => !hidden.includes(c.toLowerCase()));
+  for (const n of [...added.map((r) => r.name), ...used.map((r) => r.category)]) {
+    if (!all.some((h) => h.toLowerCase() === n.toLowerCase())) all.push(n);
+  }
+  return all;
+}
+
+/** Saves a new category so it is offered in the editor from now on. Reuses an existing spelling if there is one. */
+export async function addCategory(raw: string): Promise<{ ok: true; name: string } | { ok: false; error: string }> {
+  const typed = raw.trim().replace(/\s+/g, " ");
+  const problem = checkCategory(typed);
+  if (problem) return { ok: false, error: problem };
+  const known = (await listCategories()).find((c) => c.toLowerCase() === typed.toLowerCase());
+  if (known) return { ok: true, name: known };
+  const builtIn = POST_CATEGORIES.find((c) => c.toLowerCase() === typed.toLowerCase());
+  if (builtIn) {
+    // Adding a built-in one that was deleted brings it back.
+    await execute(`DELETE FROM hidden_categories WHERE name = ?`, [builtIn]);
+    return { ok: true, name: builtIn };
+  }
+  await execute(`INSERT IGNORE INTO categories (name) VALUES (?)`, [typed]);
+  return { ok: true, name: typed };
+}
+
+/** How many posts use each category (drafts included). */
+export async function categoryCounts(): Promise<Record<string, number>> {
+  const rows = await query<{ category: string; n: number }>(`SELECT category, COUNT(*) AS n FROM posts GROUP BY category`);
+  const out: Record<string, number> = {};
+  for (const r of rows) out[r.category] = Number(r.n);
+  return out;
+}
+
+/** Deletes a category. Refused while any post still uses it, so no post is ever left without one. */
+export async function deleteCategory(raw: string): Promise<{ ok: true } | { ok: false; status: number; error: string }> {
+  const typed = raw.trim().replace(/\s+/g, " ");
+  const name = (await listCategories()).find((c) => c.toLowerCase() === typed.toLowerCase());
+  if (!name) return { ok: false, status: 404, error: "That category no longer exists." };
+  const rows = await query<{ n: number }>(`SELECT COUNT(*) AS n FROM posts WHERE category = ?`, [name]);
+  const n = Number(rows[0]?.n ?? 0);
+  if (n > 0) return { ok: false, status: 409, error: `"${name}" is used by ${n} post${n === 1 ? "" : "s"}. Move ${n === 1 ? "it" : "them"} to another category first.` };
+  await execute(`DELETE FROM categories WHERE name = ?`, [name]);
+  if (isBuiltIn(name)) await execute(`INSERT IGNORE INTO hidden_categories (name) VALUES (?)`, [name]);
+  return { ok: true };
+}
+
 export async function getPostById(id: number): Promise<Post | null> {
   const rows = await query<PostRow>(`SELECT * FROM posts WHERE id = ? LIMIT 1`, [id]);
   return rows[0] ? toPost(rows[0]) : null;
@@ -111,8 +170,10 @@ export function validatePost(raw: Record<string, unknown>): { value?: PostInput;
   if (!slug) errors.slug = "The page address could not be made. Please type one.";
   else if (slug.length > 160) errors.slug = "Keep the address under 160 characters.";
 
-  const category = s("category");
-  if (!(POST_CATEGORIES as readonly string[]).includes(category)) errors.category = "Please choose a category.";
+  // Any category is allowed (the editor can add new ones); keep it short, plain and tidy.
+  const category = s("category").replace(/\s+/g, " ");
+  const categoryProblem = checkCategory(category);
+  if (categoryProblem) errors.category = categoryProblem;
 
   const excerpt = s("excerpt");
   if (!excerpt) errors.excerpt = "Please write a short summary.";
@@ -217,6 +278,69 @@ export async function purgeUnusedMedia(): Promise<void> {
   await removeMedia(stale);
 }
 
+// ---------- Quick actions on the list: publish / make draft / delete many posts at once ----------
+
+export type BulkAction = "publish" | "draft" | "delete" | "duplicate";
+export type BulkSkip = { id: number; title: string; reason: string };
+
+export async function bulkPosts(ids: number[], action: BulkAction): Promise<{ done: number; skipped: BulkSkip[]; slugs: string[] }> {
+  const marks = ids.map(() => "?").join(",");
+  const posts = await query<PostRow>(`SELECT * FROM posts WHERE id IN (${marks})`, ids);
+  const slugs = posts.map((p) => p.slug);
+  const skipped: BulkSkip[] = [];
+  let targets = posts;
+
+  if (action === "publish") {
+    // Same rules as the editor: a published post needs a cover photo and some text.
+    targets = posts.filter((p) => {
+      if (p.status === "published") return false;
+      if (!p.cover_id) skipped.push({ id: p.id, title: p.title, reason: "it has no cover photo" });
+      else if (!p.body.replace(/<[^>]*>/g, "").trim()) skipped.push({ id: p.id, title: p.title, reason: "it has no text yet" });
+      else return true;
+      return false;
+    });
+  } else if (action === "draft") {
+    targets = posts.filter((p) => p.status !== "draft");
+  }
+
+  if (action === "duplicate") {
+    // A copy is always saved as a draft with no publish date, so it never goes live by accident.
+    let done = 0;
+    for (const p of posts) {
+      const slug = await uniqueSlug(`${p.slug.slice(0, 140)}-copy`);
+      await execute(
+        `INSERT INTO posts (title, slug, category, excerpt, body, cover_id, cover_alt, status, published_at, seo_title, seo_description)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 'draft', NULL, ?, ?)`,
+        [`${p.title.slice(0, 190)} (copy)`, slug, p.category, p.excerpt, p.body, p.cover_id, p.cover_alt, p.seo_title, p.seo_description],
+      );
+      done++;
+    }
+    return { done, skipped, slugs };
+  }
+
+  const tmarks = targets.map(() => "?").join(",");
+  const tids = targets.map((p) => p.id);
+  if (tids.length > 0) {
+    if (action === "delete") {
+      await execute(`DELETE FROM posts WHERE id IN (${tmarks})`, tids);
+      try {
+        await purgeUnusedMedia();
+      } catch (err) {
+        console.error("[posts] media cleanup failed:", (err as Error).message);
+      }
+    } else if (action === "draft") {
+      await execute(`UPDATE posts SET status = 'draft' WHERE id IN (${tmarks})`, tids);
+    } else {
+      // Publish now, unless the post already has a date that has passed (then keep it).
+      await execute(
+        `UPDATE posts SET status = 'published', published_at = IF(published_at IS NULL OR published_at > UTC_TIMESTAMP(), UTC_TIMESTAMP(), published_at) WHERE id IN (${tmarks})`,
+        tids,
+      );
+    }
+  }
+  return { done: tids.length, skipped, slugs };
+}
+
 // ---------- One call for "save this form" (used by the admin API) ----------
 
 export type SaveResult =
@@ -224,6 +348,12 @@ export type SaveResult =
   | { ok: false; status: number; errors: FieldErrors };
 
 export async function savePost(id: number | null, raw: Record<string, unknown>): Promise<SaveResult> {
+  // "nature" and "Nature" are the same category: reuse the spelling that already exists.
+  const typed = String(raw.category ?? "").trim().replace(/\s+/g, " ");
+  if (typed) {
+    const known = (await listCategories()).find((c) => c.toLowerCase() === typed.toLowerCase());
+    if (known) raw = { ...raw, category: known };
+  }
   const { value, errors } = validatePost(raw);
   if (!value) return { ok: false, status: 422, errors };
 
@@ -233,5 +363,6 @@ export async function savePost(id: number | null, raw: Record<string, unknown>):
   const savedId = id ?? (await createPost(value));
   if (id) await updatePost(id, value);
   const post = (await getPostById(savedId))!;
+  await addCategory(post.category).catch(() => {}); // remembered even if every post using it is later deleted
   return { ok: true, post, previousSlug: before?.slug ?? null };
 }

@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider, createBrowserRouter, Navigate } from "react-router-dom";
 import { AuthProvider } from "./auth";
+import { ConfirmProvider } from "./confirm";
 import Shell from "./Shell";
 import LoginPage from "./pages/Login";
 import DashboardPage from "./pages/Dashboard";
@@ -40,7 +41,9 @@ const router = createBrowserRouter(
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <AuthProvider>
-      <RouterProvider router={router} />
+      <ConfirmProvider>
+        <RouterProvider router={router} />
+      </ConfirmProvider>
     </AuthProvider>
   </StrictMode>,
 );

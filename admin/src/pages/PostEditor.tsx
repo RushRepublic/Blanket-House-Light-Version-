@@ -6,8 +6,10 @@ import Image from "@tiptap/extension-image";
 import Placeholder from "@tiptap/extension-placeholder";
 import { POST_CATEGORIES, slugify, type FieldErrors, type Post, type PostPayload } from "../../../backend/shared";
 import { api, ApiError } from "../api";
+import { useConfirm } from "../confirm";
 
 const SITE_HOST = window.location.host;
+const NEW_CATEGORY = "__new__";
 
 const toLocalInput = (iso: string | null) => {
   if (!iso) return "";
@@ -100,6 +102,7 @@ export default function PostEditorPage() {
 }
 
 function PostForm({ initial }: { initial: Post | null }) {
+  const confirm = useConfirm();
   const nav = useNavigate();
   const location = useLocation();
   const [saved, setSaved] = useState<Post | null>(initial); // the version currently stored on the server
@@ -109,6 +112,48 @@ function PostForm({ initial }: { initial: Post | null }) {
   const [slug, setSlug] = useState(initial?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(Boolean(initial?.slug));
   const [category, setCategory] = useState(initial?.category ?? "");
+  const [categories, setCategories] = useState<string[]>([...POST_CATEGORIES]);
+  const [addingCategory, setAddingCategory] = useState(false);
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  const [manageOpen, setManageOpen] = useState(false);
+  const [catBusy, setCatBusy] = useState(false);
+  const [catError, setCatError] = useState("");
+  const addCategory = async () => {
+    if (!category.trim() || catBusy) return;
+    setCatBusy(true);
+    setCatError("");
+    try {
+      const r = await api<{ name: string; categories: string[]; counts: Record<string, number> }>("/categories", { method: "POST", body: { name: category } });
+      setCategories(r.categories);
+      setCounts(r.counts);
+      setCategory(r.name);
+      setAddingCategory(false);
+      dirty.current = true;
+    } catch (e) {
+      setCatError((e as Error).message);
+    } finally {
+      setCatBusy(false);
+    }
+  };
+  const removeCategory = async (name: string) => {
+    if (catBusy) return;
+    if (!(await confirm({ title: `Delete the category "${name}"?`, message: "This cannot be undone. Posts are not affected.", confirmLabel: "Delete category", danger: true }))) return;
+    setCatBusy(true);
+    setCatError("");
+    try {
+      const r = await api<{ categories: string[]; counts: Record<string, number> }>("/categories", { method: "DELETE", body: { name } });
+      setCategories(r.categories);
+      setCounts(r.counts);
+      if (category === name) setCategory("");
+    } catch (e) {
+      setCatError((e as Error).message);
+    } finally {
+      setCatBusy(false);
+    }
+  };
+  useEffect(() => {
+    api<{ categories: string[]; counts: Record<string, number> }>("/categories").then((r) => { setCategories(r.categories); setCounts(r.counts); }).catch(() => {});
+  }, []);
   const [excerpt, setExcerpt] = useState(initial?.excerpt ?? "");
   const [body, setBody] = useState(initial?.body ?? "");
   const [coverId, setCoverId] = useState<number | null>(initial?.coverId ?? null);
@@ -138,9 +183,8 @@ function PostForm({ initial }: { initial: Post | null }) {
   const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty.current && currentLocation.pathname !== nextLocation.pathname);
   useEffect(() => {
     if (blocker.state !== "blocked") return;
-    if (window.confirm("You have changes that are not saved. Leave without saving?")) blocker.proceed();
-    else blocker.reset();
-  }, [blocker]);
+    void confirm({ title: "Leave without saving?", message: "You have changes that are not saved. If you leave now they will be lost.", confirmLabel: "Leave page", cancelLabel: "Keep editing", danger: true }).then((ok) => (ok ? blocker.proceed() : blocker.reset()));
+  }, [blocker, confirm]);
 
   const photoInput = useRef<HTMLInputElement>(null);
 
@@ -229,6 +273,9 @@ function PostForm({ initial }: { initial: Post | null }) {
         nav(`/posts/${r.post.id}`, { replace: true, state: { saved: message } });
       } else {
         setSaved(r.post);
+        setCategory(r.post.category);
+        setAddingCategory(false);
+        setCategories((old) => (old.some((c) => c === r.post.category) ? old : [...old, r.post.category]));
         setSlug(r.post.slug);
         setWhen(toLocalInput(r.post.publishedAt));
         setBanner(message);
@@ -244,7 +291,7 @@ function PostForm({ initial }: { initial: Post | null }) {
   };
 
   const remove = async () => {
-    if (!saved || !window.confirm(`Delete "${saved.title}"? This cannot be undone.`)) return;
+    if (!saved || !(await confirm({ title: `Delete "${saved.title}"?`, message: "The post and its address will be removed. This cannot be undone.", confirmLabel: "Delete post", danger: true }))) return;
     try {
       await api(`/posts/${saved.id}`, { method: "DELETE", body: {} });
       dirty.current = false;
@@ -287,24 +334,6 @@ function PostForm({ initial }: { initial: Post | null }) {
               <input id="title" className="adm-input adm-input--lg" value={title} onChange={(e) => onTitle(e.target.value)} maxLength={200} placeholder="A short, clear headline" autoComplete="off" />
               {fe("title")}
 
-              <label className="adm-label" htmlFor="slug">Page address</label>
-              <div className="adm-slug">
-                <span>{SITE_HOST}/blog/</span>
-                <input
-                  id="slug"
-                  className="adm-input"
-                  value={slug}
-                  onChange={(e) => {
-                    setSlug(slugify(e.target.value));
-                    setSlugTouched(true);
-                  }}
-                  maxLength={160}
-                  autoComplete="off"
-                />
-              </div>
-              <p className="adm-hint">Made from the title. Use short lowercase words. Changing it after publishing breaks old links to this post.</p>
-              {fe("slug")}
-
               <label className="adm-label" htmlFor="excerpt">Short summary <span className="adm-count">{excerpt.length}/240</span></label>
               <textarea id="excerpt" className="adm-input" rows={3} value={excerpt} onChange={(e) => setExcerpt(e.target.value)} maxLength={240} placeholder="One or two sentences shown on the blog list and the home page." />
               {fe("excerpt")}
@@ -332,7 +361,25 @@ function PostForm({ initial }: { initial: Post | null }) {
 
             <section className="adm-card">
               <h2 className="adm-h2">Search engines (SEO)</h2>
-              <p className="adm-hint">What Google shows for this post. Leave blank to use the title and summary.</p>
+              <p className="adm-hint">The page address and what Google shows for this post. Leave the meta title and description blank to use the title and summary.</p>
+
+              <label className="adm-label" htmlFor="slug">Page address</label>
+              <div className="adm-slug">
+                <span>{SITE_HOST}/blog/</span>
+                <input
+                  id="slug"
+                  className="adm-input"
+                  value={slug}
+                  onChange={(e) => {
+                    setSlug(slugify(e.target.value));
+                    setSlugTouched(true);
+                  }}
+                  maxLength={160}
+                  autoComplete="off"
+                />
+              </div>
+              <p className="adm-hint">Made from the title. Use short lowercase words. Changing it after publishing breaks old links to this post.</p>
+              {fe("slug")}
 
               <label className="adm-label" htmlFor="seoTitle">Meta title <span className="adm-count">{seoTitle.length}/60</span></label>
               <input id="seoTitle" className="adm-input" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} maxLength={200} placeholder={title || "Same as the title"} />
@@ -377,13 +424,70 @@ function PostForm({ initial }: { initial: Post | null }) {
 
             <section className="adm-card">
               <h2 className="adm-h2">Category</h2>
-              <select className="adm-input" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
+              <select
+                className="adm-input"
+                value={addingCategory ? NEW_CATEGORY : category}
+                onChange={(e) => {
+                  if (e.target.value === NEW_CATEGORY) {
+                    setAddingCategory(true);
+                    setCategory("");
+                  } else {
+                    setAddingCategory(false);
+                    setCategory(e.target.value);
+                  }
+                }}
+                aria-label="Category"
+              >
                 <option value="">Choose…</option>
-                {POST_CATEGORIES.map((c) => (
+                {(category && !addingCategory && !categories.includes(category) ? [...categories, category] : categories).map((c) => (
                   <option key={c} value={c}>{c}</option>
                 ))}
+                <option value={NEW_CATEGORY} className="adm-newopt">+ Add a new category…</option>
               </select>
+              {addingCategory && (
+                <>
+                  <label className="adm-label" htmlFor="newCategory">New category name</label>
+                  <input
+                    id="newCategory"
+                    className="adm-input"
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void addCategory(); } }}
+                    maxLength={40}
+                    placeholder="e.g. Festivals"
+                    autoComplete="off"
+                    autoFocus
+                  />
+                  {catError && <p className="adm-err" role="alert">{catError}</p>}
+                  <div className="adm-catactions">
+                    <button type="button" className="adm-btn adm-btn--small adm-btn--primary" disabled={catBusy || !category.trim()} onClick={() => void addCategory()}>Add category</button>
+                    <button type="button" className="adm-link" onClick={() => { setAddingCategory(false); setCategory(""); setCatError(""); }}>Cancel</button>
+                  </div>
+                  <p className="adm-hint">It is added to the list straight away and stays there for every post.</p>
+                </>
+              )}
               {fe("category")}
+              {!addingCategory && (
+                <button type="button" className="adm-link adm-managelink" onClick={() => { setManageOpen((v) => !v); setCatError(""); }}>
+                  {manageOpen ? "Hide category list" : "Delete a category…"}
+                </button>
+              )}
+              {manageOpen && !addingCategory && (
+                <ul className="adm-catlist">
+                  {categories.map((c) => {
+                    const n = counts[c] ?? 0;
+                    return (
+                      <li key={c}>
+                        <span>{c}<small>{n > 0 ? ` · ${n} post${n === 1 ? "" : "s"}` : ""}</small></span>
+                        {n > 0
+                          ? <span className="adm-catlist__used" title="Move its posts to another category first">In use</span>
+                          : <button type="button" className="adm-link adm-link--danger" disabled={catBusy} onClick={() => void removeCategory(c)}>Delete</button>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              {manageOpen && catError && !addingCategory && <p className="adm-err" role="alert">{catError}</p>}
             </section>
 
             <section className="adm-card">

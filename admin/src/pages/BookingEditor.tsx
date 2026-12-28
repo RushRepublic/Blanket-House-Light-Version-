@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BOOKING_STATUSES, STAY_OPTIONS, sourceLabel, type Booking, type BookingErrors } from "../../../backend/shared";
 import { ApiError, api } from "../api";
+import { useConfirm } from "../confirm";
 
 type Form = { status: string; stay: string; guestName: string; phone: string; email: string; checkIn: string; checkOut: string; guests: string; notes: string };
 const blank: Form = { status: "confirmed", stay: "all", guestName: "", phone: "", email: "", checkIn: "", checkOut: "", guests: "", notes: "" };
@@ -9,6 +10,7 @@ const blank: Form = { status: "confirmed", stay: "all", guestName: "", phone: ""
 const fromBooking = (b: Booking): Form => ({ status: b.status, stay: b.stay, guestName: b.guestName, phone: b.phone, email: b.email, checkIn: b.checkIn ?? "", checkOut: b.checkOut ?? "", guests: b.guests, notes: b.notes });
 
 export default function BookingEditorPage() {
+  const confirm = useConfirm();
   const { id } = useParams();
   const navigate = useNavigate();
   const [form, setForm] = useState<Form>(blank);
@@ -57,7 +59,7 @@ export default function BookingEditorPage() {
   };
 
   const remove = async () => {
-    if (!id || !window.confirm("Delete this booking? This cannot be undone.")) return;
+    if (!id || !(await confirm({ title: "Delete this booking?", message: "This cannot be undone.", confirmLabel: "Delete booking", danger: true }))) return;
     setBusy(true);
     try {
       await api(`/bookings/${id}`, { method: "DELETE" });

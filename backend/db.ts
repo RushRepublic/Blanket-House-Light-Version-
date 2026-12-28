@@ -97,6 +97,17 @@ const SCHEMA = [
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     KEY idx_clicks_created (created_at, kind)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  // Categories added by staff in the post editor (the built-in ones live in code).
+  `CREATE TABLE IF NOT EXISTS categories (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(40) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_categories_name (name)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  // Built-in categories that staff have deleted (they stay in code, so this just hides them).
+  `CREATE TABLE IF NOT EXISTS hidden_categories (
+    name VARCHAR(40) NOT NULL PRIMARY KEY
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 ];
 
 // Columns added after the first release. Each is added only if missing, so this is safe on every start
