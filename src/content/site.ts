@@ -25,7 +25,7 @@ export const nav = [
   { label: "Journeys", href: "/best-time-to-voisit-kerala" },
   { label: "Offers", href: "/offers" },
   { label: "Destinations", href: "#destinations" },
-  { label: "Journal", href: "/blog" },
+  { label: "Journal", href: "#journal" },
   { label: "Careers", href: "/careers" },
 ];
 
