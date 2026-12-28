@@ -2251,6 +2251,28 @@ main > section {
   writing-mode: vertical-rl; text-orientation: upright;
   font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
 }
+/* Items sit in a wrapper so they can be switched off together while the bar is docked. */
+.sticky-widget__items { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
+.sticky-widget__tab { display: none; }
+/* Phones and small tablets: the bar is docked, with only a small tab showing at the right edge.
+   Swiping or tapping the tab slides the whole bar out. */
+@media (max-width: 900px) {
+  .sticky-widget[data-docked="true"] {
+    touch-action: pan-y;
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    transform: translateY(-50%) translateX(calc(100% - 18px));
+  }
+  .sticky-widget[data-docked="true"][data-open="true"] { transform: translateY(-50%) translateX(0); }
+  .sticky-widget[data-docked="true"][data-open="false"] { box-shadow: -2px 4px 14px rgba(0, 0, 0, 0.18); }
+  .sticky-widget[data-docked="true"] .sticky-widget__tab {
+    position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; width: 18px; padding: 0;
+    display: grid; place-items: center; background: var(--gold); border: 0; color: #fff; cursor: pointer;
+    transition: opacity 0.3s;
+  }
+  .sticky-widget[data-docked="true"] .sticky-widget__tab svg { width: 14px; height: 14px; stroke-width: 2.4; }
+  .sticky-widget[data-docked="true"][data-open="true"] .sticky-widget__tab { opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-widget[data-docked="true"] { transition: none; } }
 @media (max-width: 640px) {
   .sticky-widget { width: 42px; }
   .sticky-widget__item { padding: 12px 0; }
