@@ -91,7 +91,7 @@ export default function PostEditorPage() {
     return (
       <>
         <p className="adm-alert adm-alert--bad" role="alert">{error}</p>
-        <Link to="/" className="adm-btn">Back to posts</Link>
+        <Link to="/posts" className="adm-btn">Back to posts</Link>
       </>
     );
   }
@@ -248,7 +248,7 @@ function PostForm({ initial }: { initial: Post | null }) {
     try {
       await api(`/posts/${saved.id}`, { method: "DELETE", body: {} });
       dirty.current = false;
-      nav("/?deleted=1");
+      nav("/posts?deleted=1");
     } catch (e) {
       setErrors({ form: (e as Error).message });
     }
@@ -264,7 +264,7 @@ function PostForm({ initial }: { initial: Post | null }) {
     <>
       <div className="adm-pagehead">
         <div>
-          <p className="adm-crumb"><Link to="/">Posts</Link> / {saved ? "Edit" : "New"}</p>
+          <p className="adm-crumb"><Link to="/posts">Posts</Link> / {saved ? "Edit" : "New"}</p>
           <h1 className="adm-h1">{saved ? saved.title : "New post"}</h1>
         </div>
         {saved && (

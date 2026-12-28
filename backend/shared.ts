@@ -61,3 +61,65 @@ export type PostPayload = {
 export type FieldErrors = Partial<Record<keyof PostPayload | "form", string>>;
 
 export type AdminUser = { id: number; email: string };
+
+// ---------- Bookings ----------
+
+/** The resorts a booking can be for. "all" is what the website's booking widget sends when no resort is picked. */
+export const STAY_OPTIONS = [
+  { slug: "blanket-days-thekkady", label: "Blanket Days, Thekkady" },
+  { slug: "blanket-riverside-munnar", label: "Blanket Riverside, Munnar" },
+  { slug: "blanket-hotel-munnar", label: "Blanket Hotel, Munnar" },
+  { slug: "all", label: "Any resort" },
+] as const;
+export const stayLabel = (slug: string) => STAY_OPTIONS.find((s) => s.slug === slug)?.label ?? (slug || "Any resort");
+
+/** widget = someone pressed "Begin your stay"; form = they also left contact details; manual = added by staff. */
+export type BookingSource = "widget" | "form" | "manual";
+export type BookingStatus = "new" | "confirmed" | "cancelled";
+export const BOOKING_SOURCES: { value: BookingSource; label: string }[] = [
+  { value: "widget", label: "Booking widget" },
+  { value: "form", label: "Enquiry form" },
+  { value: "manual", label: "Added by staff" },
+];
+export const BOOKING_STATUSES: { value: BookingStatus; label: string }[] = [
+  { value: "new", label: "New" },
+  { value: "confirmed", label: "Confirmed" },
+  { value: "cancelled", label: "Cancelled" },
+];
+export const sourceLabel = (s: string) => BOOKING_SOURCES.find((x) => x.value === s)?.label ?? s;
+
+export type Booking = {
+  id: number;
+  source: BookingSource;
+  status: BookingStatus;
+  stay: string;
+  guestName: string;
+  email: string;
+  phone: string;
+  checkIn: string | null; // YYYY-MM-DD
+  checkOut: string | null;
+  guests: string;
+  notes: string;
+  page: string;
+  createdAt: string; // ISO, UTC
+};
+
+export type BookingPayload = Omit<Booking, "id" | "page" | "createdAt">;
+export type BookingErrors = Partial<Record<keyof BookingPayload | "form", string>>;
+
+export type ClickKind = "reserve" | "call" | "whatsapp" | "email";
+export const CLICK_KINDS: { value: ClickKind; label: string }[] = [
+  { value: "reserve", label: "Reserve button" },
+  { value: "call", label: "Call" },
+  { value: "whatsapp", label: "WhatsApp" },
+  { value: "email", label: "Email" },
+];
+
+export type DashboardStats = {
+  totals: { all: number; today: number; week: number; month: number; confirmed: number; cancelled: number };
+  bySource: Record<BookingSource, number>;
+  byStay: { stay: string; count: number }[];
+  daily: { date: string; widget: number; form: number; manual: number }[]; // last 30 days, oldest first
+  clicks: Record<ClickKind, number>; // last 30 days
+  recent: Booking[];
+};

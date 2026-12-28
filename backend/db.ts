@@ -72,6 +72,31 @@ const SCHEMA = [
     UNIQUE KEY uq_posts_slug (slug),
     KEY idx_posts_public (status, published_at)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  `CREATE TABLE IF NOT EXISTS bookings (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    source VARCHAR(10) NOT NULL,
+    status VARCHAR(12) NOT NULL DEFAULT 'new',
+    stay VARCHAR(60) NOT NULL DEFAULT 'all',
+    guest_name VARCHAR(120) NOT NULL DEFAULT '',
+    email VARCHAR(190) NOT NULL DEFAULT '',
+    phone VARCHAR(40) NOT NULL DEFAULT '',
+    check_in DATE NULL,
+    check_out DATE NULL,
+    guests VARCHAR(40) NOT NULL DEFAULT '',
+    notes TEXT NOT NULL,
+    page VARCHAR(200) NOT NULL DEFAULT '',
+    token CHAR(32) NOT NULL DEFAULT '',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_bookings_created (created_at),
+    KEY idx_bookings_source (source, status)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  `CREATE TABLE IF NOT EXISTS click_events (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    kind VARCHAR(12) NOT NULL,
+    page VARCHAR(200) NOT NULL DEFAULT '',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_clicks_created (created_at, kind)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 ];
 
 // Columns added after the first release. Each is added only if missing, so this is safe on every start

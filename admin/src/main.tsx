@@ -4,6 +4,9 @@ import { RouterProvider, createBrowserRouter, Navigate } from "react-router-dom"
 import { AuthProvider } from "./auth";
 import Shell from "./Shell";
 import LoginPage from "./pages/Login";
+import DashboardPage from "./pages/Dashboard";
+import BookingsPage from "./pages/Bookings";
+import BookingEditorPage from "./pages/BookingEditor";
 import PostsPage from "./pages/Posts";
 import PostEditorPage from "./pages/PostEditor";
 import AccountPage from "./pages/Account";
@@ -19,7 +22,11 @@ const router = createBrowserRouter(
       path: "/",
       element: <Shell />,
       children: [
-        { index: true, element: <PostsPage /> },
+        { index: true, element: <DashboardPage /> },
+        { path: "bookings", element: <BookingsPage /> },
+        { path: "bookings/new", element: <BookingEditorPage /> },
+        { path: "bookings/:id", element: <BookingEditorPage /> },
+        { path: "posts", element: <PostsPage /> },
         { path: "posts/new", element: <PostEditorPage /> },
         { path: "posts/:id", element: <PostEditorPage /> },
         { path: "account", element: <AccountPage /> },

@@ -10,9 +10,11 @@ export default function Shell() {
     <div className="adm">
       <header className="adm-top">
         <div className="adm-top__in">
-          <NavLink to="/" className="adm-brand">Blanket <span>Blog admin</span></NavLink>
+          <NavLink to="/" className="adm-brand">Blanket <span>Admin</span></NavLink>
           <nav className="adm-nav" aria-label="Admin">
-            <NavLink to="/" end>Posts</NavLink>
+            <NavLink to="/" end>Dashboard</NavLink>
+            <NavLink to="/bookings">Bookings</NavLink>
+            <NavLink to="/posts">Blog posts</NavLink>
             <NavLink to="/account">Account</NavLink>
             <a href="/blog" target="_blank" rel="noopener noreferrer">View blog</a>
           </nav>

@@ -510,6 +510,27 @@ em { font-style: italic; }
 }
 .booking__submit { margin-left: 10px; min-height: 56px; align-self: center; }
 .booking__note { grid-column: 1 / -1; padding: 10px 24px 4px; font-size: var(--fs-small); color: rgba(247, 245, 238, 0.68); }
+.booking__note--ok { color: #d8b273; }
+.booking__note--bad { color: #f0b3a6; padding-top: 4px; }
+/* Contact details shown after a search; same dark glass, so it reads as part of the widget. */
+.booking__enquiry {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr 1.4fr auto; align-items: end; gap: 0;
+  margin-top: 6px; padding: 8px 0 2px 0; border-top: 1px solid rgba(247, 245, 238, 0.16);
+}
+.booking__mini { display: grid; gap: 4px; padding: 10px 24px; border-right: 1px solid rgba(247, 245, 238, 0.16); min-width: 0; }
+.booking__mini span { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #d8b273; }
+.booking__mini input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(247, 245, 238, 0.28); padding: 4px 0; min-height: 32px; color: #f7f5ee; font-size: 1rem; }
+.booking__mini input:focus { outline: none; border-bottom-color: #d8b273; }
+.booking__mini em { font-style: normal; font-size: 0.78rem; color: #f0b3a6; }
+.booking__mini--wide { border-right: 0; }
+.booking__send { margin-left: 10px; min-height: 52px; align-self: center; }
+.booking__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 1100px) {
+  .booking__enquiry { grid-template-columns: 1fr 1fr; padding: 8px 10px; }
+  .booking__mini { border-right: 0; padding: 8px 14px; }
+  .booking__mini--wide, .booking__send { grid-column: 1 / -1; }
+  .booking__send { margin: 8px 0 0; }
+}
 
 /* ==========================================================================
    Intro — editorial statement with a small photo collage alongside

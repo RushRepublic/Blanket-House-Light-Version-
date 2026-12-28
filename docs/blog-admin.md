@@ -72,3 +72,22 @@ Take one before any big change, and on a schedule once the client is publishing 
 - Database changes should only ever add columns or tables, so older code keeps working after a rollback.
 - The login locks an email and address for 15 minutes after 6 wrong attempts (reset if the server restarts).
 - Changing the password signs out every other login. Writes to the API are refused unless they come from the site itself.
+
+## Bookings and the dashboard
+
+The admin also tracks booking activity. Nothing extra to set up: the two tables (`bookings`, `click_events`) are created automatically, and the same database and environment variables are used.
+
+What is counted:
+
+| Source | What it means |
+|---|---|
+| Booking widget | A visitor pressed "Begin your stay" with check-in and check-out dates filled in. This is interest, not a confirmed reservation. |
+| Enquiry form | After a search, the visitor left their name and a phone or email. That search becomes one enquiry (it is never counted twice). |
+| Added by staff | A booking entered by hand in the admin (Bookings, Add a booking): phone, WhatsApp, walk-in. |
+
+The side bar's Reserve, Call, WhatsApp and Email buttons are counted separately as "button clicks" on the dashboard.
+
+- **Dashboard:** today, last 7 days, last 30 days and all-time totals, a 30-day chart, a split by source and resort, and the latest bookings. Cancelled bookings are not counted. Days use Indian time.
+- **Bookings page:** search and filter, change a status from the list (New, Confirmed, Cancelled), edit or delete, and **Download for Excel** (a CSV of whatever the filters show).
+- **Spam protection:** the public endpoints only accept requests from the site itself, are rate limited per visitor, and the enquiry form has a hidden trap field for bots.
+- **When the real booking engine is connected:** the widget's TODO in `src/components/BookingBar.tsx` is where to hand the search to it. The click is already counted before that.
