@@ -1731,6 +1731,9 @@ em { font-style: italic; }
   .chapter__rooms { gap: 8px; }
   .chapter__rooms li { padding: 6px 12px; font-size: 0.75rem; }
   .chapter__ctas { margin-top: 18px; gap: 14px 24px; }
+  /* The card grows to fit its content (the Hotel & Spa card has four room pills) instead of clipping the Step inside button at the torn bottom edge. */
+  .chapter { height: auto; }
+  .chapter__body { position: relative; inset: auto; min-height: inherit; padding-bottom: 56px; }
   .chapter__ghost-row { height: clamp(44px, 11vw, 90px); margin-bottom: clamp(6px, 1.5vw, 14px); }
 
   .moments-book { width: 94vw; height: auto; min-height: 0; aspect-ratio: 8 / 5; }
@@ -1750,6 +1753,7 @@ em { font-style: italic; }
   }
   .seasons__media { flex: none; height: 42vh; min-height: 260px; margin: 0; }
   .seasons__body, .seasons__top { display: contents; }
+  .seasons .dest-toggle { align-self: center; justify-self: center; margin-inline: auto; }
   .dest__head { order: -1; }
 
   /* These three heading blocks keep their desktop side-by-side-with-media left alignment, but
