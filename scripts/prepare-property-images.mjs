@@ -10,6 +10,7 @@ import sharp from 'sharp';
 const SOURCE_ROOT = [path.resolve(process.cwd(), 'Images'), path.resolve(process.cwd(), '..', 'Images')].find((d) => fs.existsSync(d));
 const PROPERTIES_DIR = path.resolve(process.cwd(), 'src', 'properties');
 const MAX_EDGE = 2560;
+const GALLERY_EDGE = 1600; // gallery-only photos are shown small or in the viewer, so they are made smaller
 const only = process.argv[2];
 
 if (!SOURCE_ROOT) {
@@ -34,7 +35,7 @@ for (const slug of slugs) {
   const dir = path.join(PROPERTIES_DIR, slug, 'images');
   const manifestPath = path.join(dir, 'manifest.json');
   if (!fs.existsSync(manifestPath)) continue;
-  const { library, images } = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const { library, images, gallery = {} } = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   console.log(`\n${slug}`);
   for (const [name, rel] of Object.entries(images)) {
     const out = path.join(dir, `${name}.jpg`);
@@ -47,5 +48,19 @@ for (const slug of slugs) {
       .jpeg({ quality: 80, mozjpeg: true, progressive: true })
       .toFile(out);
     console.log('  wrote', name, `${info.width}x${info.height}`, `${(info.size / 1024).toFixed(0)}KB`);
+  }
+  // Gallery-only photos go in images/gallery/.
+  fs.mkdirSync(path.join(dir, 'gallery'), { recursive: true });
+  for (const [name, rel] of Object.entries(gallery)) {
+    const out = path.join(dir, 'gallery', `${name}.jpg`);
+    if (fs.existsSync(out)) continue;
+    const src = findSource(library, rel);
+    if (!src) { console.warn('  MISSING', rel); continue; }
+    const info = await sharp(fs.readFileSync(src), { failOn: 'none', limitInputPixels: false })
+      .rotate()
+      .resize({ width: GALLERY_EDGE, height: GALLERY_EDGE, fit: 'inside', withoutEnlargement: true })
+      .jpeg({ quality: 78, mozjpeg: true, progressive: true })
+      .toFile(out);
+    console.log('  wrote gallery/' + name, `${info.width}x${info.height}`, `${(info.size / 1024).toFixed(0)}KB`);
   }
 }

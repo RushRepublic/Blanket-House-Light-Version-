@@ -2,7 +2,8 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Banner } from "../types";
 
-// The photo at the top of every resort page. `tall` is the full-screen version used on the resort's front page.
+// The photo at the top of every resort page. `tall` is the full-screen version used on the resort's front page,
+// and the only one that carries text over the photo.
 export default function PageBanner({ banner, tall = false, children }: { banner: Banner; tall?: boolean; children?: ReactNode }) {
   return (
     <section className={`pp-banner ${tall ? "pp-banner--tall" : ""}`} aria-labelledby="pp-title">
@@ -16,12 +17,17 @@ export default function PageBanner({ banner, tall = false, children }: { banner:
         style={banner.image.focus ? { objectPosition: banner.image.focus } : undefined}
       />
       <div className="pp-banner__shade" aria-hidden="true" />
-      <div className="wrap pp-banner__content">
-        {banner.eyebrow && <p className="eyebrow eyebrow--gold pp-banner__eyebrow">{banner.eyebrow}</p>}
-        <h1 id="pp-title" className="pp-banner__title">{banner.title}</h1>
-        {banner.lede && <p className="pp-banner__lede">{banner.lede}</p>}
-        {children}
-      </div>
+      {tall ? (
+        <div className="wrap pp-banner__content">
+          {banner.eyebrow && <p className="eyebrow eyebrow--gold pp-banner__eyebrow">{banner.eyebrow}</p>}
+          <h1 id="pp-title" className="pp-banner__title">{banner.title}</h1>
+          {banner.lede && <p className="pp-banner__lede">{banner.lede}</p>}
+          {children}
+        </div>
+      ) : (
+        // Inner pages show the photo only; the heading stays in the page for screen readers and search engines.
+        <h1 id="pp-title" className="pp-sr-only">{banner.title}</h1>
+      )}
     </section>
   );
 }

@@ -14,16 +14,6 @@ export default function WellnessPage({ property }: { property: Property }) {
       {c.blocks.map((b, n) => (
         <Split key={b.title} title={b.title} paragraphs={[b.body]} image={b.image} flip={n % 2 === 0} />
       ))}
-      <section className="pp-intro pp-intro--list">
-        <div className="wrap" data-fade>
-          <h2 className="h2">{c.therapies.title}</h2>
-          <ul className="pp-chips pp-chips--large">
-            {c.therapies.names.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
       <CtaBand title="Rest, restore, return" body="Ask our team to shape a wellness programme around your stay." bookHref={book} contactHref={propertyPath(property, "contact")} />
     </>
   );

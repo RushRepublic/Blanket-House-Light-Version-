@@ -1,5 +1,18 @@
 import { daysImg as i } from "../images";
+import { daysGalleryPhotos } from "../images/gallery-photos";
 import type { GalleryContent } from "../../_core/types";
+
+type Item = GalleryContent["items"][number];
+
+// Mixes the categories so the "All" view does not show one long run of the same kind of photo.
+function interleave(items: Item[]): Item[] {
+  const groups = new Map<string, Item[]>();
+  for (const it of items) groups.set(it.category, [...(groups.get(it.category) ?? []), it]);
+  const lists = [...groups.values()];
+  const out: Item[] = [];
+  for (let n = 0; lists.some((l) => n < l.length); n++) for (const l of lists) if (n < l.length) out.push(l[n]);
+  return out;
+}
 
 const resort = "The resort";
 const rooms = "Rooms";
@@ -19,7 +32,7 @@ export const gallery: GalleryContent = {
     image: { src: i.exteriorNight, alt: "Blanket Days at dusk with the resort lights glowing in the valley" },
   },
   categories: [resort, rooms, dining, wellness, adventure, nature],
-  items: [
+  items: interleave([
     { category: resort, image: { src: i.stayDaysAerial, alt: "Aerial view of the resort among the forest canopy" } },
     { category: resort, image: { src: i.exteriorPool, alt: "The pool and thatched roofs seen from above" } },
     { category: resort, image: { src: i.exteriorCottages, alt: "Cottages set into the forest from above" } },
@@ -64,5 +77,7 @@ export const gallery: GalleryContent = {
     { category: nature, image: { src: i.daysNatureWalkAerial, alt: "A nature walk in the forest" } },
     { category: nature, image: { src: i.daysSpiceWalkGuide, alt: "A spice plantation walk with a guide" } },
     { category: nature, image: { src: i.daysPepperPicking, alt: "Picking fresh black pepper" } },
-  ],
+    // Every other photo of the resort from the photo library, shown at gallery size.
+    ...daysGalleryPhotos.map(({ category, src, alt }) => ({ category, image: { src, alt } })),
+  ]),
 };
