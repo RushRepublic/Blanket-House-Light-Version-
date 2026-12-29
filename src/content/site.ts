@@ -31,6 +31,8 @@ export const nav = [
 
 export type Stay = {
   slug: string;
+  /** Own resort microsite, once it is built (e.g. /blanket-days). Until then the button goes to the booking section. */
+  page?: string;
   name: string;
   short: string;
   location: string;
@@ -49,6 +51,7 @@ export type Stay = {
 export const stays: Stay[] = [
   {
     slug: "blanket-days-thekkady",
+    page: "/blanket-days",
     name: "Blanket Days Resort & Spa",
     short: "Blanket Days",
     location: "Thekkady",

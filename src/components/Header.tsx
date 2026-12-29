@@ -9,6 +9,7 @@ import { lockScroll } from "./SmoothScroll";
 import { nav, site, stays, journey, experiences } from "@/content/site";
 import { offerPages } from "@/content/offerPages";
 import StickyWidget from "./StickyWidget";
+import { useHeaderScroll } from "./useHeaderScroll";
 
 const byLandscape = ["Forest and wildlife", "Tea hills and plantations", "River and valley"];
 const byTrip = ["Couples", "Families", "Celebrations and weddings", "Long stays"];
@@ -19,43 +20,14 @@ export default function Header() {
   // "/" or it tries to jump to an id that doesn't exist on the current page.
   const pathname = usePathname();
   const toHome = (href: string) => (href.startsWith("#") && pathname !== "/" ? `/${href}` : href);
-  const [scrolled, setScrolled] = useState(false);
-  const [solid, setSolid] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const { scrolled, solid, hidden } = useHeaderScroll();
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [staysOpen, setStaysOpen] = useState(false);
   const [expOpen, setExpOpen] = useState(false);
   const [offersOpen, setOffersOpen] = useState(false);
   const [preview, setPreview] = useState(0);
-  const lastY = useRef(0);
   const closeTimer = useRef<number | undefined>(undefined);
-
-  // Transparent over the hero, glass after it. Hides as soon as the visitor scrolls down and stays
-  // hidden until they deliberately scroll back up (or return to the top). Tiny back-and-forth
-  // movements at the end of a smooth scroll are ignored, so it never flickers back by accident.
-  useEffect(() => {
-    let travel = 0; // distance scrolled in the current direction
-    const onScroll = () => {
-      const y = window.scrollY;
-      const delta = y - lastY.current;
-      lastY.current = y;
-      setScrolled(y > 12);
-      setSolid(y > window.innerHeight * 0.75);
-
-      if (y < 80) {
-        setHidden(false);
-        travel = 0;
-        return;
-      }
-      travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
-      if (travel > 10) setHidden(true);
-      else if (travel < -60) setHidden(false);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const closeAll = useCallback(() => {
     setMegaOpen(false);

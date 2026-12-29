@@ -1,0 +1,127 @@
+import type { StaticImageData } from "next/image";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// What a "property" (a Blanket resort) is.
+//
+// A resort is DATA: one `Property` object (src/properties/<slug>/property.ts) plus its content files.
+// All pages, the menu bar and the footer are shared code that reads this shape, so every resort
+// is laid out the same way and a new resort never needs new page code.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type Img = { src: StaticImageData; alt: string; focus?: string };
+
+export type Seo = { title: string; description: string };
+
+/** Top-of-page photo banner shared by every inner page. */
+export type Banner = { eyebrow?: string; title: string; lede?: string; image: Img };
+
+export type Cta = { label: string; href: string };
+
+// ── Page content ────────────────────────────────────────────────────────────
+
+export type Feature = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  image: Img;
+  link?: Cta;
+  chips?: string[];
+};
+
+export type HomeContent = {
+  seo: Seo;
+  hero: Banner;
+  welcome: { eyebrow: string; title: string; subtitle?: string; paragraphs: string[]; link?: Cta; images: Img[] };
+  rooms: { eyebrow: string; title: string; lede: string };
+  features: Feature[];
+  cta: { title: string; body: string };
+};
+
+export type Room = {
+  id: string;
+  name: string;
+  tagline: string;
+  paragraphs: string[];
+  facts?: string[];
+  images: Img[]; // first = main photo, the rest = thumbnails
+};
+export type RoomsContent = { seo: Seo; banner: Banner; rooms: Room[] };
+
+export type Venue = { id: string; eyebrow: string; title: string; paragraphs: string[]; image: Img };
+export type DiningContent = { seo: Seo; banner: Banner; intro: string; venues: Venue[]; gallery: Img[] };
+
+export type NamedPhoto = { name: string; image: Img; note?: string };
+/** `blurb` is the line shown when the card opens on the Activities row. */
+export type ActivityGroup = { title: string; blurb?: string; items: NamedPhoto[]; also?: string[] };
+export type ActivitiesContent = { seo: Seo; banner: Banner; intro: string; groups: ActivityGroup[] };
+
+export type FacilitiesContent = { seo: Seo; banner: Banner; intro: string; items: NamedPhoto[] };
+
+export type WellnessContent = {
+  seo: Seo;
+  banner: Banner;
+  intro: { title: string; paragraphs: string[]; image: Img };
+  blocks: { title: string; body: string; image: Img }[];
+  therapies: { title: string; names: string[] };
+};
+
+export type AboutContent = {
+  seo: Seo;
+  banner: Banner;
+  paragraphs: string[];
+  sections: { title: string; body: string; image: Img }[];
+  why: { title: string; body: string }[];
+};
+
+export type GalleryContent = { seo: Seo; banner: Banner; categories: string[]; items: { image: Img; category: string }[] };
+
+export type ContactContent = { seo: Seo; banner: Banner; intro: string };
+
+export type PropertyContent = {
+  home: HomeContent;
+  about?: AboutContent;
+  rooms?: RoomsContent;
+  dining?: DiningContent;
+  activities?: ActivitiesContent;
+  facilities?: FacilitiesContent;
+  wellness?: WellnessContent;
+  gallery?: GalleryContent;
+  contact: ContactContent;
+};
+
+/** The pages a resort can have. Each one is a route under /<slug>/ and a key of PropertyContent. */
+export type PageKey = Exclude<keyof PropertyContent, "home">;
+
+// ── The property itself ─────────────────────────────────────────────────────
+
+export type Property = {
+  /** URL segment: /<slug>, /<slug>/rooms, … */
+  slug: string;
+  /** Matches a `stay` value in the booking backend, so enquiries are tagged with this resort. */
+  stayId: string;
+  name: string;
+  shortName: string;
+  place: string;
+  tagline: string;
+  /** Booking engine page (opens in a new tab). Leave out to send guests to the contact page. */
+  bookingUrl?: string;
+  contact: {
+    phones: string[];
+    whatsapp: string;
+    email: string;
+    address: string[];
+    mapUrl?: string;
+    geo?: { lat: number; lng: number };
+    postalCode?: string;
+  };
+  social: { label: "Instagram" | "Facebook" | "YouTube" | "LinkedIn" | "X"; href: string }[];
+  /** The menu bar and footer links, in order. `page` must be one of the pages this property has content for. */
+  menu: { label: string; page: PageKey | "home" }[];
+  /** Short list shown in the footer under "Stay". */
+  footerRooms?: { label: string; href: string }[];
+  /** Shown on the property schema. */
+  checkIn?: string;
+  checkOut?: string;
+  content: PropertyContent;
+};

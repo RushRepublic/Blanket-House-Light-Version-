@@ -84,7 +84,7 @@ export default function Stays() {
                   </div>
                 </dl>
                 <div className="chapter__ctas">
-                  <a href="#book" className="btn btn--gold">Step inside →</a>
+                  <a href={s.page ?? "#book"} className="btn btn--gold">Step inside →</a>
                 </div>
               </div>
             </div>

@@ -1,0 +1,27 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+import type { Banner } from "../types";
+
+// The photo at the top of every resort page. `tall` is the full-screen version used on the resort's front page.
+export default function PageBanner({ banner, tall = false, children }: { banner: Banner; tall?: boolean; children?: ReactNode }) {
+  return (
+    <section className={`pp-banner ${tall ? "pp-banner--tall" : ""}`} aria-labelledby="pp-title">
+      <Image
+        src={banner.image.src}
+        alt={banner.image.alt}
+        fill
+        priority
+        sizes="100vw"
+        placeholder="blur"
+        style={banner.image.focus ? { objectPosition: banner.image.focus } : undefined}
+      />
+      <div className="pp-banner__shade" aria-hidden="true" />
+      <div className="wrap pp-banner__content">
+        {banner.eyebrow && <p className="eyebrow eyebrow--gold pp-banner__eyebrow">{banner.eyebrow}</p>}
+        <h1 id="pp-title" className="pp-banner__title">{banner.title}</h1>
+        {banner.lede && <p className="pp-banner__lede">{banner.lede}</p>}
+        {children}
+      </div>
+    </section>
+  );
+}

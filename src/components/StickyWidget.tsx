@@ -16,12 +16,15 @@ const digits = (v: string) => v.replace(/[^\d+]/g, "");
 
 const IDLE_MS = 6000;
 
-type Props = { menuOpen: boolean; onMenu: () => void; reserveHref: string };
+/** A resort passes its own contact details; the brand pages use the brand ones from site.ts. */
+export type StickyContact = { phone: string; whatsapp: string; email: string };
 
-export default function StickyWidget({ menuOpen, onMenu, reserveHref }: Props) {
-  const phone = isReal(site.phone) ? `tel:${digits(site.phone)}` : reserveHref;
-  const whatsapp = isReal(site.whatsapp) ? `https://wa.me/${digits(site.whatsapp).replace(/^\+/, "")}` : reserveHref;
-  const email = isReal(site.email) ? `mailto:${site.email}` : reserveHref;
+type Props = { menuOpen: boolean; onMenu: () => void; reserveHref: string; contact?: StickyContact };
+
+export default function StickyWidget({ menuOpen, onMenu, reserveHref, contact = site }: Props) {
+  const phone = isReal(contact.phone) ? `tel:${digits(contact.phone)}` : reserveHref;
+  const whatsapp = isReal(contact.whatsapp) ? `https://wa.me/${digits(contact.whatsapp).replace(/^\+/, "")}` : reserveHref;
+  const email = isReal(contact.email) ? `mailto:${contact.email}` : reserveHref;
   const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
   const bar = useRef<HTMLElement>(null);

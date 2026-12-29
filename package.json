@@ -9,7 +9,8 @@
     "build": "npm run build:admin && next build",
     "start": "next start",
     "lint": "eslint",
-    "images": "node scripts/prepare-images.mjs"
+    "images": "node scripts/prepare-images.mjs",
+    "images:properties": "node scripts/prepare-property-images.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -1,0 +1,255 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Resort pages (everything under /<resort>/).
+   Built on the site's own tokens from globals.css: --ink (cream), --ivory (deep green), --gold,
+   --font-display (Playfair), --font-sans (Montserrat), --gutter, --ease, plus its .wrap, .h2, .h3,
+   .eyebrow, .btn and .text-link. Only classes starting with "pp-" are defined here, so nothing
+   leaks into the brand pages.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.pp { background: var(--ink); color: var(--ivory); overflow-x: clip; }
+.pp p { line-height: 1.75; color: rgba(15, 26, 20, 0.74); }
+.pp img { object-fit: cover; }
+
+/* ── Header extras ───────────────────────────────────────────────────────── */
+.pp-header__brand { position: relative; }
+/* The resort's name hangs off the right of the logo, so the logo itself stays centred. */
+.pp-header__name {
+  position: absolute; left: calc(100% + 16px); top: 50%; transform: translateY(-50%); white-space: nowrap;
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+}
+.pp-header__name i { display: block; margin-top: 3px; font: italic 500 0.9375rem/1 var(--font-display); letter-spacing: 0.02em; text-transform: none; opacity: 0.85; }
+@media (max-width: 1180px) { .pp-header__name { display: none; } }
+.pp-menu__back { display: inline-block; margin-bottom: 18px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.pp-menu__back:hover { color: var(--ivory); }
+.mobile-menu__row[aria-current="page"] span { color: var(--gold); }
+
+/* ── Photo banner ────────────────────────────────────────────────────────── */
+.pp-banner { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(400px, 64vh, 660px); color: #f7f5ee; overflow: hidden; background: #0f1a14; }
+.pp-banner--tall { min-height: 100svh; }
+.pp-banner__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(15, 26, 20, 0.82) 0%, rgba(15, 26, 20, 0.28) 48%, rgba(15, 26, 20, 0.5) 100%); }
+.pp-banner__content { padding-block: calc(var(--header-h) + 40px) clamp(44px, 7vw, 96px); }
+.pp-banner .pp-banner__eyebrow { margin-bottom: 14px; }
+.pp-banner__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.03; letter-spacing: -0.015em; max-width: 17ch; text-wrap: balance; }
+.pp-banner__lede { margin-top: 18px; max-width: 38rem; font-size: var(--fs-body); color: rgba(247, 245, 238, 0.86) !important; }
+.pp-banner__buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+
+/* ── Shared section pieces ───────────────────────────────────────────────── */
+.pp-photo { position: relative; display: block; overflow: hidden; aspect-ratio: var(--ar, 4 / 3);  border-radius: 18px; }
+.pp-head { display: grid; gap: 4px; margin-bottom: clamp(28px, 4vw, 52px); }
+.pp-head--center { justify-items: center; text-align: center; }
+.pp-head .h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; }
+.pp-lede { max-width: 38rem; margin-top: 12px; font-size: var(--fs-body); }
+.pp-intro { padding-block: clamp(48px, 7vw, 96px) clamp(16px, 3vw, 40px); }
+.pp-intro .wrap { max-width: 62rem; text-align: center; display: grid; gap: 20px; }
+.pp-intro__text { font-family: var(--font-display); font-size: clamp(1.2rem, 2.2vw, 1.7rem); line-height: 1.55; color: var(--ivory) !important; text-wrap: pretty; }
+.pp-intro--list .h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.pp-intro--list .pp-chips { justify-content: center; }
+
+.pp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pp-chips li { padding: 8px 16px; border: 1px solid rgba(15, 26, 20, 0.2); border-radius: 999px; font-size: 0.8125rem; letter-spacing: 0.04em; color: rgba(15, 26, 20, 0.78); }
+.pp-chips--large li { padding: 12px 22px; font-size: 0.9375rem; }
+.pp-also { margin-top: clamp(22px, 3vw, 36px); display: grid; gap: 10px; }
+.pp-also__label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold) !important; }
+
+.pp-facts { display: grid; gap: 8px; margin: 4px 0 6px; }
+.pp-facts li { position: relative; padding-left: 22px; font-size: 0.9375rem; color: rgba(15, 26, 20, 0.8); }
+.pp-facts li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 1px; background: var(--gold); }
+
+/* ── Welcome (resort home) ───────────────────────────────────────────────── */
+.pp-welcome { padding-block: clamp(64px, 9vw, 130px); }
+.pp-welcome__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.pp-welcome__text { display: grid; gap: 18px; justify-items: start; }
+.pp-welcome__text .h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.06; }
+.pp-welcome__sub { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: var(--gold) !important; }
+.pp-welcome__photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: clamp(12px, 1.6vw, 22px); }
+.pp-welcome__photo { --ar: 3 / 4; }
+.pp-welcome__photo--1 { grid-row: 1 / span 2; --ar: auto; height: 100%; min-height: 360px; }
+.pp-welcome__photo--2, .pp-welcome__photo--3 { --ar: 1 / 1; }
+
+/* ── Room cards (resort home) ────────────────────────────────────────────── */
+.pp-rooms { padding-block: clamp(56px, 8vw, 110px); }
+.pp-roomcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+.pp-roomcard { display: grid; gap: 6px; }
+.pp-roomcard__photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px;  margin-bottom: 10px; }
+.pp-roomcard__photo img { transition: transform 1.2s var(--ease); }
+.pp-roomcard:hover .pp-roomcard__photo img { transform: scale(1.05); }
+.pp-roomcard__name { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.15; }
+.pp-roomcard__tag { font-size: 0.875rem; color: rgba(15, 26, 20, 0.62); }
+
+/* ── Photo + words ───────────────────────────────────────────────────────── */
+.pp-split { padding-block: clamp(48px, 7vw, 104px); scroll-margin-top: 90px; }
+.pp-split__inner { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
+.pp-split--flip .pp-split__media { order: 2; }
+.pp-split__media .pp-photo { --ar: 5 / 4; }
+.pp-split__text { display: grid; gap: 16px; justify-items: start; align-content: center; }
+.pp-split__text .h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; }
+.pp-thumbs { display: flex; gap: 10px; margin-top: 8px; width: 100%; }
+.pp-thumbs li { position: relative; flex: 1 1 0; max-width: 150px; aspect-ratio: 1.15; overflow: hidden; border-radius: 12px;  }
+
+/* ── Dining strip, grids, groups ─────────────────────────────────────────── */
+.pp-strip { padding-block: clamp(24px, 4vw, 56px) clamp(56px, 8vw, 110px); }
+.pp-strip__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
+.pp-strip__list .pp-photo { --ar: 4 / 5; }
+.pp-group { padding-block: clamp(36px, 5vw, 72px); }
+.pp-group__title { font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin-bottom: clamp(20px, 3vw, 36px); }
+.pp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+.pp-card { position: relative; border-radius: 18px; overflow: hidden; }
+.pp-card .pp-photo { --ar: 4 / 3; border-radius: 0; }
+.pp-card::after { content: ""; position: absolute; inset: auto 0 0; height: 55%; background: linear-gradient(to top, rgba(15, 26, 20, 0.78), transparent); pointer-events: none; }
+.pp-card__label { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 16px; color: #f7f5ee; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.2; }
+.pp-card .pp-photo img { transition: transform 1.2s var(--ease); }
+.pp-card:hover .pp-photo img { transform: scale(1.05); }
+
+.pp-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-block: clamp(28px, 4vw, 48px) 0; }
+.pp-jump a { padding: 10px 20px; border: 1px solid rgba(15, 26, 20, 0.2); border-radius: 999px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease); }
+.pp-jump a:hover { background: #0f1a14; border-color: #0f1a14; color: #f7f5ee; }
+
+/* ── About ───────────────────────────────────────────────────────────────── */
+.pp-why { padding-block: clamp(56px, 8vw, 110px); }
+.pp-why__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pp-why__list li { display: grid; gap: 12px; justify-items: center; align-content: start; text-align: center; padding: 8px clamp(20px, 3vw, 52px); }
+.pp-why__list li + li { border-left: 1px solid rgba(174, 137, 88, 0.45); }
+.pp-why__num { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--gold); }
+.pp-why__name { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.15; text-wrap: balance; }
+.pp-why__list p { max-width: 28ch; font-size: 0.95rem; }
+
+/* ── Call to action ──────────────────────────────────────────────────────── */
+.pp-cta { color: var(--ivory); padding-block: clamp(64px, 9vw, 120px); text-align: center; }
+.pp-cta__inner { display: grid; gap: 18px; justify-items: center; }
+.pp-cta .h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.08; max-width: 20ch; }
+.pp-cta p { max-width: 36rem; }
+.pp-cta__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 10px; }
+
+/* ── Gallery ─────────────────────────────────────────────────────────────── */
+.pp-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: clamp(24px, 3vw, 40px); }
+.pp-filter button { padding: 10px 20px; border: 1px solid rgba(15, 26, 20, 0.2); border-radius: 999px; background: transparent; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease); }
+.pp-filter button:hover { border-color: var(--gold); }
+.pp-filter button.is-active { background: #0f1a14; border-color: #0f1a14; color: #f7f5ee; }
+.pp-wall { columns: 3; column-gap: clamp(10px, 1.4vw, 20px); }
+.pp-wall li { break-inside: avoid; margin-bottom: clamp(10px, 1.4vw, 20px); }
+.pp-wall button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 14px; overflow: hidden; }
+.pp-wall img { width: 100%; height: auto; display: block; transition: transform 1s var(--ease); }
+.pp-wall button:hover img { transform: scale(1.04); }
+.pp-lightbox { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; background: rgba(10, 16, 12, 0.94); }
+.pp-lightbox figure { display: grid; justify-items: center; gap: 12px; margin: 0; padding: 0 clamp(48px, 7vw, 96px); }
+.pp-lightbox img { width: auto; height: auto; max-width: 100%; max-height: 80vh; object-fit: contain; }
+.pp-lightbox figcaption { color: rgba(247, 245, 238, 0.78); font-size: 0.875rem; text-align: center; }
+.pp-lightbox button { position: absolute; background: none; border: 0; color: #f7f5ee; cursor: pointer; font-size: 2.4rem; line-height: 1; padding: 12px 18px; transition: color 0.3s; }
+.pp-lightbox button:hover { color: var(--gold); }
+.pp-lightbox__close { top: 12px; right: 14px; font-size: 2.2rem; }
+.pp-lightbox__nav { top: 50%; transform: translateY(-50%); font-size: 3.2rem !important; }
+.pp-lightbox__nav--prev { left: 6px; }
+.pp-lightbox__nav--next { right: 6px; }
+
+/* ── Contact ─────────────────────────────────────────────────────────────── */
+.pp-contact { padding-block: clamp(56px, 8vw, 110px); }
+.pp-contact__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.pp-contact__details { display: grid; gap: 18px; justify-items: start; }
+.pp-contact__details .h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+.pp-contact dl { display: grid; gap: 6px; margin-top: 8px; }
+.pp-contact dt { margin-top: 14px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.pp-contact dd { display: grid; gap: 4px; font-size: 1rem; }
+.pp-contact dd a:not(.text-link):hover { color: var(--gold); }
+.pp-contact address { font-style: normal; line-height: 1.7; }
+.pp-contact__form { padding: clamp(24px, 3vw, 40px); border: 1px solid rgba(15, 26, 20, 0.14); border-radius: 20px; background: rgba(15, 26, 20, 0.03); display: grid; gap: 18px; }
+.pp-form { display: grid; gap: 16px; }
+.pp-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pp-form label { display: grid; gap: 6px; }
+.pp-form label span { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(15, 26, 20, 0.62); }
+.pp-form input, .pp-form select, .pp-form textarea { width: 100%; padding: 12px 14px; border: 1px solid rgba(15, 26, 20, 0.2); border-radius: 10px; background: transparent; color: var(--ivory); font: inherit; font-size: 1rem; }
+.pp-form input:focus, .pp-form select:focus, .pp-form textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+.pp-form em { font-size: 0.8125rem; color: #a3321f; font-style: normal; }
+.pp-form__problem { color: #a3321f !important; }
+.pp-form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.pp-form .btn { justify-self: start; }
+.pp-form .btn:disabled { opacity: 0.6; cursor: progress; }
+.pp-form--sent { padding-block: 12px; }
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.pp-footer__grid address { font-style: normal; line-height: 1.7; }
+.pp-footer .footer__legal a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Tablets and phones ──────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .pp-roomcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-wall { columns: 2; }
+}
+@media (max-width: 900px) {
+  .pp-welcome__inner, .pp-split__inner, .pp-contact__inner { grid-template-columns: minmax(0, 1fr); }
+  .pp-split--flip .pp-split__media { order: 0; }
+  .pp-welcome__photo--1 { min-height: 280px; }
+  .pp-why__list { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .pp-why__list li + li { border-left: 0; border-top: 1px solid rgba(174, 137, 88, 0.45); padding-top: 28px; }
+  .pp-strip__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-thumbs li { max-width: none; }
+}
+@media (max-width: 640px) {
+  .pp-roomcards, .pp-grid { grid-template-columns: minmax(0, 1fr); }
+  .pp-wall { columns: 1; }
+  .pp-form__row { grid-template-columns: minmax(0, 1fr); }
+  .pp-banner__title { font-size: clamp(2.1rem, 9.5vw, 3rem); }
+  .pp-lightbox figure { padding-inline: 14px; }
+  .pp-lightbox__nav { top: auto; bottom: 14px; transform: none; }
+}
+
+/* ---- Paper-cut edges ----
+   The same torn-paper deckle used on the main site's cards (/torn-edge.svg), applied to every
+   photo block and panel on the resort pages. The banner gets the wide version as a ragged tear
+   along its bottom edge, matching the footer's tear at the very end of the page. */
+.pp-photo, .pp-roomcard__photo, .pp-card, .pp-wall button, .pp-thumbs li, .pp-contact__form {
+  border-radius: 0;
+  -webkit-mask-image: url("/torn-edge.svg"); mask-image: url("/torn-edge.svg");
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.pp-contact__form { border: 1px solid var(--gold); background: none; padding: clamp(32px, 4vw, 52px); }
+.pp-card .pp-photo { -webkit-mask-image: none; mask-image: none; }
+.pp-banner::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 52px; z-index: 1; pointer-events: none;
+  background: #f7f5ee; transform: scaleY(-1);
+  -webkit-mask-image: url("/torn-edge-wide.svg"); mask-image: url("/torn-edge-wide.svg");
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.pp-banner__content { padding-bottom: clamp(70px, 8vw, 110px); }
+
+
+/* Activities page: same layout as the brand Experiences page (classes xp/xf, in globals.css). */
+.pp-xp-intro { max-width: 46rem; color: var(--faint); line-height: 1.7; }
+.pp-xp-also { margin-top: clamp(32px, 4vw, 56px); }
+
+/* Room gallery: large photo + clickable thumbnails (first thumbnail = the large photo). */
+.pp-rg { display: grid; gap: 14px; }
+.pp-rg__main { width: 100%; padding: 0; border: 0; cursor: zoom-in; --ar: 5 / 4; }
+.pp-rg__main img { object-fit: cover; opacity: 0; transition: opacity 0.6s var(--ease); }
+.pp-rg__main img.is-active { opacity: 1; }
+.pp-rg .pp-thumbs { margin-top: 0; }
+.pp-thumbs li { transition: opacity 0.3s var(--ease); opacity: 0.62; }
+.pp-thumbs li:hover, .pp-thumbs li[data-active="true"] { opacity: 1; }
+.pp-thumbs button { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.pp-thumbs img { object-fit: cover; transition: transform 0.8s var(--ease); }
+.pp-thumbs button:hover img, .pp-thumbs button:focus-visible img { transform: scale(1.08); }
+
+/* ---- Section ornament ----
+   The mother site opens every chapter with the small gold line-and-dot mark above its heading
+   (see "One chapter-heading rhythm" in globals.css). Same mark here, same size and opacity. */
+.pp-head::before, .pp-split__text::before, .pp-welcome__text::before, .pp-intro .wrap::before, .pp-cta__inner::before, .pp-contact__details::before {
+  content: ""; display: block; width: 54px; height: 8px; margin-bottom: 8px; opacity: 0.78;
+  background:
+    linear-gradient(var(--gold), var(--gold)) center / 100% 1px no-repeat,
+    radial-gradient(circle, var(--gold) 0 3px, transparent 3.5px) center / 8px 8px no-repeat;
+}
+.pp-head--center::before, .pp-intro .wrap::before, .pp-cta__inner::before { justify-self: center; }
+
+/* One ground colour: the site's ivory. No tinted bands, white fields or dark blocks on resort pages
+   (the photo banner and the shared footer keep their own treatment). Form controls use the site's sans font. */
+.pp-contact__form { -webkit-mask-image: none; mask-image: none; border-radius: 0; }
+.pp button, .pp input, .pp select, .pp textarea { font-family: var(--font-sans); }
+.pp-cta .btn--line-light { color: var(--ivory); border-color: var(--ivory); }
+.pp-cta .btn--line-light:hover { background: var(--ivory); color: var(--ink); }
+
+/* Menu: first row takes people back to the main Blanket Hotels & Resorts website. */
+.pp-menu__mother { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pp-menu__mother span { color: var(--gold); }
+.pp-menu__mother small { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); opacity: 0.8; }
