@@ -178,8 +178,6 @@
   .pp-welcome__inner, .pp-split__inner, .pp-contact__inner { grid-template-columns: minmax(0, 1fr); }
   .pp-split--flip .pp-split__media { order: 0; }
   .pp-welcome__photo--1 { min-height: 280px; }
-  .pp-why__list { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .pp-why__list li + li { border-left: 0; border-top: 1px solid rgba(174, 137, 88, 0.45); padding-top: 28px; }
   .pp-strip__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pp-thumbs li { max-width: none; }
 }
@@ -264,3 +262,30 @@
 /* Gallery: "Show more" button under the masonry wall. */
 .pp-more { display: grid; justify-items: center; gap: 14px; margin-top: clamp(28px, 4vw, 48px); }
 .pp-more p { font-size: 0.85rem; }
+
+/* "Why choose us": on phones the three points become a swipeable carousel with dots. */
+.pp-why__dots { display: none; }
+@media (max-width: 640px) {
+  .pp-why__list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); gap: 14px; }
+  .pp-why__list::-webkit-scrollbar { display: none; }
+  .pp-why__list li { flex: 0 0 82%; scroll-snap-align: start; padding: 28px 22px 32px; border: 1px solid rgba(174, 137, 88, 0.45); }
+  .pp-why__list li + li { border-left: 1px solid rgba(174, 137, 88, 0.45); border-top: 1px solid rgba(174, 137, 88, 0.45); padding-top: 28px; }
+  .pp-why__dots { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+  .pp-why__dots button { width: 9px; height: 9px; padding: 0; border: 1px solid var(--gold); border-radius: 50%; background: transparent; cursor: pointer; transition: background-color 0.3s, transform 0.3s; }
+  .pp-why__dots button[data-active="true"] { background: var(--gold); transform: scale(1.25); }
+}
+
+/* Room / section chips: one row you can swipe sideways on phones, instead of wrapping into several rows. */
+@media (max-width: 640px) {
+  .pp-jump { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; padding-inline: var(--gutter); max-width: none; }
+  .pp-jump::-webkit-scrollbar { display: none; }
+  .pp-jump a { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+}
+
+/* Button pairs (hero and the closing "Book now / Send an enquiry" block) stay side by side on phones. */
+@media (max-width: 640px) {
+  .pp-cta__buttons, .pp-banner__buttons { flex-wrap: nowrap; gap: 10px; width: 100%; }
+  .pp-cta__buttons { justify-content: center; }
+  .pp-cta__buttons .btn, .pp-banner__buttons .btn { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 10px; font-size: 0.72rem; letter-spacing: 0.08em; }
+  .pp-banner__buttons .btn { flex: 0 1 auto; padding: 0 22px; }
+}

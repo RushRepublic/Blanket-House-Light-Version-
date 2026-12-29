@@ -1,4 +1,5 @@
 import PageBanner from "../components/PageBanner";
+import WhyCarousel from "../components/WhyCarousel";
 import { CtaBand, SectionHead, Split } from "../components/Blocks";
 import { propertyPath } from "../paths";
 import type { Property } from "../types";
@@ -23,15 +24,7 @@ export default function AboutPage({ property }: { property: Property }) {
       <section className="pp-why" aria-label="Why choose us">
         <div className="wrap">
           <SectionHead center eyebrow="What sets us apart" title="Why choose us" />
-          <ul className="pp-why__list">
-            {c.why.map((w, n) => (
-              <li key={w.title} data-fade>
-                <span className="pp-why__num" aria-hidden="true">{String(n + 1).padStart(2, "0")}</span>
-                <h3 className="pp-why__name">{w.title}</h3>
-                <p>{w.body}</p>
-              </li>
-            ))}
-          </ul>
+          <WhyCarousel items={c.why} />
         </div>
       </section>
       <CtaBand title="Book your blissful getaway" body="Your sanctuary awaits. Book direct and embrace the art of unwinding." bookHref={book} contactHref={propertyPath(property, "contact")} />
