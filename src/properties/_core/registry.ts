@@ -1,12 +1,13 @@
 import type { PageKey, Property } from "./types";
 import { blanketDays } from "../blanket-days/property";
+import { blanketRiverside } from "../blanket-riverside/property";
 import { propertyPath } from "./paths";
 
 export { propertyPath };
 
 // The list of resorts. To add one: create src/properties/<slug>/ (copy blanket-days as a starting point)
 // and add it here. Routes, menus, the sitemap and search markup all read this list.
-export const properties: Property[] = [blanketDays];
+export const properties: Property[] = [blanketDays, blanketRiverside];
 
 export const propertySlugs = properties.map((p) => p.slug);
 

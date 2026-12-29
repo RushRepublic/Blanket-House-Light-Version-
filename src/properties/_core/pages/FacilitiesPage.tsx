@@ -20,6 +20,29 @@ export default function FacilitiesPage({ property }: { property: Property }) {
           <PhotoGrid items={c.items} />
         </div>
       </section>
+      {c.details && (
+        <section className="pp-group" aria-label="About the facilities">
+          <div className="wrap">
+            <ul className="pp-attractions">
+              {c.details.map((d) => (
+                <li key={d.title} className="pp-attraction" data-fade>
+                  <h3 className="h3">{d.title}</h3>
+                  {d.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                  {d.facts && (
+                    <ul className="pp-facts">
+                      {d.facts.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
       <CtaBand title="Everything is steps away" body="Stay with us and make the most of the resort." bookHref={book} contactHref={propertyPath(property, "contact")} />
     </>
   );

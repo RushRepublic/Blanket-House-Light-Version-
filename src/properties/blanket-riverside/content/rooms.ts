@@ -1,0 +1,133 @@
+import { riversideImg as i } from "../images";
+import type { RoomsContent } from "../../_core/types";
+
+export const rooms: RoomsContent = {
+  seo: {
+    title: "Luxury Rooms & Villas in Munnar | Private Pool Villa | Blanket Riverside",
+    description: "Stay at Blanket Riverside, one of the top luxury resorts in Munnar. Choose river-view rooms, garden villas or private pool villas by the Muthirapuzha river, Chithirapuram, Munnar.",
+  },
+  banner: {
+    eyebrow: "Rooms & villas",
+    title: "Luxury rooms & villas at a riverside resort in Munnar",
+    image: { src: i.resortFromRiver, alt: "The resort’s rooms and villas set above the weir on the Muthirapuzha River" },
+  },
+  comforts: [
+    "Air conditioning",
+    "TV",
+    "Private bathroom",
+    "Free toiletries",
+    "Hair dryer",
+    "Slippers",
+    "Iron / ironing board*",
+    "Minibar*",
+    "Desk / work station",
+    "In-room safe",
+    "Free Wi-Fi",
+    "Telephone",
+  ],
+  rooms: [
+    {
+      id: "rivelle-retreat",
+      name: "Rivelle Retreat",
+      tagline: "Deluxe rooms by the river",
+      paragraphs: [
+        "Step into the cosy elegance of our Rivelle Retreat, a serene escape by the riverside. Each room is designed as a tranquil haven, featuring a private balcony that opens to the gentle flow of the river and the lush greenery beyond.",
+        "Designed to offer a peaceful riverside retreat, these luxury rooms invite you to relax and unwind while enjoying the soothing sounds of the river and the beauty of the surrounding greenery. Ideal for travellers seeking a blend of comfort and natural serenity.",
+      ],
+      facts: ["300 sq ft", "Private balcony", "River view", "12 rooms"],
+      images: [{ src: i.roomGroveBalcony, alt: "A balcony with chairs looking over the river and the green valley" }],
+    },
+    {
+      id: "riverside-manor",
+      name: "Riverside Manor – Royal",
+      tagline: "Royal suites with sweeping river views",
+      paragraphs: [
+        "For guests seeking to fully embrace nature, the Riverside Manor – Royal suites each open onto a private balcony with sweeping views of the shimmering river and lush greenery.",
+        "It is a space where mornings are greeted with sunlight dancing on the water and evenings are spent in quiet reflection.",
+      ],
+      facts: ["650 sq ft", "Private balcony", "River view"],
+      images: [{ src: i.roomGroveWindow, alt: "A guest at a wide window looking out over the river and forest" }],
+    },
+    {
+      id: "mistbrook-haven",
+      name: "Mistbrook Haven",
+      tagline: "A living room, a bedroom and the morning mist",
+      paragraphs: [
+        "Experience the seamless blend of nature and serenity in the Mistbrook Haven. Each suite features a living room, a bedroom and a balcony overlooking the river, which gracefully connects the landscaped gardens with the lush green valley, often enveloped in a gentle morning mist.",
+        "A truly enchanting setting for a luxury riverside stay in Munnar.",
+      ],
+      facts: ["700 sq ft", "Living room and bedroom", "Private balcony", "River view"],
+      images: [{ src: i.resortDuskRiver, alt: "Mist rising over the river and the resort’s riverside deck at dusk" }],
+    },
+    {
+      id: "riverside-grove-villa",
+      name: "Riverside Grove Villa",
+      tagline: "Elegance meets nature",
+      paragraphs: [
+        "Wake up to the gentle rhythm of the river at the Riverside Grove Villas, where elegance meets nature. Each villa, with a living-cum-dining area and a private balcony, offers a frontal view of dense vegetation, fruit-bearing trees and thriving plantations, creating a serene sanctuary for guests seeking a luxury riverside stay in Munnar.",
+        "Designed to harmonise comfort with the outdoors, the villas let you soak in the lush surroundings, making every moment by the riverside a rejuvenating experience. Ideal for travellers who want to combine refined interiors with immersive natural beauty.",
+      ],
+      facts: ["700 sq ft", "Private balcony", "River and garden view", "Living-cum-dining area", "17 rooms"],
+      images: [
+        { src: i.roomGroveLiving, alt: "The living area of a Riverside Grove Villa with a balcony beyond" },
+        { src: i.roomGroveBedroom, alt: "A Grove Villa bedroom with a chequered floor and a view of the trees" },
+        { src: i.roomGroveBedroom2, alt: "A Grove Villa bed with a large window onto the river" },
+        { src: i.roomGroveGreen, alt: "A Grove Villa bedroom in green and white with a jungle mural" },
+        { src: i.roomGroveNook, alt: "A guest reading in a window nook of a Grove Villa" },
+        { src: i.roomGroveWindow, alt: "A guest at a wide window looking out over the river and forest" },
+        { src: i.roomGroveBalcony, alt: "A Grove Villa balcony looking over the river valley" },
+        { src: i.roomGroveBath, alt: "A Grove Villa bathroom with a glass shower" },
+      ],
+    },
+    {
+      id: "garden-cascade-villa",
+      name: "Garden Cascade Villa",
+      tagline: "A riverfront retreat among gardens",
+      paragraphs: [
+        "In the Garden Cascade Villas, every moment invites you to unwind in a riverfront retreat surrounded by natural beauty. Spacious living areas and bedrooms open onto balcony decks that overlook the flowing river and lush gardens, creating a private sanctuary where the outside world feels wonderfully distant.",
+        "These villas are designed for travellers who want to experience nature from within their room. From the balcony, breathe in the fresh mountain air while the soft sounds of the river and rustling foliage create a soothing backdrop.",
+      ],
+      facts: ["700 sq ft", "Private balcony", "River and garden view", "1 room"],
+      images: [
+        { src: i.roomCascadeSuite, alt: "The living area and bedroom of a Garden Cascade Villa under a pitched wooden roof" },
+        { src: i.roomCascadeBedroom, alt: "A four-poster bed in a Garden Cascade Villa" },
+        { src: i.roomCascadeView, alt: "A Garden Cascade Villa suite with a balcony and a view of the river" },
+        { src: i.roomCascadeTub, alt: "A bath beside a glass wall in a Garden Cascade Villa, looking over the misty valley" },
+        { src: i.roomCascadeBath, alt: "A Garden Cascade Villa bathroom with a skylight" },
+        { src: i.roomCascadeExterior, alt: "A Garden Cascade Villa among the trees" },
+      ],
+    },
+    {
+      id: "riverside-pool-villa",
+      name: "Riverside Pool Villa",
+      tagline: "A private pool above the river",
+      paragraphs: [
+        "Discover the pinnacle of indulgence at the Riverside Pool Villas, where luxury meets the soothing rhythm of the river. Each villa, with a living room and bedroom, opens onto a balcony deck that flows seamlessly into a private pool, with views of the river, landscaped gardens and verdant surroundings.",
+        "Take a refreshing dip in your pool as the river sparkles nearby, or lounge on the deck while soaking in the greenery. Ideal for travellers seeking a private riverside escape, these villas redefine riverside luxury.",
+      ],
+      facts: ["700 sq ft", "Private pool", "Private balcony", "River and garden view", "2 rooms"],
+      images: [
+        { src: i.roomPoolInfinity, alt: "A guest at the edge of a private infinity pool looking over the river" },
+        { src: i.roomPoolFloat, alt: "A floating breakfast tray in a private pool above the river" },
+        { src: i.roomPoolLounger, alt: "A guest on a lounger by a private pool with breakfast beside her" },
+        { src: i.roomPoolExterior, alt: "The deck and private pool of a Riverside Pool Villa" },
+        { src: i.roomPoolSunset, alt: "A private pool at sunset with the hills behind" },
+        { src: i.roomPoolLiving, alt: "The living room of a Riverside Pool Villa" },
+        { src: i.roomPoolBedroom, alt: "A Pool Villa bedroom with a view to the pool" },
+        { src: i.roomPoolBath, alt: "A Pool Villa bathroom" },
+      ],
+    },
+  ],
+  faq: [
+    { q: "Why is Blanket Riverside one of the best luxury resorts in Munnar?", a: "Blanket Riverside Resort & Spa sits on the banks of the Muthirapuzha River at Chithirapuram, Munnar. Every room has a private balcony with river or garden views, and guests enjoy private pool villas, the Tulasi Ayurveda Spa, riverside dining at Riverbabble Restaurant and curated experiences, all in a calm setting away from the crowds of Munnar town." },
+    { q: "What types of rooms and villas are available?", a: "We offer Rivelle Retreat deluxe rooms (300 sq ft), Riverside Manor Royal Suites (650 sq ft), Mistbrook Haven suites (700 sq ft), Riverside Grove Villas (700 sq ft), Garden Cascade Villas (700 sq ft) and Riverside Pool Villas (700 sq ft). All rooms have a private balcony and river or garden views." },
+    { q: "Do you have villas with a private pool in Munnar?", a: "Yes. Our Riverside Pool Villas (700 sq ft) have a living room, a bedroom and a balcony deck that opens onto a private pool overlooking the river and landscaped gardens. Pool villa guests can also enjoy a floating breakfast served in their private pool." },
+    { q: "Is the resort good for couples and honeymooners?", a: "Yes. Couples can enjoy a private pool villa, a floating breakfast, a candlelight dinner by the river, a spa session for two and red wine on arrival, making it a popular choice for honeymoons in Munnar." },
+    { q: "Is the resort suitable for families with children?", a: "Yes. Families enjoy spacious villas with living areas, a kids’ menu, fish feeding, electric car and bike rides for kids, kids’ chocolate making and riverside picnics." },
+    { q: "Do you have a spa at the resort?", a: "Yes. The Tulasi Ayurveda Spa offers traditional Kerala Ayurveda treatments by professional therapists, with a certified Ayurveda doctor available on request." },
+    { q: "What are the check-in and check-out times?", a: "Check-in is from 2:00 PM and check-out is by 11:00 AM. Early check-in and late check-out are subject to availability." },
+    { q: "Where is the resort located?", a: "The resort is near Power House, Muthirapuzhayar Bridge, Muthirapuzhayar Road, Chithirapuram, Munnar, Kerala 685565, on the banks of the Muthirapuzha River and a short drive from Munnar town." },
+    { q: "What can guests experience at and around the resort?", a: "At the resort, guests can try the Kerala attire experience, kolam drawing, tea tasting, cooking demonstrations and spice plantation visits. Nearby attractions include Pothamedu Viewpoint, Attukad Waterfalls, Blossom Park and the High Range Club." },
+    { q: "How can I book a room at Blanket Riverside?", a: "You can book directly on our website using the Book Now button, call us on +91 484 351 7070, or WhatsApp us on +91 82818 06611. Booking directly gives you the best available rates." },
+  ],
+};

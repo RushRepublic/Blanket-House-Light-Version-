@@ -74,6 +74,7 @@ export const stays: Stay[] = [
   },
   {
     slug: "blanket-riverside-munnar",
+    page: "/blanket-riverside",
     name: "Blanket Riverside Resort & Spa",
     short: "Blanket Riverside",
     location: "Munnar",

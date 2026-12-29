@@ -46,7 +46,9 @@ export type Room = {
   facts?: string[];
   images: Img[]; // first = main photo, the rest = thumbnails
 };
-export type RoomsContent = { seo: Seo; banner: Banner; rooms: Room[] };
+export type Faq = { q: string; a: string };
+/** `comforts` is the shared in-room amenity list; `faq` is shown under the rooms. */
+export type RoomsContent = { seo: Seo; banner: Banner; rooms: Room[]; comforts?: string[]; faq?: Faq[] };
 
 export type Venue = { id: string; eyebrow: string; title: string; paragraphs: string[]; image: Img };
 export type DiningContent = { seo: Seo; banner: Banner; intro: string; venues: Venue[]; gallery: Img[] };
@@ -56,7 +58,9 @@ export type NamedPhoto = { name: string; image: Img; note?: string };
 export type ActivityGroup = { title: string; blurb?: string; items: NamedPhoto[]; also?: string[] };
 export type ActivitiesContent = { seo: Seo; banner: Banner; intro: string; groups: ActivityGroup[] };
 
-export type FacilitiesContent = { seo: Seo; banner: Banner; intro: string; items: NamedPhoto[] };
+/** Optional write-ups shown under the facilities photos (capacities, timings, how a space is used). */
+export type FacilityDetail = { title: string; paragraphs: string[]; facts?: string[] };
+export type FacilitiesContent = { seo: Seo; banner: Banner; intro: string; items: NamedPhoto[]; details?: FacilityDetail[] };
 
 export type WellnessContent = {
   seo: Seo;
@@ -74,6 +78,22 @@ export type AboutContent = {
   why: { title: string; body: string }[];
 };
 
+export type Offer = {
+  id: string;
+  name: string;
+  stay: string; // e.g. "Riverside Grove Villa | 2 Nights & 3 Days"
+  price: string; // e.g. "INR 53,560 + taxes"
+  paragraphs: string[];
+  image: Img;
+  inclusions: string[];
+  experiences: string[];
+  terms: string[];
+};
+export type OffersContent = { seo: Seo; banner: Banner; intro: string; offers: Offer[] };
+
+export type Attraction = { name: string; distance: string; body: string; timings?: string; highlights?: string };
+export type ExploreContent = { seo: Seo; banner: Banner; intro: string; attractions: Attraction[] };
+
 export type GalleryContent = { seo: Seo; banner: Banner; categories: string[]; items: { image: Img; category: string }[] };
 
 export type ContactContent = { seo: Seo; banner: Banner; intro: string };
@@ -86,6 +106,8 @@ export type PropertyContent = {
   activities?: ActivitiesContent;
   facilities?: FacilitiesContent;
   wellness?: WellnessContent;
+  offers?: OffersContent;
+  explore?: ExploreContent;
   gallery?: GalleryContent;
   contact: ContactContent;
 };

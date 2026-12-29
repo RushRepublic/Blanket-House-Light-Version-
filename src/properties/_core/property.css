@@ -289,3 +289,34 @@
   .pp-cta__buttons .btn, .pp-banner__buttons .btn { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 10px; font-size: 0.72rem; letter-spacing: 0.08em; }
   .pp-banner__buttons .btn { flex: 0 1 auto; padding: 0 22px; }
 }
+
+/* Offers (packages) */
+.pp-offer__price { font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 1.9rem); color: var(--gold); margin-block: -4px 4px; }
+.pp-offer__sub { font-family: var(--font-display); font-size: 1.15rem; margin-top: 10px; }
+.pp-offer__terms { margin-top: 8px; border-top: 1px solid rgba(15, 26, 20, 0.15); padding-top: 12px; font-size: 0.875rem; color: rgba(15, 26, 20, 0.75); }
+.pp-offer__terms summary { cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; color: var(--ivory); }
+.pp-offer__terms ul { display: grid; gap: 8px; margin-top: 12px; padding-left: 18px; list-style: disc; }
+.pp-offer__actions { margin-top: 10px; }
+
+/* Explore: nearby attractions */
+.pp-attractions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+.pp-attraction { display: grid; align-content: start; gap: 10px; padding: clamp(20px, 2.4vw, 32px); border: 1px solid rgba(15, 26, 20, 0.14); }
+.pp-attraction__distance { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.pp-attraction p:not(.pp-attraction__distance) { font-size: 0.9375rem; color: rgba(15, 26, 20, 0.8); }
+.pp-attraction__meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 0.8125rem; margin-top: 4px; }
+.pp-attraction__meta dt { color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; padding-top: 2px; }
+@media (max-width: 1100px) { .pp-attractions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pp-attractions { grid-template-columns: minmax(0, 1fr); } }
+
+/* Comforts + FAQ (rooms page) */
+.pp-comforts { padding-block: clamp(36px, 5vw, 64px) 0; }
+.pp-comforts .pp-chips { justify-content: center; }
+.pp-faq { padding-block: clamp(48px, 7vw, 96px); }
+.pp-faq__list { max-width: 52rem; margin-inline: auto; display: grid; }
+.pp-faq__item { border-bottom: 1px solid rgba(15, 26, 20, 0.15); }
+.pp-faq__item summary { cursor: pointer; list-style: none; padding: 20px 36px 20px 0; position: relative; font-family: var(--font-display); font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+.pp-faq__item summary::-webkit-details-marker { display: none; }
+.pp-faq__item summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 1.5rem; line-height: 1; transition: transform 0.3s var(--ease); }
+.pp-faq__item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.pp-faq__item p { padding: 0 0 22px; font-size: 0.9375rem; color: rgba(15, 26, 20, 0.8); max-width: 46rem; }
+.pp-attraction .h3 { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.2; }
