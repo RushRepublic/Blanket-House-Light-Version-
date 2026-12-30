@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { execute, query } from "./db";
+import { sendToSheet, sheetsConfigured } from "./sheets";
 import {
   BOOKING_SOURCES,
   BOOKING_STATUSES,
@@ -13,6 +14,7 @@ import {
   type BookingStatus,
   type ClickKind,
   type DashboardStats,
+  phoneProblem,
 } from "./shared";
 
 // Everything about bookings: counting clicks on the website's booking widget, saving enquiry forms,
@@ -107,6 +109,27 @@ export async function trackClick(kind: ClickKind, page: unknown) {
 
 type EnquiryResult = { ok: true; id: number } | { ok: false; errors: Record<string, string> };
 
+/** Adds the enquiry to the Google Sheet. The enquiry is already saved in the database, so a sheet problem is only logged. */
+async function copyToSheet(raw: Record<string, unknown>, e: { name: string; email: string; phone: string; message: string; checkIn: string | null; checkOut: string | null }) {
+  if (!sheetsConfigured()) return;
+  try {
+    await sendToSheet({
+      form: "enquiry",
+      stay: stayOf(raw.stay),
+      name: e.name,
+      phone: e.phone,
+      email: e.email,
+      checkin: e.checkIn ?? "",
+      checkout: e.checkIn && e.checkOut ? e.checkOut : "",
+      guests: guestsOf(raw.guests),
+      message: e.message,
+      page: pageOf(raw.page),
+    });
+  } catch (err) {
+    console.error("[sheets] enquiry not added:", (err as Error).message);
+  }
+}
+
 /** The enquiry form under the booking widget. Upgrades the visitor's widget request when it is still theirs. */
 export async function submitEnquiry(raw: Record<string, unknown>): Promise<EnquiryResult> {
   const errors: Record<string, string> = {};
@@ -116,7 +139,10 @@ export async function submitEnquiry(raw: Record<string, unknown>): Promise<Enqui
   if (name.length < 2) errors.name = "Please enter your name.";
   if (!email && !phone) errors.phone = "Please add a phone number or an email so we can reach you.";
   if (email && !EMAIL.test(email)) errors.email = "That email address does not look right.";
-  if (phone && !phoneOk(phone)) errors.phone = "That phone number does not look right.";
+  if (phone) {
+    const problem = phoneProblem(phone);
+    if (problem) errors.phone = problem;
+  }
   if (Object.keys(errors).length) return { ok: false, errors };
 
   const message = clean(raw.message, 1000);
@@ -132,13 +158,17 @@ export async function submitEnquiry(raw: Record<string, unknown>): Promise<Enqui
        WHERE id = ? AND token = ? AND source = 'widget' AND guest_name = '' AND created_at > UTC_TIMESTAMP() - INTERVAL 2 HOUR`,
       [name, email, phone, message, widgetId, token],
     );
-    if (upgraded.affectedRows) return { ok: true, id: widgetId };
+    if (upgraded.affectedRows) {
+      await copyToSheet(raw, { name, email, phone, message, checkIn, checkOut });
+      return { ok: true, id: widgetId };
+    }
   }
   const res = await execute(
     `INSERT INTO bookings (source, status, stay, guest_name, email, phone, check_in, check_out, guests, notes, page, created_at)
      VALUES ('form', 'new', ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
     [stayOf(raw.stay), name, email, phone, checkIn, checkOut, guestsOf(raw.guests), message, pageOf(raw.page)],
   );
+  await copyToSheet(raw, { name, email, phone, message, checkIn, checkOut });
   return { ok: true, id: res.insertId };
 }
 

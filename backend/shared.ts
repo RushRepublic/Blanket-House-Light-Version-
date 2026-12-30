@@ -123,3 +123,55 @@ export type DashboardStats = {
   clicks: Record<ClickKind, number>; // last 30 days
   recent: Booking[];
 };
+
+/**
+ * Checks a phone number typed on a public form. Returns a message for the guest, or null when it looks real.
+ * Rejects made-up numbers: one digit repeated (9999999999), straight runs up or down (1234567890, 9876543210),
+ * repeating patterns (9898989898, 1231231231) and numbers with too few different digits.
+ * Indian numbers (10 digits, optional +91 / 91 / 0) must start with 6-9; other countries just need 7-15 digits.
+ */
+export function phoneProblem(input: string): string | null {
+  const msg = "Please enter a valid phone number.";
+  const raw = input.trim();
+  if (!raw) return null;
+  if (!/^\+?[\d\s().-]+$/.test(raw)) return msg;
+  let d = raw.replace(/\D/g, "");
+  let indian = false;
+  if (raw.startsWith("+")) {
+    if (d.startsWith("91")) {
+      d = d.slice(2);
+      indian = true;
+    }
+  } else if (d.length === 12 && d.startsWith("91")) {
+    d = d.slice(2);
+    indian = true;
+  } else if (d.length === 11 && d.startsWith("0")) {
+    d = d.slice(1);
+    indian = true;
+  } else if (d.length === 10) {
+    indian = true;
+  }
+  if (indian) {
+    if (d.length !== 10 || !/^[6-9]/.test(d)) return msg;
+  } else if (d.length < 7 || d.length > 15) {
+    return msg;
+  }
+  // too few different digits
+  if (new Set(d).size < (d.length >= 9 ? 4 : 3)) return msg;
+  // the same digit six or more times in a row
+  if (/(\d)\1{5,}/.test(d)) return msg;
+  // seven or more digits in a straight run, up or down (9 -> 0 and 0 -> 9 count as neighbours)
+  let up = 1;
+  let down = 1;
+  for (let i = 1; i < d.length; i++) {
+    const diff = (Number(d[i]) - Number(d[i - 1]) + 10) % 10;
+    up = diff === 1 ? up + 1 : 1;
+    down = diff === 9 ? down + 1 : 1;
+    if (up >= 7 || down >= 7) return msg;
+  }
+  // a short pattern repeated all the way through (e.g. 98 98 98 98 98)
+  for (let p = 2; p <= 5; p++) {
+    if (d.length >= p * 2 && [...d].every((c, i) => i < p || c === d[i - p])) return msg;
+  }
+  return null;
+}

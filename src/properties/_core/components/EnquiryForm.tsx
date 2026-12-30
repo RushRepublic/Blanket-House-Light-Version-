@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { sendEnquiry } from "@/lib/track";
+import { phoneProblem } from "@backend/shared";
 
 // A short enquiry form for one resort. It posts to the same place as the brand booking bar,
 // tagged with this resort's `stayId`, so the enquiry shows up under the right resort in the admin.
@@ -15,6 +16,11 @@ export default function EnquiryForm({ stayId, resortName }: { stayId: string; re
     if (state === "sending") return;
     const f = new FormData(e.currentTarget);
     const val = (k: string) => String(f.get(k) ?? "").trim();
+    const phoneIssue = phoneProblem(val("phone"));
+    if (phoneIssue) {
+      setErrors({ phone: phoneIssue });
+      return;
+    }
     setState("sending");
     setProblem("");
     setErrors({});

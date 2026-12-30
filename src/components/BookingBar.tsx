@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { stays } from "@/content/site";
 import { sendEnquiry, trackSearch, type SearchInfo } from "@/lib/track";
+import { phoneProblem } from "@backend/shared";
 
 export default function BookingBar() {
   const [message, setMessage] = useState("");
@@ -37,6 +38,11 @@ export default function BookingBar() {
   const submitEnquiry = async (box: HTMLElement) => {
     if (!search || sending) return;
     const val = (name: string) => (box.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)?.value ?? "").trim();
+    const phoneIssue = phoneProblem(val("phone"));
+    if (phoneIssue) {
+      setFieldErrors({ phone: phoneIssue });
+      return;
+    }
     setSending(true);
     setProblem("");
     setFieldErrors({});

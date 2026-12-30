@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { stays } from "@/content/site";
+import { phoneProblem } from "@backend/shared";
 
 const departments = [
   "Front office & guest relations",
@@ -17,22 +18,39 @@ const departments = [
 
 const MAX_CV_MB = 5;
 
-// TODO: send the application to the careers inbox (or an HR system) once Blanket confirms where
-// applications should go. Until then the form validates and confirms on screen but sends nothing.
+// The application goes to /api/careers, which adds it to the "Careers" tab of the Google Sheet (CV saved in Drive).
 export default function CareersForm() {
-  const [status, setStatus] = useState<"idle" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return;
     const data = new FormData(e.currentTarget);
     const cv = data.get("cv");
     if (cv instanceof File && cv.size > MAX_CV_MB * 1024 * 1024) {
       setError(`Please attach a CV smaller than ${MAX_CV_MB} MB.`);
       return;
     }
+    const phoneIssue = phoneProblem(String(data.get("phone") ?? ""));
+    if (phoneIssue) {
+      setError(phoneIssue);
+      return;
+    }
     setError("");
-    setStatus("done");
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/careers", { method: "POST", body: data });
+      if (res.ok) {
+        setStatus("done");
+        return;
+      }
+      const body = (await res.json().catch(() => ({}))) as { error?: string; errors?: Record<string, string> };
+      setError(body.errors?.phone || body.error || "We could not send your application. Please try again.");
+    } catch {
+      setError("We could not reach the server. Please check your connection and try again.");
+    }
+    setStatus("idle");
   };
 
   if (status === "done") {
@@ -59,7 +77,7 @@ export default function CareersForm() {
         </label>
         <label className="careers-form__field">
           <span>Phone *</span>
-          <input name="phone" type="tel" required autoComplete="tel" />
+          <input name="phone" type="tel" required autoComplete="tel" maxLength={40} />
         </label>
         <label className="careers-form__field">
           <span>Department of interest *</span>
@@ -90,8 +108,9 @@ export default function CareersForm() {
         <span>I agree to Blanket Hotels &amp; Resorts keeping my details to consider me for roles.</span>
       </label>
 
+      <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
       <p className="careers-form__error" role="alert">{error}</p>
-      <button type="submit" className="btn btn--gold">Send enquiry</button>
+      <button type="submit" className="btn btn--gold" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send enquiry"}</button>
     </form>
   );
 }
