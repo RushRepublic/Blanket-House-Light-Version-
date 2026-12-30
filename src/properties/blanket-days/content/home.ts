@@ -18,9 +18,8 @@ export const home: HomeContent = {
     title: "A resort that slows you down",
     subtitle: "Hidden within the evergreen heart of Thekkady",
     paragraphs: [
-      "Blanket Days Resort & Spa sits among rolling hills and untouched greenery, and invites you to slow down and live at a gentler pace.",
-      "Each private cottage is designed for space, quiet and scenic views. The resort has a premium Ayurveda spa, an infinity pool, a fine-dining restaurant, wellness experiences and activities inspired by the forest around it.",
-      "Whether you want a romantic hideaway, a restful wellness break or a family holiday, you will find personal service and a calm setting where refined hospitality blends into nature.",
+      "Blanket Days Resort & Spa sits among rolling hills and untouched greenery, and invites you to live at a gentler pace.",
+      "Private cottages, an Ayurveda spa, an infinity pool and fine dining, with personal service for romantic breaks, wellness retreats and family holidays.",
     ],
     link: { label: "More about the resort", href: "about" },
     images: [
@@ -58,7 +57,6 @@ export const home: HomeContent = {
       title: "A walk through the world of spices",
       body: "Beneath the forest canopy of Thekkady lies another treasure: the spice gardens. Walk the plantation with our guides and see where the flavours of Kerala begin.",
       image: { src: i.daysSpiceWalkGuide, alt: "A guide showing a guest cardamom plants on the spice plantation walk" },
-      chips: ["Cardamom", "Black pepper", "Cloves", "Cinnamon", "Nutmeg & mace", "Ginger & turmeric", "Vanilla"],
     },
     {
       id: "activities",

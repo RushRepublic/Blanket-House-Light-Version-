@@ -18,9 +18,8 @@ export const home: HomeContent = {
     title: "Ours is a story shaped by time, nature and vision",
     subtitle: "On the tranquil banks of the Muthirapuzha River",
     paragraphs: [
-      "Blanket Riverside Resort & Spa, Munnar stands today as a symbol of refined comfort on the tranquil banks of the Muthirapuzha River, but its roots run deep in the land’s quiet charm.",
-      "The resort offers 32 rooms, suites and villas, each with a private balcony and views of the river, the gardens or the green valley. Some villas have their own private pool.",
-      "It is a calm alternative to the busy hotels in Munnar town, made for couples, families and anyone who wants nature without giving up comfort.",
+      "Blanket Riverside Resort & Spa stands as a symbol of refined comfort on the tranquil banks of the Muthirapuzha River, its roots deep in the land’s quiet charm.",
+      "32 rooms, suites and villas, each with a private balcony and a view of the river, gardens or valley, and some with a private pool. A calm alternative to busy Munnar town, for couples and families.",
     ],
     link: { label: "Discover our story", href: "about" },
     images: [

@@ -329,3 +329,9 @@
 .pp-banner--tall .pp-banner__eyebrow { color: #e3c690; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6); }
 .pp-banner--tall .pp-banner__title { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 4px 32px rgba(0, 0, 0, 0.55); }
 .pp-banner--tall .pp-banner__lede { color: #f7f5ee !important; font-weight: 500; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7), 0 2px 18px rgba(0, 0, 0, 0.6); }
+
+/* Phones and tablets: the welcome text block is centred. */
+@media (max-width: 900px) {
+  .pp-welcome__text { justify-items: center; text-align: center; }
+  .pp-welcome__text p { max-width: 36rem; }
+}
