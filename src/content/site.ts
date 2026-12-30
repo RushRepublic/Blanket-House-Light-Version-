@@ -101,6 +101,7 @@ export const stays: Stay[] = [
     line: "The misty one, where clouds drift right past your window.",
     rooms: ["Blanket Presidential Suite", "Blanket Valley Club", "Blanket Camellia", "Honeymoon Pavilion"],
     highlights: ["Fall View restaurant", "Infinity pool", "Ayurveda", "Waterfall views"],
+    page: "/blanket-hotel",
     image: img.stayMunnarEveningView,
     imageAlt: "Evening view of Blanket Hotel & Spa among the tea hills and waterfall in Munnar",
     gallery: [

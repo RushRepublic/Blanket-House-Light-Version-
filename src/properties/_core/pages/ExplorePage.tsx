@@ -19,7 +19,7 @@ export default function ExplorePage({ property }: { property: Property }) {
           <ul className="pp-attractions">
             {c.attractions.map((a) => (
               <li key={a.name} className="pp-attraction" data-fade>
-                <p className="pp-attraction__distance">{a.distance} from the resort</p>
+                <p className="pp-attraction__distance">{/ from /.test(a.distance) ? a.distance : `${a.distance} from the resort`}</p>
                 <h3 className="h3">{a.name}</h3>
                 <p>{a.body}</p>
                 {(a.timings || a.highlights) && (

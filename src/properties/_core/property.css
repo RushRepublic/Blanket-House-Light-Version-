@@ -69,6 +69,12 @@
 /* ── Room cards (resort home) ────────────────────────────────────────────── */
 .pp-rooms { padding-block: clamp(56px, 8vw, 110px); }
 .pp-roomcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+/* Five rooms: three on the first row, two centred beneath, instead of four and a lonely fifth. */
+@media (min-width: 901px) {
+  .pp-roomcards:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pp-roomcards:has(> li:nth-child(5):last-child) > li { grid-column: span 2; }
+  .pp-roomcards:has(> li:nth-child(5):last-child) > li:nth-child(4) { grid-column: 2 / span 2; }
+}
 .pp-roomcard { display: grid; gap: 6px; }
 .pp-roomcard__photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px;  margin-bottom: 10px; }
 .pp-roomcard__photo img { transition: transform 1.2s var(--ease); }
