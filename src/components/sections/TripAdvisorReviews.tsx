@@ -74,7 +74,7 @@ export default async function TripAdvisorReviews() {
           <p className="tac__lede">What travellers say about each Blanket stay, straight from TripAdvisor.</p>
         </header>
         <TaCarousel count={cards.length}>{cards.map((c) => <Card key={c.slug} c={c} />)}</TaCarousel>
-        <p className="tac__attrib">{manual ? `Ratings from TripAdvisor, as of ${MANUAL_AS_OF}.` : "Ratings and reviews are from TripAdvisor and refresh weekly."}</p>
+        {manual && <p className="tac__attrib">{`Ratings from TripAdvisor, as of ${MANUAL_AS_OF}.`}</p>}
       </div>
     </section>
   );

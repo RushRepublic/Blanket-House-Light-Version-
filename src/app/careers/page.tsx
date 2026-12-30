@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/sections/Footer";
 import CareersForm from "@/components/CareersForm";
-import { img } from "@/content/images";
 import { site, stays } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -27,11 +25,7 @@ export default function CareersPage() {
     <>
       <Header />
       <main id="main" className="careers">
-        <div className="careers__hero">
-          <Image src={img.introHilltopAerial} alt="Aerial view of a Blanket resort among the green hills" fill sizes="100vw" placeholder="blur" priority />
-        </div>
-
-        <div className="wrap careers__intro">
+        <div className="wrap careers__intro" data-pp-no-hero>
           <p className="eyebrow eyebrow--gold">Careers</p>
           <h1 className="season-modal__title">Build your career in the hills</h1>
           <p className="season-modal__intro">
