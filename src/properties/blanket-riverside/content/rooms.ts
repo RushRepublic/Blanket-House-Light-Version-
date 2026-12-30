@@ -3,11 +3,11 @@ import type { RoomsContent } from "../../_core/types";
 
 export const rooms: RoomsContent = {
   seo: {
-    title: "Luxury Rooms & Villas in Munnar | Private Pool Villa | Blanket Riverside",
+    title: "Accommodation | Luxury Rooms & Villas in Munnar | Private Pool Villa | Blanket Riverside",
     description: "Stay at Blanket Riverside, one of the top luxury resorts in Munnar. Choose river-view rooms, garden villas or private pool villas by the Muthirapuzha river, Chithirapuram, Munnar.",
   },
   banner: {
-    eyebrow: "Rooms & villas",
+    eyebrow: "Accommodation",
     title: "Luxury rooms & villas at a riverside resort in Munnar",
     image: { src: i.resortFromRiver, alt: "The resort’s rooms and villas set above the weir on the Muthirapuzha River" },
   },
@@ -36,28 +36,6 @@ export const rooms: RoomsContent = {
       ],
       facts: ["300 sq ft", "Private balcony", "River view", "12 rooms"],
       images: [{ src: i.roomGroveBalcony, alt: "A balcony with chairs looking over the river and the green valley" }],
-    },
-    {
-      id: "riverside-manor",
-      name: "Riverside Manor – Royal",
-      tagline: "Royal suites with sweeping river views",
-      paragraphs: [
-        "For guests seeking to fully embrace nature, the Riverside Manor – Royal suites each open onto a private balcony with sweeping views of the shimmering river and lush greenery.",
-        "It is a space where mornings are greeted with sunlight dancing on the water and evenings are spent in quiet reflection.",
-      ],
-      facts: ["650 sq ft", "Private balcony", "River view"],
-      images: [{ src: i.roomGroveWindow, alt: "A guest at a wide window looking out over the river and forest" }],
-    },
-    {
-      id: "mistbrook-haven",
-      name: "Mistbrook Haven",
-      tagline: "A living room, a bedroom and the morning mist",
-      paragraphs: [
-        "Experience the seamless blend of nature and serenity in the Mistbrook Haven. Each suite features a living room, a bedroom and a balcony overlooking the river, which gracefully connects the landscaped gardens with the lush green valley, often enveloped in a gentle morning mist.",
-        "A truly enchanting setting for a luxury riverside stay in Munnar.",
-      ],
-      facts: ["700 sq ft", "Living room and bedroom", "Private balcony", "River view"],
-      images: [{ src: i.resortDuskRiver, alt: "Mist rising over the river and the resort’s riverside deck at dusk" }],
     },
     {
       id: "riverside-grove-villa",
@@ -120,7 +98,7 @@ export const rooms: RoomsContent = {
   ],
   faq: [
     { q: "Why is Blanket Riverside one of the best luxury resorts in Munnar?", a: "Blanket Riverside Resort & Spa sits on the banks of the Muthirapuzha River at Chithirapuram, Munnar. Every room has a private balcony with river or garden views, and guests enjoy private pool villas, the Tulasi Ayurveda Spa, riverside dining at Riverbabble Restaurant and curated experiences, all in a calm setting away from the crowds of Munnar town." },
-    { q: "What types of rooms and villas are available?", a: "We offer Rivelle Retreat deluxe rooms (300 sq ft), Riverside Manor Royal Suites (650 sq ft), Mistbrook Haven suites (700 sq ft), Riverside Grove Villas (700 sq ft), Garden Cascade Villas (700 sq ft) and Riverside Pool Villas (700 sq ft). All rooms have a private balcony and river or garden views." },
+    { q: "What types of accommodation are available?", a: "We offer Rivelle Retreat deluxe rooms (300 sq ft), Riverside Grove Villas (700 sq ft), Garden Cascade Villas (700 sq ft) and Riverside Pool Villas (700 sq ft). All rooms have a private balcony and river or garden views." },
     { q: "Do you have villas with a private pool in Munnar?", a: "Yes. Our Riverside Pool Villas (700 sq ft) have a living room, a bedroom and a balcony deck that opens onto a private pool overlooking the river and landscaped gardens. Pool villa guests can also enjoy a floating breakfast served in their private pool." },
     { q: "Is the resort good for couples and honeymooners?", a: "Yes. Couples can enjoy a private pool villa, a floating breakfast, a candlelight dinner by the river, a spa session for two and red wine on arrival, making it a popular choice for honeymoons in Munnar." },
     { q: "Is the resort suitable for families with children?", a: "Yes. Families enjoy spacious villas with living areas, a kids’ menu, fish feeding, electric car and bike rides for kids, kids’ chocolate making and riverside picnics." },

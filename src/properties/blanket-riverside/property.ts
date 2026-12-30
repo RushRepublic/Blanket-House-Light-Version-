@@ -38,7 +38,7 @@ export const blanketRiverside: Property = {
   ],
   menu: [
     { label: "About", page: "about" },
-    { label: "Rooms", page: "rooms" },
+    { label: "Accommodation", page: "rooms" },
     { label: "Dining", page: "dining" },
     { label: "Experiences", page: "activities" },
     { label: "Facilities", page: "facilities" },

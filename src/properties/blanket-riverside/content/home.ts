@@ -30,9 +30,9 @@ export const home: HomeContent = {
     ],
   },
   rooms: {
-    eyebrow: "Rooms & villas",
+    eyebrow: "Accommodation",
     title: "Choose your cosy space",
-    lede: "Six ways to stay by the river, each with a private balcony and a view of the water or the valley.",
+    lede: "Four ways to stay by the river, each with a private balcony and a view of the water or the valley.",
   },
   features: [
     {
