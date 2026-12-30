@@ -3064,3 +3064,8 @@ main > section {
   .tac__dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(15, 26, 20, 0.22); cursor: pointer; transition: background-color 0.3s, transform 0.3s; }
   .tac__dots button.is-active { background: #ae8958; transform: scale(1.35); }
 }
+
+/* Phones: size the drawer to the visible screen and leave room under the last item, so the social icons are never hidden behind the browser toolbar and the whole menu can scroll. */
+@media (max-width: 900px) {
+  .mobile-menu { bottom: auto; height: 100vh; height: 100dvh; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(max(28px, env(safe-area-inset-bottom)) + 120px); }
+}
