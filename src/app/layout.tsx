@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { site } from "@/content/site";
 import SmoothScroll from "@/components/SmoothScroll";
+import PageScrollbar from "@/components/PageScrollbar";
 import CleanHash from "@/components/CleanHash";
 import "./globals.css";
 
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <SmoothScroll />
+        <PageScrollbar />
         <CleanHash />
         {children}
       </body>

@@ -6,6 +6,7 @@ import { dining } from "./content/dining";
 import { activities } from "./content/activities";
 import { facilities } from "./content/facilities";
 import { wellness } from "./content/wellness";
+import { offers } from "./content/offers";
 import { gallery } from "./content/gallery";
 import { contact } from "./content/contact";
 
@@ -41,6 +42,7 @@ export const blanketDays: Property = {
     { label: "Activities", page: "activities" },
     { label: "Facilities", page: "facilities" },
     { label: "Wellness", page: "wellness" },
+    { label: "Packages", page: "offers" },
     { label: "Gallery", page: "gallery" },
     { label: "Contact", page: "contact" },
   ],
@@ -50,5 +52,5 @@ export const blanketDays: Property = {
     { label: "Blanket Nest", href: "/blanket-days/rooms#nest" },
     { label: "Honeymoon Villa", href: "/blanket-days/rooms#honeymoon-villa" },
   ],
-  content: { home, about, rooms, dining, activities, facilities, wellness, gallery, contact },
+  content: { home, about, rooms, dining, activities, facilities, wellness, offers, gallery, contact },
 };

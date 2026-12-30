@@ -119,7 +119,7 @@ export const offers: OffersContent = {
       paragraphs: [
         "Our most luxurious honeymoon: the Presidential Suite with its jacuzzi over the valley, a Kerala bride and groom photo experience, and two days of sightseeing by Innova.",
       ],
-      image: { src: i.roomPresidential22, alt: "A guest in the jacuzzi beside a window looking onto the waterfall" },
+      image: { src: i.roomPresidentialBedroom, alt: "The Presidential Suite bedroom with rose petals on the bed and a padded headboard" },
       inclusions: [
         "Traditional welcome on arrival",
         "Accommodation in the Blanket Presidential Suite",

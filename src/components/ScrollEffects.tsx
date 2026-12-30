@@ -251,8 +251,42 @@ export default function ScrollEffects() {
           stagger: 0.12,
           duration: 1.3,
           ease: EASE,
-          scrollTrigger: { trigger: ".moments", start: "top 40%", once: true },
+          scrollTrigger: { trigger: ".moments", start: "top 70%", once: true },
         });
+
+        /* ---------- [discovery] Reveals for the sections after the photo wall: the head arrives first,
+           then the controls and content, each fading up as it enters (same feel as the sections above). ---------- */
+        const reveal = (targets: string, trigger: string, opts: { start?: string; stagger?: number; y?: number } = {}) => {
+          const els = gsap.utils.toArray<HTMLElement>(targets);
+          if (!els.length) return;
+          gsap.from(els, {
+            y: opts.y ?? 40,
+            autoAlpha: 0,
+            duration: 1.2,
+            stagger: opts.stagger ?? 0.1,
+            ease: EASE,
+            scrollTrigger: { trigger, start: opts.start ?? "top 82%", once: true },
+          });
+        };
+        // Photo album: the book, then its controls
+        // (the book's own wrapper already fades in by CSS as soon as the page loads, so the album itself is what rises on scroll)
+        reveal(".moments-book__stage", ".moments-book", { start: "top 88%", y: 60 });
+        reveal(".moments-book__controls, .moments-book__hint", ".moments-book__controls", { start: "top 95%", stagger: 0.12, y: 24 });
+        // Seasonal guide
+        reveal(".dest__head > .eyebrow, .dest-toggle", ".dest__head", { start: "top 85%" });
+        reveal(".seasons .months", ".seasons .months", { start: "top 92%", y: 30 });
+        reveal(".seasons__panel", ".seasons__panel", { start: "top 90%" });
+        // Around the resorts
+        reveal(".attr__inner .journal__head > .eyebrow", ".attr__inner .journal__head", { start: "top 88%" });
+        reveal(".attr__controls", ".attr__controls", { start: "top 92%", y: 30 });
+        reveal(".attr__stage", ".attr__stage", { start: "top 90%", y: 50 });
+        // Guest reviews
+        reveal(".tac__head > *", ".tac__head", { start: "top 85%", stagger: 0.12 });
+        // Journal: the small label and filters (the title and cards already animate)
+        reveal("#journal .journal__head > .eyebrow, #journal .journal__filters", "#journal .journal__head", { start: "top 88%", y: 30 });
+        // Footer
+        reveal(".footer__grid > *", ".footer__grid", { start: "top 92%", stagger: 0.12, y: 30 });
+        reveal(".footer__legal", ".footer__legal", { start: "top 98%", y: 20 });
 
         /* ---------- [discovery] Journal: cards fade up into place ---------- */
         gsap.from(".story-card", {

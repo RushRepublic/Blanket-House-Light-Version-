@@ -3,17 +3,17 @@ import { img } from "./images";
 import type { PackageTag } from "./journeyPackages";
 
 // Keywords and slugs come from the client's SEO sheet (rows "offers" and its three sub pages).
-// Package prices and wording are placeholders, see journeyPackages.ts.
+// The packages themselves are the resorts' real ones, see propertyOffers.ts.
 export const offersIndex = {
   path: "/offers",
   keyword: "Kerala resorts packages",
   metaTitle: "Kerala resorts packages and offers",
   metaDescription:
-    "Browse Kerala resorts packages from Blanket Hotels & Resorts: multi-night stays across Munnar and Thekkady, family tour packages and honeymoon packages.",
+    "Browse Kerala resorts packages from Blanket Hotels & Resorts: honeymoon and family packages at Blanket Days in Thekkady, and at Blanket Riverside and Blanket Hotel & Spa in Munnar.",
   h1: "Kerala resorts packages",
   cover: { image: img.stayRiversideExterior132, alt: "Blanket Riverside on a green hillside above the river in Munnar" },
   intro:
-    "Choose a package that suits how you travel. Every one pairs our resorts in Munnar and Thekkady, with the drive between them planned for you.",
+    "The current packages of our three resorts, with the room, meals and experiences included. Choose one to see everything it offers, then enquire with the resort that hosts it.",
 };
 
 export type OfferPage = {
@@ -38,11 +38,11 @@ export const offerPages: OfferPage[] = [
     keyword: "Kerala packages",
     metaTitle: "Kerala packages: Munnar and Thekkady resort stays",
     metaDescription:
-      "Kerala packages that combine the tea hills of Munnar with the forests of Thekkady. Compare stays from 2 to 6 nights across Blanket's three resorts.",
+      "Kerala packages at Blanket's three resorts: honeymoon and family stays in the tea hills of Munnar and the forests of Thekkady, with meals and experiences included.",
     h1: "Kerala packages",
     intro:
-      "Every Blanket package at a glance. Stay in the tea hills of Munnar, the forests of Thekkady, or both, with transfers between our resorts included.",
-    cardText: "Every stay combination across Munnar and Thekkady, from 2 to 6 nights.",
+      "Every Blanket package at a glance. Stay in the tea hills of Munnar or the forests of Thekkady, with meals, experiences and the rest of the details listed for each.",
+    cardText: "Every current package across Munnar and Thekkady.",
     cover: { image: img.stayMunnarEveningView, alt: "Evening view of Blanket Hotel & Spa among the tea hills and waterfall in Munnar" },
     tag: "journey",
   },
@@ -53,11 +53,11 @@ export const offerPages: OfferPage[] = [
     keyword: "Kerala tour packages for family",
     metaTitle: "Kerala tour packages for family",
     metaDescription:
-      "Kerala tour packages for family: resort stays in Munnar and Thekkady with rope courses, archery, rafting, nature walks and room for children.",
+      "Kerala tour packages for family: resort stays in Thekkady and Munnar with meals, activities and room for children.",
     h1: "Kerala tour packages for family",
     intro:
-      "Space for children to run, activities for every age and a drive that is easy to break up. These family stays pair our resorts in the hills and the forest.",
-    cardText: "Rope courses, rafting and nature walks, with space for children to explore.",
+      "Space for children to run and activities for every age. These family packages are hosted at our resorts in the forest of Thekkady and the hills of Munnar.",
+    cardText: "Meals, activities and space for children to explore.",
     cover: { image: img.stayDaysNest, alt: "Thatched Blanket Nest tree house rising above the forest canopy" },
     tag: "family",
   },
@@ -68,11 +68,11 @@ export const offerPages: OfferPage[] = [
     keyword: "Kerala honeymoon packages",
     metaTitle: "Kerala honeymoon packages",
     metaDescription:
-      "Kerala honeymoon packages across Munnar and Thekkady: honeymoon pavilions, private-pool villas, candlelight dinners and couples' Ayurveda.",
+      "Kerala honeymoon packages at Thekkady and Munnar: jacuzzi pavilions, private-pool villas, candlelight dinners and couples' Ayurveda.",
     h1: "Kerala honeymoon packages",
     intro:
-      "Private pools, candlelit dinners and quiet mornings above the clouds. These honeymoon stays move from the misty hills of Munnar to the forest of Thekkady.",
-    cardText: "Private-pool villas, candlelight dinners and couples' Ayurveda.",
+      "Private jacuzzis and pools, candlelit dinners and quiet mornings. These honeymoon packages are hosted at our resorts in the forest of Thekkady and the hills of Munnar.",
+    cardText: "Jacuzzi and private-pool stays, candlelight dinners and couples' spa therapy.",
     cover: { image: img.daysHoneymoonPool, alt: "Guest relaxing in the private pool of the Honeymoon Villa" },
     tag: "honeymoon",
   },

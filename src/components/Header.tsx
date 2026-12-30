@@ -132,7 +132,7 @@ export default function Header() {
               <ul>
                 {stays.map((s, i) => (
                   <li key={s.slug}>
-                    <a href={toHome("#stays")} className="mega__stay" onMouseEnter={() => setPreview(i)} onFocus={() => setPreview(i)} onClick={closeAll}>
+                    <a href={s.page ?? toHome("#stays")} className="mega__stay" onMouseEnter={() => setPreview(i)} onFocus={() => setPreview(i)} onClick={closeAll}>
                       <span className="mega__place">{s.location}</span>
                       <span className="mega__name">{s.name}</span>
                     </a>
@@ -165,7 +165,7 @@ export default function Header() {
                 ))}
               </ul>
             </div>
-            <a href={toHome("#stays")} className="mega__feature" onClick={closeAll}>
+            <a href={stays[preview]?.page ?? toHome("#stays")} className="mega__feature" onClick={closeAll}>
               <span className="mega__photos">
                 {stays.map((s, i) => (
                   <Image
@@ -212,7 +212,7 @@ export default function Header() {
                       <li>
                         <div>
                           {stays.map((s) => (
-                            <a key={s.slug} href={toHome("#stays")} onClick={closeAll}>
+                            <a key={s.slug} href={s.page ?? toHome("#stays")} onClick={closeAll}>
                               {s.name}
                               <small>{s.location}</small>
                             </a>
