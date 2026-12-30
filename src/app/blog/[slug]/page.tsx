@@ -59,47 +59,64 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     },
   ];
 
+  const words = post.body.replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.round(words / 200));
+
   return (
     <>
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <main id="main" className="xp">
-        <article className="wrap bp-article">
-          <nav className="xp__crumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/blog">Blog</Link> <span aria-hidden="true">/</span> <span>{post.category}</span>
-          </nav>
-          <header className="bp-article__head">
-            <p className="bp__meta">
-              <span>{post.category}</span> · {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>}
+      <main id="main" className="bpx">
+        <header className="bpx-hero" data-pp-no-hero>
+          <div className="bpx-hero__inner">
+            <nav className="bpx-crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/blog">Blog</Link> <span aria-hidden="true">/</span> <span>{post.category}</span>
+            </nav>
+            <p className="bpx-chip">{post.category}</p>
+            <h1 className="bpx-title">{post.title}</h1>
+            <p className="bpx-meta">
+              {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>}
+              <span aria-hidden="true"> · </span>
+              <span>{minutes} min read</span>
             </p>
-            <h1 className="season-modal__title">{post.title}</h1>
-            <p className="season-modal__intro">{post.excerpt}</p>
-          </header>
+          </div>
+        </header>
 
-          {image && (
-            <figure className="bp-article__cover">
-              <Image src={image} alt={post.coverAlt || post.title} fill sizes="(max-width: 1100px) 94vw, 1100px" unoptimized priority />
-            </figure>
-          )}
+        {image && (
+          <figure className="bpx-cover">
+            <Image src={image} alt={post.coverAlt || post.title} fill sizes="(max-width: 1100px) 94vw, 1100px" unoptimized priority />
+          </figure>
+        )}
 
+        <article className="bpx-article">
+          <p className="bpx-lead">{post.excerpt}</p>
           <PostBody html={post.body} />
 
+          <aside className="bpx-cta" aria-label="Plan your stay">
+            <div>
+              <h2 className="bpx-cta__title">Stay with us in the hills</h2>
+              <p className="bpx-cta__text">Tell us your dates and we will help you plan a stay in Munnar or Thekkady.</p>
+            </div>
+            <Link href="/#book" className="btn btn--gold">Plan my stay</Link>
+          </aside>
+
           <p className="bp-article__back">
-            <Link href="/blog" className="text-link">
-              Back to all stories
-            </Link>
+            <Link href="/blog" className="text-link">Back to all stories</Link>
           </p>
         </article>
 
         {more.length > 0 && (
-          <section className="wrap bp-more" aria-labelledby="bp-more-title">
-            <h2 id="bp-more-title" className="jv-h2">More stories</h2>
-            <ul className="bp-more__list">
+          <section className="wrap bpx-more" aria-labelledby="bp-more-title">
+            <h2 id="bp-more-title" className="bpx-more__h">More stories</h2>
+            <ul className="bpx-more__list">
               {more.map((p) => (
                 <li key={p.id}>
-                  <Link href={`/blog/${p.slug}`}>
+                  <Link href={`/blog/${p.slug}`} className="bpx-card">
+                    <span className="bpx-card__frame">
+                      {p.coverThumbUrl && <Image src={p.coverThumbUrl} alt={p.coverAlt || p.title} fill sizes="(max-width: 800px) 92vw, 33vw" unoptimized />}
+                    </span>
                     <span className="bp__meta">{p.category}</span>
-                    <span className="bp-more__title">{p.title}</span>
+                    <span className="bpx-card__title">{p.title}</span>
                   </Link>
                 </li>
               ))}
