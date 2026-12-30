@@ -2,6 +2,7 @@
 // raw photo each one was made from (run `npm run images:properties` to prepare new ones).
 // Content files import from here, never from another property.
 
+import pEveningView from "./evening-view.jpg";
 import pAyurveda40 from "./ayurveda-40.jpg";
 import pAyurveda41 from "./ayurveda-41.jpg";
 import pExterior1 from "./exterior-1.jpg";
@@ -66,6 +67,7 @@ import pRoomValleyClub7 from "./room-valley-club-7.jpg";
 import pRoomValleyClubJacuzzi from "./room-valley-club-jacuzzi.jpg";
 
 export const hotelImg = {
+  eveningView: pEveningView,
   ayurveda40: pAyurveda40,
   ayurveda41: pAyurveda41,
   exterior1: pExterior1,

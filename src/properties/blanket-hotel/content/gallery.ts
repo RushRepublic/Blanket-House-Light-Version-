@@ -27,7 +27,7 @@ export const gallery: GalleryContent = {
   banner: {
     eyebrow: "Gallery",
     title: "A look around Blanket Hotel & Spa",
-    image: { src: i.exterior41, alt: "The hotel wrapped in mist above the tea gardens" },
+    image: { src: i.eveningView, alt: "Blanket Hotel & Spa at dusk among the tea hills and the waterfall", focus: "50% 85%" },
   },
   categories: [resort, rooms, dining, pool, nature],
   items: interleave([
@@ -69,5 +69,21 @@ export const gallery: GalleryContent = {
     { category: nature, image: { src: i.garden31, alt: "A lantern-lit walkway in the misty garden" } },
     { category: nature, image: { src: i.garden39, alt: "Tea terraces near the hotel" } },
     { category: nature, image: { src: i.pool28, alt: "A couple under an umbrella above the waterfall" } },
+
+    { category: resort, image: { src: i.exterior10, alt: "The hotel above the waterfall river" } },
+    { category: resort, image: { src: i.exterior11, alt: "The hotel among forest and tea terraces" } },
+    { category: resort, image: { src: i.exterior37, alt: "The hotel and its pool beside the falls" } },
+    { category: resort, image: { src: i.exterior5, alt: "The hotel beside the cascading river" } },
+    { category: resort, image: { src: i.exterior6, alt: "The hotel in the valley with the river below" } },
+    { category: dining, image: { src: i.fallsView17, alt: "The Falls View restaurant bar among plants" } },
+    { category: dining, image: { src: i.fallsView20, alt: "A table at the Falls View restaurant" } },
+    { category: dining, image: { src: i.fallsView21, alt: "The Falls View restaurant seen from the entrance" } },
+    { category: dining, image: { src: i.restaurant26, alt: "Tables laid with red napkins in the restaurant" } },
+    { category: pool, image: { src: i.pool24, alt: "A couple under an umbrella at the pool edge in the mist" } },
+    { category: pool, image: { src: i.pool25, alt: "A couple beside the infinity pool" } },
+    { category: pool, image: { src: i.pool35, alt: "A guest resting on a lounger beside the pool, seen from above" } },
+    { category: nature, image: { src: i.garden29, alt: "The lantern-lit garden walkway in the mist" } },
+    { category: nature, image: { src: i.garden30, alt: "The misty garden at dusk" } },
+    { category: nature, image: { src: i.garden32, alt: "A guest on the garden walkway with an umbrella" } },
   ]),
 };
