@@ -1,4 +1,3 @@
-import PageBanner from "../components/PageBanner";
 import { CtaBand } from "../components/Blocks";
 import { propertyPath } from "../paths";
 import type { Property } from "../types";
@@ -9,8 +8,8 @@ export default function ExplorePage({ property }: { property: Property }) {
   const book = property.bookingUrl ?? propertyPath(property, "contact");
   return (
     <>
-      <PageBanner banner={c.banner} />
-      <section className="pp-intro">
+      <h1 className="pp-sr-only">{c.banner.title}</h1>
+      <section className="pp-intro pp-intro--first" data-pp-no-hero>
         <div className="wrap" data-fade>
           <p className="pp-intro__text">{c.intro}</p>
         </div>

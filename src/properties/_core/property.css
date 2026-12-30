@@ -289,13 +289,26 @@
   .pp-banner__buttons .btn { flex: 0 1 auto; padding: 0 22px; }
 }
 
-/* Offers (packages) */
-.pp-offer__price { font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 1.9rem); color: var(--gold); margin-block: -4px 4px; }
-.pp-offer__sub { font-family: var(--font-display); font-size: 1.15rem; margin-top: 10px; }
-.pp-offer__terms { margin-top: 8px; border-top: 1px solid rgba(15, 26, 20, 0.15); padding-top: 12px; font-size: 0.875rem; color: rgba(15, 26, 20, 0.75); }
+/* Offers (packages): a wide photo with the price on it, then the story on the left and the inclusions in a panel on the right. */
+.pp-offer { padding-block: clamp(36px, 5vw, 72px); }
+.pp-offer + .pp-offer { border-top: 1px solid rgba(174, 137, 88, 0.35); }
+.pp-offer__hero { position: relative; }
+.pp-offer__photo { --ar: 21 / 9; }
+.pp-offer__badge { position: absolute; z-index: 2; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 36px); padding: 12px 22px; background: rgba(247, 245, 238, 0.95); color: var(--ivory); font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.5rem); border-radius: 999px; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5); }
+.pp-offer__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); margin-top: clamp(28px, 4vw, 52px); align-items: start; }
+.pp-offer__intro { display: grid; gap: 16px; justify-items: start; }
+.pp-offer__details { display: grid; gap: 14px; padding: clamp(22px, 3vw, 40px); border: 1px solid rgba(174, 137, 88, 0.45); }
+.pp-offer__sub { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; }
+.pp-offer__sub:not(:first-child) { margin-top: 10px; }
+.pp-offer__terms { margin-top: 8px; border-top: 1px solid rgba(15, 26, 20, 0.15); padding-top: 14px; font-size: 0.875rem; color: rgba(15, 26, 20, 0.75); }
 .pp-offer__terms summary { cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; color: var(--ivory); }
 .pp-offer__terms ul { display: grid; gap: 8px; margin-top: 12px; padding-left: 18px; list-style: disc; }
-.pp-offer__actions { margin-top: 10px; }
+.pp-offer__actions { margin-top: 6px; }
+@media (max-width: 900px) {
+  .pp-offer__body { grid-template-columns: minmax(0, 1fr); }
+  .pp-offer__photo { --ar: 4 / 3; }
+  .pp-offer__badge { left: 16px; right: auto; }
+}
 
 /* Explore: nearby attractions */
 .pp-attractions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
@@ -335,3 +348,14 @@
   .pp-welcome__text { justify-items: center; text-align: center; }
   .pp-welcome__text p { max-width: 36rem; }
 }
+
+/* "Why choose us" on tablets and desktops: a tidy grid of cells with the gold dividers running the full height between columns and full width between rows, whatever the number of items. */
+@media (min-width: 641px) {
+  .pp-why__list li, .pp-why__list li + li { border: 0; padding: clamp(24px, 3vw, 44px) clamp(20px, 3vw, 52px); }
+  .pp-why__list li:not(:nth-child(3n + 1)) { border-left: 1px solid rgba(174, 137, 88, 0.45); }
+  .pp-why__list li:nth-child(n + 4) { border-top: 1px solid rgba(174, 137, 88, 0.45); }
+}
+.pp-offer__intro .h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; }
+
+/* The first block on a page with no photo banner starts below the fixed header. */
+.pp-intro--first { padding-top: calc(var(--header-h) + clamp(40px, 6vw, 80px)); }

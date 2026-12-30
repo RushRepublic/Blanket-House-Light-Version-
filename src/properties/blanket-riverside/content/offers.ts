@@ -58,7 +58,7 @@ export const offers: OffersContent = {
         "Escape into a world of romance, luxury and nature with our exclusive Riverside Royale Escape package. Thoughtfully curated for honeymooners, anniversaries and couples seeking a memorable getaway, it promises privacy, comfort and unforgettable moments amidst the serene beauty of Munnar.",
         "Stay in our luxurious Riverside Pool Villa, with elegant interiors, a private pool, breathtaking river views and tranquil natural surroundings, the perfect setting for a romantic retreat.",
       ],
-      image: { src: i.roomPoolInfinity, alt: "A guest at the edge of a private infinity pool looking over the river" },
+      image: { src: i.roomPoolSunset, alt: "The private pool of a Riverside Pool Villa at sunset, with the hills behind", focus: "50% 60%" },
       inclusions: [
         "Accommodation in Riverside Pool Villa",
         "Daily breakfast and dinner for the couple",
