@@ -191,7 +191,7 @@ export default function Header() {
 
       {/* Slide-in menu drawer (opens from the left; the page stays visible behind a dim veil) */}
       <div className={`menu-scrim ${mobileOpen ? "is-open" : ""}`} onClick={closeAll} aria-hidden="true" />
-      <div id="mobile-menu" className={`mobile-menu ${mobileOpen ? "is-open" : ""}`} aria-hidden={!mobileOpen} inert={!mobileOpen}>
+      <div id="mobile-menu" data-lenis-prevent className={`mobile-menu ${mobileOpen ? "is-open" : ""}`} aria-hidden={!mobileOpen} inert={!mobileOpen}>
         <nav aria-label="Menu">
           <ul className="mobile-menu__list">
             {nav.map((item) => (

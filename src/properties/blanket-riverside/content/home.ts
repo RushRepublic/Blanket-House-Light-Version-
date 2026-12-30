@@ -26,7 +26,8 @@ export const home: HomeContent = {
     images: [
       { src: i.resortAerialRaft, alt: "Aerial view of the resort’s cottages above the river, with a bamboo raft crossing the water" },
       { src: i.deckLanterns, alt: "The Riverside Deck lit with lanterns above the river at dusk" },
-      { src: i.activityKadathu, alt: "A bamboo raft carrying guests across the calm river below the cottages" },
+      { src: i.picnicRiver, alt: "A couple on a picnic blanket beside the river weir" },
+      { src: i.resortAerialDusk, alt: "The river and the lit resort among misty hills at dusk" },
     ],
   },
   rooms: {

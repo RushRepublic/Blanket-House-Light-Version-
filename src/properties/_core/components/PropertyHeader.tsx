@@ -33,6 +33,11 @@ export default function PropertyHeader({ property, links }: Props) {
   }, [close]);
   useEffect(() => {
     lockScroll(open);
+    // When the drawer closes, don't leave keyboard focus on a link inside it (it is hidden from assistive tech).
+    if (!open) {
+      const active = document.activeElement as HTMLElement | null;
+      if (active?.closest("#property-menu")) active.blur();
+    }
   }, [open]);
   useEffect(() => {
     close();
@@ -75,7 +80,7 @@ export default function PropertyHeader({ property, links }: Props) {
       </header>
 
       <div className={`menu-scrim ${open ? "is-open" : ""}`} onClick={close} aria-hidden="true" />
-      <div id="property-menu" className={`mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open} inert={!open}>
+      <div id="property-menu" data-lenis-prevent className={`mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open} inert={!open}>
         <nav aria-label={`${property.shortName} menu`}>
           <ul className="mobile-menu__list">
             <li>

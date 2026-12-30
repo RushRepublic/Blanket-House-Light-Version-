@@ -27,6 +27,7 @@ export const home: HomeContent = {
       { src: i.exteriorPool, alt: "Aerial view of the Blanket Days pool and thatched roofs among the trees" },
       { src: i.facilityHilltopView, alt: "Guests on the hilltop deck looking out over misty Thekkady hills" },
       { src: i.facilityPoolKids, alt: "Families playing in the infinity pool with green hills behind" },
+      { src: i.exteriorCottages, alt: "Thatched cottages set into the forest, seen from above" },
     ],
   },
   rooms: {
