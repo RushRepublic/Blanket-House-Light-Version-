@@ -777,7 +777,8 @@ em { font-style: italic; }
 
 .chapter {
   position: sticky; top: 10vh;
-  height: 80svh; min-height: 560px; overflow: hidden;
+  /* Grows with its content instead of a fixed height, so a long name or room list can never push the buttons out of the card. */
+  height: auto; min-height: max(80svh, 600px); overflow: hidden;
   background: var(--mood, var(--forest));
   isolation: isolate;
   /* Boxed inside the page container rather than bleeding edge-to-edge: everything below
@@ -818,7 +819,7 @@ em { font-style: italic; }
    CTA down to the bottom — the flexible gap in between silently absorbs whatever space is left,
    so none of these can ever collide. */
 .chapter__body {
-  position: absolute; inset: 0;
+  position: relative; min-height: inherit;
   display: flex; flex-direction: column;
   padding-top: clamp(24px, 4vh, 48px); padding-bottom: clamp(40px, 7vh, 80px);
   color: #f7f5ee;
@@ -871,7 +872,7 @@ em { font-style: italic; }
   margin-top: auto;
   font-family: var(--font-display); font-weight: 500;
   font-size: var(--fs-h3); line-height: 1.04;
-  max-width: 11ch; text-wrap: balance;
+  max-width: 16ch; text-wrap: balance;
 }
 /* Literal cream, not var(--mist) (a dark, muted color meant for this light-themed site's body
    copy) — these cards keep the original dark-photo treatment, so their secondary text needs a
