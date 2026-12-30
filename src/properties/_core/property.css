@@ -421,3 +421,8 @@
 /* Resort front page with a hero film: the film covers the whole banner, nothing sits on top of it. */
 .pp-banner--film { background: #0f1a14; }
 .pp-banner__film { position: absolute; z-index: 0; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 0; pointer-events: none; width: 100%; height: 56.25vw; min-height: 100%; min-width: 177.78vh; }
+
+/* Full-screen film, like the main site's hero: it fills the whole first screen, so the torn edge that
+   would cut into its bottom is left off. */
+.pp-banner--film { min-height: max(100svh, 720px); }
+.pp-banner--film::after { display: none; }
