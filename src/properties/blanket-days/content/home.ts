@@ -8,6 +8,7 @@ export const home: HomeContent = {
       "Stay in private cottages, tree houses and pool villas among the spice plantations of Thekkady. Infinity pool, Ayurveda spa, fine dining and forest adventures at Blanket Days Resort & Spa.",
   },
   hero: {
+    video: "1258741486", // Vimeo: the hero film (vimeo.com/1258741486)
     eyebrow: "Thekkady, Kerala",
     title: "Escape to elegance, embrace serenity",
     lede: "Private cottages and tree houses in the evergreen heart of Thekkady, where birds replace your morning alarm.",

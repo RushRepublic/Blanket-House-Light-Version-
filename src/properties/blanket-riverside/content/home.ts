@@ -8,6 +8,7 @@ export const home: HomeContent = {
       "A luxury riverside resort on the banks of the Muthirapuzha River in Munnar. River-view rooms, garden villas and private pool villas, the Tulasi Ayurveda Spa, Riverbabble restaurant and curated experiences.",
   },
   hero: {
+    video: "1258742884", // Vimeo: the hero film (vimeo.com/1258742884)
     eyebrow: "Munnar, Kerala",
     title: "A luxury riverside resort in Munnar",
     lede: "River-view rooms and private pool villas on the banks of the Muthirapuzha, away from the crowds of Munnar town.",

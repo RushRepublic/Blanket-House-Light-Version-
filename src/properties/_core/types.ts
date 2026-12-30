@@ -13,7 +13,8 @@ export type Img = { src: StaticImageData; alt: string; focus?: string };
 export type Seo = { title: string; description: string };
 
 /** Top-of-page photo banner shared by every inner page. */
-export type Banner = { eyebrow?: string; title: string; lede?: string; image: Img };
+/** `video` is a Vimeo video id. On a resort's front page it replaces the whole banner: the film plays alone, with no text or buttons over it. The photo is the poster shown while it loads. */
+export type Banner = { eyebrow?: string; title: string; lede?: string; image: Img; video?: string };
 
 export type Cta = { label: string; href: string };
 

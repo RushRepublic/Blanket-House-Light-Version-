@@ -3,12 +3,12 @@
 import { useEffect, useState, type RefObject } from "react";
 import type { VimeoPlayer } from "./HeroVideo";
 
-export default function HeroMuteButton({ player }: { player: RefObject<VimeoPlayer | null> }) {
+export default function HeroMuteButton({ player, targetId = "top" }: { player: RefObject<VimeoPlayer | null>; targetId?: string }) {
   const [muted, setMuted] = useState(true);
   const [inHero, setInHero] = useState(true);
 
   useEffect(() => {
-    const hero = document.getElementById("top");
+    const hero = document.getElementById(targetId);
     if (!hero) return;
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -24,7 +24,7 @@ export default function HeroMuteButton({ player }: { player: RefObject<VimeoPlay
     );
     io.observe(hero);
     return () => io.disconnect();
-  }, [player]);
+  }, [player, targetId]);
 
   const toggle = () => {
     const next = !muted;
