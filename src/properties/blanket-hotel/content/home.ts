@@ -8,6 +8,7 @@ export const home: HomeContent = {
       "A luxury resort in Munnar above the Attukad Waterfalls in Pallivasal. 42 rooms and suites with valley views and private balconies, an infinity pool, Thulasi Ayurveda Spa and fine dining.",
   },
   hero: {
+    video: "1245398387", // Vimeo: the main-site hero film, temporary until the client sends the Hotel's own
     eyebrow: "Pallivasal, Munnar",
     title: "A luxury hotel above the Attukad Waterfalls",
     lede: "Mist, tea gardens and a waterfall at your window. Valley-view suites, an infinity pool and an Ayurveda spa in the hills of Munnar.",
