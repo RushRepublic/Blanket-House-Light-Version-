@@ -102,7 +102,13 @@ export type ExploreContent = { seo: Seo; banner: Banner; intro: string; attracti
 
 export type GalleryContent = { seo: Seo; banner: Banner; categories: string[]; items: { image: Img; category: string }[] };
 
-export type ContactContent = { seo: Seo; banner: Banner; intro: string };
+export type ContactContent = { seo: Seo; banner: Banner; intro: string; faq?: Faq[] };
+
+/** A plain text page (yoga, privacy policy): an optional photo, then headings, paragraphs and lists. */
+export type DocContent = { seo: Seo; banner: Banner; intro?: string; image?: Img; blocks: SightBlock[] };
+
+/** Guest video reviews: YouTube video ids and their titles. */
+export type ReviewsContent = { seo: Seo; banner: Banner; intro: string; videos: { id: string; title: string }[]; links?: { label: string; href: string }[] };
 
 export type PropertyContent = {
   home: HomeContent;
@@ -115,6 +121,9 @@ export type PropertyContent = {
   offers?: OffersContent;
   explore?: ExploreContent;
   gallery?: GalleryContent;
+  yoga?: DocContent;
+  reviews?: ReviewsContent;
+  privacy?: DocContent;
   contact: ContactContent;
 };
 

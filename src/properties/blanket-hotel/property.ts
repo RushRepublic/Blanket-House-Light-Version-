@@ -10,6 +10,9 @@ import { offers } from "./content/offers";
 import { explore } from "./content/explore";
 import { gallery } from "./content/gallery";
 import { contact } from "./content/contact";
+import { yoga } from "./content/yoga";
+import { reviews } from "./content/reviews";
+import { privacy } from "./content/privacy";
 
 // Blanket Hotel & Spa, Munnar (Pallivasal, beside the Attukad Waterfalls). Everything specific to this resort is in
 // this folder: details here, page copy in ./content, photos in ./images.
@@ -43,9 +46,11 @@ export const blanketHotel: Property = {
     { label: "Experiences", page: "activities" },
     { label: "Facilities", page: "facilities" },
     { label: "Ayurveda", page: "wellness" },
+    { label: "Yoga & Meditation", page: "yoga" },
     { label: "Packages", page: "offers" },
     { label: "Explore Munnar", page: "explore" },
     { label: "Gallery", page: "gallery" },
+    { label: "Guest Reviews", page: "reviews" },
     { label: "Contact", page: "contact" },
   ],
   footerRooms: [
@@ -57,5 +62,5 @@ export const blanketHotel: Property = {
   ],
   checkIn: "14:00",
   checkOut: "11:00",
-  content: { home, about, rooms, dining, activities, facilities, wellness, offers, explore, gallery, contact },
+  content: { home, about, rooms, dining, activities, facilities, wellness, yoga, offers, explore, gallery, reviews, privacy, contact },
 };

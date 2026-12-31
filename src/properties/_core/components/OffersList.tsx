@@ -8,7 +8,7 @@ import { Photo } from "./Blocks";
 
 // Package ticket rows. "Explore offer details" opens a scrollable pop-up with the full details of that one package.
 // Used by each resort's Offers page and, with the resort name added, by the main site's Offers page, so both look the same.
-export type OfferItem = { offer: Offer; contactHref: string; resort?: string; place?: string };
+export type OfferItem = { offer: Offer; contactHref: string; resort?: string; place?: string; href?: string };
 
 export default function OffersList({ items, bare = false }: { items: OfferItem[]; bare?: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -84,7 +84,7 @@ export default function OffersList({ items, bare = false }: { items: OfferItem[]
                 <p className="pp-od__bar-title">Offer details</p>
                 <button ref={closeBtn} type="button" className="pp-od__close" aria-label="Close" onClick={close}>×</button>
               </div>
-              {[open].map(({ offer: o, contactHref, resort }) => (
+              {[open].map(({ offer: o, contactHref, resort, href }) => (
                 <section key={o.id} id={`pp-od-${o.id}`} className="pp-od__offer">
                   <Photo image={o.image} sizes="(max-width: 900px) 100vw, 880px" className="pp-od__photo" />
                   <div className="pp-od__head">
@@ -109,7 +109,10 @@ export default function OffersList({ items, bare = false }: { items: OfferItem[]
                   </div>
                   <h3 className="pp-offer__sub">Terms &amp; conditions</h3>
                   <ul className="pp-od__terms">{o.terms.map((x) => <li key={x}>{x}</li>)}</ul>
-                  <p><a href={contactHref} className="btn btn--gold">Enquire about this package</a></p>
+                  <p className="pp-od__actions">
+                    <a href={contactHref} className="btn btn--gold">Enquire about this package</a>
+                    {href && <a href={href} className="pp-od__page">Open this package as a page</a>}
+                  </p>
                 </section>
               ))}
             </div>

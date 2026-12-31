@@ -25,5 +25,10 @@ export function menuLinks(property: Property): { label: string; href: string; pa
 
 /** Every public address of every resort, for the sitemap. */
 export function propertyPaths(): string[] {
-  return properties.flatMap((p) => [propertyPath(p), ...menuLinks(p).filter((l) => l.page !== "home").map((l) => l.href)]);
+  return properties.flatMap((p) => [
+    propertyPath(p),
+    ...menuLinks(p).filter((l) => l.page !== "home").map((l) => l.href),
+    ...(p.content.privacy ? [propertyPath(p, "privacy")] : []),
+    ...(p.content.offers?.offers ?? []).map((o) => `${propertyPath(p, "offers")}/${o.id}`),
+  ]);
 }

@@ -17,7 +17,7 @@ export default function OffersPage({ property }: { property: Property }) {
           <p className="pp-intro__text">{c.intro}</p>
         </div>
       </section>
-      <OffersList items={c.offers.map((offer) => ({ offer, contactHref: contact }))} />
+      <OffersList items={c.offers.map((offer) => ({ offer, contactHref: contact, href: `${propertyPath(property, "offers")}/${offer.id}` }))} />
       <CtaBand title="Make it a stay to remember" body="Book direct for the best available rate, or tell us what you are celebrating and we will plan around it." bookHref={book} contactHref={contact} />
     </>
   );

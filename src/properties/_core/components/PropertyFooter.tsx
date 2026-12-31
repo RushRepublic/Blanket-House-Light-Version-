@@ -86,6 +86,7 @@ export default function PropertyFooter({ slug }: { slug: string }) {
         <span className="footer__legal-links">
           <Link href="/blog">Journal</Link>
           <Link href="/careers">Careers</Link>
+          {property.content.privacy && <Link href={propertyPath(property, "privacy")}>Privacy Policy</Link>}
         </span>
       </div>
     </footer>

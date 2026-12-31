@@ -1,3 +1,4 @@
+import { SectionHead } from "../components/Blocks";
 import PageBanner from "../components/PageBanner";
 import EnquiryForm from "../components/EnquiryForm";
 import type { Property } from "../types";
@@ -52,6 +53,25 @@ export default function ContactPage({ property }: { property: Property }) {
           </div>
         </div>
       </section>
+      {c.faq && (
+        <section className="pp-faq" aria-label="Frequently asked questions">
+          <div className="wrap">
+            <SectionHead center eyebrow="Good to know" title="Frequently asked questions" />
+            <div className="pp-faq__list" data-fade>
+              {c.faq.map((f) => (
+                <details key={f.q} className="pp-faq__item">
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }}
+          />
+        </section>
+      )}
     </>
   );
 }

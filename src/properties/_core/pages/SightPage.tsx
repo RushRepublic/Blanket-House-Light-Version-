@@ -6,7 +6,7 @@ import type { Attraction, Property, SightBlock } from "../types";
 const sightHref = (property: Property, a: Attraction) => `${propertyPath(property, "explore")}/${a.slug}`;
 
 /** The text of a sight, block by block. Each question is followed by its answer as a paragraph. */
-function Blocks({ blocks }: { blocks: SightBlock[] }) {
+export function SightBlocks({ blocks }: { blocks: SightBlock[] }) {
   return (
     <>
       {blocks.map((b, i) => {
@@ -61,7 +61,7 @@ export default function SightPage({ property, attractions, index }: { property: 
 
       <div className="wrap pp-sight">
         <article className="pp-sight__body">
-          <Blocks blocks={page.blocks} />
+          <SightBlocks blocks={page.blocks} />
         </article>
         <aside className="pp-sight__facts" aria-label="At a glance">
           <h2 className="pp-sight__facts-title">At a glance</h2>

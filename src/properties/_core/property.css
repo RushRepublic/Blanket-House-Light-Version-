@@ -480,3 +480,24 @@
   .pp-sight__facts { position: static; order: -1; }
   .pp-sight-photo .pp-photo { --ar: 4 / 3; }
 }
+
+/* ── Yoga / privacy text pages, guest video reviews, package pages ──────────── */
+.pp-doc { padding-bottom: clamp(48px, 7vw, 96px); }
+.pp-sight__price { font-family: var(--font-display); font-size: 1.5rem; color: var(--ivory); }
+.pp-sight__facts .pp-btn-line { justify-self: stretch; text-align: center; }
+.pp-btn-line { border-color: rgba(15, 26, 20, 0.35); color: var(--ivory); }
+.pp-btn-line:hover { background: var(--ivory); color: #f7f5ee; }
+.pp-od__actions { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+.pp-od__page { font-size: 0.8125rem; color: var(--ivory); text-decoration: underline; text-underline-offset: 4px; }
+.pp-reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); padding: 0; list-style: none; }
+.pp-video { margin: 0; display: grid; gap: 12px; }
+.pp-video__frame { position: relative; aspect-ratio: 16 / 9; background: #0f1a14; overflow: hidden; border-radius: 14px; }
+.pp-video__frame iframe, .pp-video__play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
+.pp-video__play img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.pp-video__play:hover img { transform: scale(1.04); }
+.pp-video__icon { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(174, 137, 88, 0.95); }
+.pp-video__icon::after { content: ""; position: absolute; left: 27px; top: 21px; border-left: 20px solid #0f1a14; border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
+.pp-video figcaption { font-size: 0.9rem; line-height: 1.45; color: rgba(15, 26, 20, 0.8); }
+.pp-reviews__links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: clamp(28px, 4vw, 48px); }
+@media (max-width: 1000px) { .pp-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .pp-reviews { grid-template-columns: minmax(0, 1fr); } }
