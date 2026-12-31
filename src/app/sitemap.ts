@@ -3,7 +3,7 @@ import { site, experiences } from "@/content/site";
 import { getPublishedPosts } from "@backend/posts";
 import { offerPages } from "@/content/offerPages";
 import { destinationList } from "@/content/destinations";
-import { propertyPaths } from "@/properties/_core/registry";
+import { propertyPaths, properties } from "@/properties/_core/registry";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPublishedPosts();
@@ -24,6 +24,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     })),
     ...propertyPaths().map((path) => ({ url: `${site.url}${path}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.9 })),
+    ...properties.flatMap((p) => (p.content.explore?.attractions ?? []).filter((a) => a.slug && a.page).map((a) => ({
+      url: `${site.url}/${p.slug}/explore/${a.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    }))),
     ...destinationList.flatMap((d) => d.seasons.map((s) => ({
       url: `${site.url}${d.basePath}/${s.id}`,
       lastModified: new Date(),

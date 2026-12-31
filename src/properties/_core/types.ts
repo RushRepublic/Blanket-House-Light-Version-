@@ -92,7 +92,12 @@ export type Offer = {
 };
 export type OffersContent = { seo: Seo; banner: Banner; intro: string; offers: Offer[] };
 
-export type Attraction = { name: string; distance: string; body: string; timings?: string; highlights?: string };
+/** One block of a sight's own page: a heading, a paragraph, a question (the answer follows as a paragraph) or a bullet list. */
+export type SightBlock = { t: "h2" | "h3" | "p" | "q"; text: string } | { t: "ul"; items: string[] };
+export type SightPage = { image: Img; title: string | null; description: string; blocks: SightBlock[] };
+
+/** A place to visit. With a `slug` and `page` it also gets its own page at /<resort>/explore/<slug>. */
+export type Attraction = { name: string; distance: string; body: string; timings?: string; highlights?: string; slug?: string; image?: Img; page?: SightPage };
 export type ExploreContent = { seo: Seo; banner: Banner; intro: string; attractions: Attraction[] };
 
 export type GalleryContent = { seo: Seo; banner: Banner; categories: string[]; items: { image: Img; category: string }[] };
