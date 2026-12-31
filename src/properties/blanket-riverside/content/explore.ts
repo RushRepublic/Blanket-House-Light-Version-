@@ -1,5 +1,8 @@
 import { riversideImg as i } from "../images";
 import type { ExploreContent } from "../../_core/types";
+import { sight } from "../../_core/sights/sights";
+
+const RESORT = "Blanket Riverside Resort & Spa";
 
 export const explore: ExploreContent = {
   seo: {
@@ -13,6 +16,154 @@ export const explore: ExploreContent = {
   },
   intro: "Nearby attractions from Blanket Riverside Resort & Spa, with the distance from the resort. Our team can arrange a car and a guide for a full day out.",
   attractions: [
+  {
+    ...sight("chenkulam-dam", RESORT),
+    name: "Sengulam (Chenkulam) Dam",
+    distance: "8.8 km",
+    body: "A serene dam surrounded by misty hills, ideal for boating and peaceful retreats.",
+    timings: "9:00 AM – 6:00 PM"
+  },
+  {
+    ...sight("attukad-waterfalls", RESORT),
+    name: "Attukad Waterfalls",
+    distance: "11 km",
+    body: "A scenic waterfall nestled between Munnar and Pallivasal, Attukad Waterfalls is surrounded by rolling hills and lush greenery. Popular among nature lovers and trekkers, it becomes especially spectacular during the monsoon season. The peaceful setting makes it ideal for photography, short hikes, and relaxing amidst nature.",
+    highlights: "Waterfalls, trekking, and photography."
+  },
+  {
+    ...sight("anakkulam", RESORT),
+    name: "Anakulam",
+    distance: "13 km",
+    body: "Anakulam is a picturesque village famous for regular elephant sightings near its rivers and streams. Visitors can observe elephants in their natural habitat while enjoying the area's serene landscapes, making it a rewarding destination for wildlife and nature enthusiasts.",
+    highlights: "Elephant viewing and photography."
+  },
+  {
+    ...sight("tea-plantation", RESORT),
+    name: "Spice & Tea Plantations",
+    distance: "14 km",
+    body: "Munnar's spice and tea plantations provide an authentic insight into the cultivation of cardamom, pepper, cinnamon, and tea. Guided tours allow visitors to learn traditional farming methods, enjoy tastings, and experience the region's rich agricultural heritage.",
+    timings: "9:00 AM – 5:00 PM"
+  },
+  {
+    ...sight("kolukkumalai", RESORT),
+    name: "Kolukkumalai Tea Estate",
+    distance: "15 km",
+    body: "Kolukkumalai Tea Estate, one of the world's highest tea plantations, offers breathtaking views from nearly 7,900 feet above sea level. Visitors can tour its century-old factory, learn traditional tea processing methods, and enjoy memorable jeep rides through scenic terrain.",
+    highlights: "Tea estate and panoramic views."
+  },
+  {
+    ...sight("tata-tea-museum", RESORT),
+    name: "Tea Museum",
+    distance: "16 km",
+    body: "The Tea Museum presents the fascinating history of Munnar's tea industry. Visitors can explore vintage machinery, learn about tea processing techniques, and enjoy tea-tasting sessions. It offers valuable insights into the evolution of tea cultivation that shaped the region's identity.",
+    timings: "9:00 AM – 4:00 PM (Closed Mondays)"
+  },
+  {
+    ...sight("eravikulam-national-park", RESORT),
+    name: "Eravikulam National Park",
+    distance: "22 km",
+    body: "Eravikulam National Park is home to the endangered Nilgiri Tahr and features rolling grasslands, shola forests, and spectacular mountain views. Renowned for its biodiversity and seasonal Neelakurinji blooms, it offers visitors a chance to experience Munnar's rich natural heritage.",
+    timings: "7:30 AM – 4:00 PM (Closed Feb–Mar)",
+    highlights: "Wildlife, trekking, and scenic beauty."
+  },
+  {
+    ...sight("lockhart-tea-estate", RESORT),
+    name: "Harrison Malayalam Tea Factory, Lockhart",
+    distance: "23 km",
+    body: "Harrison Malayalam Tea Factory offers an immersive look into tea production, from leaf processing to packaging. Guided tours showcase both traditional and modern techniques, allowing visitors to understand tea-making while enjoying the opportunity to purchase premium-quality teas.",
+    timings: "9:00 AM – 4:00 PM"
+  },
+  {
+    ...sight("chinnakanal-waterfalls", RESORT),
+    name: "Chinnakanal Waterfalls",
+    distance: "23 km",
+    body: "Also known as Power House Waterfalls, Chinnakanal Waterfalls cascades through lush greenery and hill slopes. Fed by streams from the Suryanelli region, it is particularly beautiful during the monsoon and provides excellent opportunities for photography and nature appreciation.",
+    highlights: "Scenic waterfall and lush surroundings."
+  },
+  {
+    ...sight("mattupetty-dam", RESORT),
+    name: "Mattupetty Dam",
+    distance: "25 km",
+    body: "Mattupetty Dam is a picturesque reservoir surrounded by tea plantations and rolling hills. Popular for boating and picnics, it offers tranquil views and refreshing mountain scenery. Visitors may also spot wildlife, including elephants, making it one of Munnar's most loved attractions.",
+    highlights: "Boating, serene views, and elephant sightings."
+  },
+  {
+    ...sight("echo-point", RESORT),
+    name: "Echo Point",
+    distance: "26 km",
+    body: "Echo Point is famous for its natural echo phenomenon, where voices reverberate across the hills. Surrounded by misty mountains and scenic landscapes, it offers boating opportunities and stunning views. The unique acoustic experience and natural beauty attract visitors of all ages.",
+    highlights: "Boating, natural echo, and picturesque surroundings."
+  },
+  {
+    ...sight("gap-road", RESORT),
+    name: "Lockhart Gap Viewpoint",
+    distance: "27 km",
+    body: "Lockhart Gap Viewpoint offers stunning views of valleys, mountains, and winding roads. Named after the heart-shaped gap formed by surrounding hills, it is a favorite destination for photographers, trekkers, and travelers looking to experience Munnar's dramatic landscapes.",
+    timings: "6:00 AM – 6:00 PM"
+  },
+  {
+    ...sight("anayirankal-dam", RESORT),
+    name: "Anayirangal Dam",
+    distance: "28 km",
+    body: "Anayirangal Dam is a scenic reservoir surrounded by tea gardens and evergreen forests. Known for its calm waters and frequent elephant sightings, it offers boating experiences and breathtaking views, making it a must-visit destination for nature lovers.",
+    timings: "6:00 AM – 6:00 PM"
+  },
+  {
+    ...sight("yellapetti-estate", RESORT),
+    name: "Yellapetty Estate",
+    distance: "43 km",
+    body: "The last village of Munnar, located on the Kerala–Tamil Nadu border. Offers breathtaking views of tea plantations, valleys, and rural charm.",
+    highlights: "Trekking, tea plantations, and scenic views."
+  },
+  {
+    ...sight("top-station", RESORT),
+    name: "Top Station",
+    distance: "49 km",
+    body: "Top Station is Munnar's highest viewpoint, offering spectacular panoramas of the Western Ghats and Theni Valley. Known for its cool climate and stunning scenery, it is also famous for the rare Neelakurinji flowers that bloom once every twelve years.",
+    highlights: "Panoramic views and trekking."
+  },
+  {
+    ...sight("marayoor", RESORT),
+    name: "Sandalwood Forests, Marayoor",
+    distance: "51 km",
+    body: "Marayoor is renowned for its rare natural sandalwood forests, ancient rock paintings, and rich cultural heritage. The region's scenic landscapes, sugarcane fields, and historical significance make it an excellent destination for travelers seeking both nature and history."
+  },
+  {
+    ...sight("chinnar-wildlife-sanctuary", RESORT),
+    name: "Chinnar Wildlife Sanctuary",
+    distance: "63 km",
+    body: "Chinnar Wildlife Sanctuary is a biodiversity hotspot known for its unique ecosystems and wildlife, including the endangered Grizzled Giant Squirrel. Visitors can enjoy guided treks, nature walks, and wildlife experiences while exploring one of Kerala's most ecologically significant regions.",
+    timings: "8:00 AM – 5:00 PM",
+    highlights: "Wildlife spotting and nature walks."
+  },
+  {
+    ...sight("chithirapuram", RESORT),
+    name: "Chithirapuram",
+    distance: "11 km from Munnar town",
+    body: "Home to the Pallivasal Hydel Power Project, the first hydroelectric project in Kerala, with tea plantations, waterfalls and winding roads that suit cycling.",
+    highlights: "Old-world village, tea plantations and cycling roads.",
+  },
+  {
+    ...sight("chenduvarai-estate", RESORT),
+    name: "Chenduvarai Estate",
+    distance: "36 km from Pallivasal",
+    body: "A large tea estate on the Kerala–Tamil Nadu border, made up of the old Top Station estates.",
+    highlights: "Tea estate history on the border.",
+  },
+  {
+    ...sight("perimbankuthu-waterfalls", RESORT),
+    name: "Perimbankuthu Waterfalls",
+    distance: "43 km from Pallivasal",
+    body: "A waterfall at Anakkulam near Mankulam, with a bamboo forest on one side that elephants visit and rubber plantations on the other.",
+    highlights: "A quiet waterfall in forest country.",
+  },
+  {
+    ...sight("anakkulam-elephant-watering-spot", RESORT),
+    name: "Anakkulam Elephant Watering Spot",
+    distance: "48 km from Pallivasal",
+    body: "A ghat on the Nallathanniyar stream where herds of wild elephants come to drink, visible from the road.",
+    highlights: "Wild elephant sightings from the road.",
+  },
   {
     name: "Ripple Waterfalls",
     distance: "7.5 km",
@@ -32,22 +183,10 @@ export const explore: ExploreContent = {
     timings: "8:00 AM – 6:30 PM"
   },
   {
-    name: "Sengulam (Chenkulam) Dam",
-    distance: "8.8 km",
-    body: "A serene dam surrounded by misty hills, ideal for boating and peaceful retreats.",
-    timings: "9:00 AM – 6:00 PM"
-  },
-  {
     name: "Pothamedu Viewpoint",
     distance: "10 km",
     body: "Pothamedu Viewpoint offers sweeping views of Munnar's tea, coffee, and cardamom plantations. Overlooking misty valleys and rolling hills, it is one of the best places to witness sunrise and sunset. The breathtaking landscape and cool mountain air make it a favorite spot for sightseeing and photography.",
     highlights: "Scenic views, tea plantations, and photography."
-  },
-  {
-    name: "Attukad Waterfalls",
-    distance: "11 km",
-    body: "A scenic waterfall nestled between Munnar and Pallivasal, Attukad Waterfalls is surrounded by rolling hills and lush greenery. Popular among nature lovers and trekkers, it becomes especially spectacular during the monsoon season. The peaceful setting makes it ideal for photography, short hikes, and relaxing amidst nature.",
-    highlights: "Waterfalls, trekking, and photography."
   },
   {
     name: "Blossom Park",
@@ -63,22 +202,10 @@ export const explore: ExploreContent = {
     highlights: "Historical significance and remembrance."
   },
   {
-    name: "Anakulam",
-    distance: "13 km",
-    body: "Anakulam is a picturesque village famous for regular elephant sightings near its rivers and streams. Visitors can observe elephants in their natural habitat while enjoying the area's serene landscapes, making it a rewarding destination for wildlife and nature enthusiasts.",
-    highlights: "Elephant viewing and photography."
-  },
-  {
     name: "Munnar Town",
     distance: "14 km",
     body: "Munnar Town is the vibrant heart of the hill station, known for its cool climate, colonial charm, spice shops, tea outlets, and lively markets. Serving as a gateway to nearby attractions, it blends natural beauty, culture, and local experiences, making it an ideal base for travelers.",
     highlights: "Shopping, local markets, and tea culture."
-  },
-  {
-    name: "Spice & Tea Plantations",
-    distance: "14 km",
-    body: "Munnar's spice and tea plantations provide an authentic insight into the cultivation of cardamom, pepper, cinnamon, and tea. Guided tours allow visitors to learn traditional farming methods, enjoy tastings, and experience the region's rich agricultural heritage.",
-    timings: "9:00 AM – 5:00 PM"
   },
   {
     name: "Mount Carmel Church",
@@ -88,22 +215,10 @@ export const explore: ExploreContent = {
     highlights: "Historical church, colonial architecture, and spiritual heritage."
   },
   {
-    name: "Kolukkumalai Tea Estate",
-    distance: "15 km",
-    body: "Kolukkumalai Tea Estate, one of the world's highest tea plantations, offers breathtaking views from nearly 7,900 feet above sea level. Visitors can tour its century-old factory, learn traditional tea processing methods, and enjoy memorable jeep rides through scenic terrain.",
-    highlights: "Tea estate and panoramic views."
-  },
-  {
     name: "KFDC Flower Garden",
     distance: "16 km",
     body: "KFDC Flower Garden showcases a colorful collection of roses, orchids, dahlias, and exotic plants. Landscaped pathways, well-maintained gardens, and a greenhouse create a delightful experience for visitors. It is a perfect destination for families, nature enthusiasts, and photography lovers.",
     timings: "9:00 AM – 5:00 PM"
-  },
-  {
-    name: "Tea Museum",
-    distance: "16 km",
-    body: "The Tea Museum presents the fascinating history of Munnar's tea industry. Visitors can explore vintage machinery, learn about tea processing techniques, and enjoy tea-tasting sessions. It offers valuable insights into the evolution of tea cultivation that shaped the region's identity.",
-    timings: "9:00 AM – 4:00 PM (Closed Mondays)"
   },
   {
     name: "High Range Club",
@@ -135,47 +250,10 @@ export const explore: ExploreContent = {
     highlights: "Mountain viewpoints, scenic trails, and photography."
   },
   {
-    name: "Eravikulam National Park",
-    distance: "22 km",
-    body: "Eravikulam National Park is home to the endangered Nilgiri Tahr and features rolling grasslands, shola forests, and spectacular mountain views. Renowned for its biodiversity and seasonal Neelakurinji blooms, it offers visitors a chance to experience Munnar's rich natural heritage.",
-    timings: "7:30 AM – 4:00 PM (Closed Feb–Mar)",
-    highlights: "Wildlife, trekking, and scenic beauty."
-  },
-  {
-    name: "Harrison Malayalam Tea Factory, Lockhart",
-    distance: "23 km",
-    body: "Harrison Malayalam Tea Factory offers an immersive look into tea production, from leaf processing to packaging. Guided tours showcase both traditional and modern techniques, allowing visitors to understand tea-making while enjoying the opportunity to purchase premium-quality teas.",
-    timings: "9:00 AM – 4:00 PM"
-  },
-  {
-    name: "Chinnakanal Waterfalls",
-    distance: "23 km",
-    body: "Also known as Power House Waterfalls, Chinnakanal Waterfalls cascades through lush greenery and hill slopes. Fed by streams from the Suryanelli region, it is particularly beautiful during the monsoon and provides excellent opportunities for photography and nature appreciation.",
-    highlights: "Scenic waterfall and lush surroundings."
-  },
-  {
-    name: "Mattupetty Dam",
-    distance: "25 km",
-    body: "Mattupetty Dam is a picturesque reservoir surrounded by tea plantations and rolling hills. Popular for boating and picnics, it offers tranquil views and refreshing mountain scenery. Visitors may also spot wildlife, including elephants, making it one of Munnar's most loved attractions.",
-    highlights: "Boating, serene views, and elephant sightings."
-  },
-  {
-    name: "Echo Point",
-    distance: "26 km",
-    body: "Echo Point is famous for its natural echo phenomenon, where voices reverberate across the hills. Surrounded by misty mountains and scenic landscapes, it offers boating opportunities and stunning views. The unique acoustic experience and natural beauty attract visitors of all ages.",
-    highlights: "Boating, natural echo, and picturesque surroundings."
-  },
-  {
     name: "Rock Cave / Malayil Kallan Guha",
     distance: "26 km",
     body: "A natural cave along Gap Road is believed to have sheltered a bandit named Malayil Kallan. Offers scenic views and local legends.",
     highlights: "Myth, geology, and nature."
-  },
-  {
-    name: "Lockhart Gap Viewpoint",
-    distance: "27 km",
-    body: "Lockhart Gap Viewpoint offers stunning views of valleys, mountains, and winding roads. Named after the heart-shaped gap formed by surrounding hills, it is a favorite destination for photographers, trekkers, and travelers looking to experience Munnar's dramatic landscapes.",
-    timings: "6:00 AM – 6:00 PM"
   },
   {
     name: "Viripara Waterfalls",
@@ -188,12 +266,6 @@ export const explore: ExploreContent = {
     distance: "27 km",
     body: "Tiger Cave is known for its unique rock formations that resemble tigers and its adventurous natural setting. Combining geological interest with local charm, it offers visitors an intriguing exploration experience amidst Munnar's scenic landscapes.",
     highlights: "Unique rock formations, geology, and adventure."
-  },
-  {
-    name: "Anayirangal Dam",
-    distance: "28 km",
-    body: "Anayirangal Dam is a scenic reservoir surrounded by tea gardens and evergreen forests. Known for its calm waters and frequent elephant sightings, it offers boating experiences and breathtaking views, making it a must-visit destination for nature lovers.",
-    timings: "6:00 AM – 6:00 PM"
   },
   {
     name: "Meesapulimala",
@@ -212,23 +284,6 @@ export const explore: ExploreContent = {
     distance: "39 km",
     body: "Lakkam Waterfalls is a charming cascade surrounded by dense forests and unspoiled natural beauty. Popular among trekkers and nature lovers, the falls provide a peaceful setting for relaxation, photography, and enjoying the refreshing atmosphere of Munnar's wilderness.",
     timings: "8:00 AM – 5:00 PM"
-  },
-  {
-    name: "Yellapetty Estate",
-    distance: "43 km",
-    body: "The last village of Munnar, located on the Kerala–Tamil Nadu border. Offers breathtaking views of tea plantations, valleys, and rural charm.",
-    highlights: "Trekking, tea plantations, and scenic views."
-  },
-  {
-    name: "Top Station",
-    distance: "49 km",
-    body: "Top Station is Munnar's highest viewpoint, offering spectacular panoramas of the Western Ghats and Theni Valley. Known for its cool climate and stunning scenery, it is also famous for the rare Neelakurinji flowers that bloom once every twelve years.",
-    highlights: "Panoramic views and trekking."
-  },
-  {
-    name: "Sandalwood Forests, Marayoor",
-    distance: "51 km",
-    body: "Marayoor is renowned for its rare natural sandalwood forests, ancient rock paintings, and rich cultural heritage. The region's scenic landscapes, sugarcane fields, and historical significance make it an excellent destination for travelers seeking both nature and history."
   },
   {
     name: "Muniyara Dolmens",
@@ -254,12 +309,5 @@ export const explore: ExploreContent = {
     body: "Known as the 'Fruit City of Kerala,' Kanthaloor produces apples, plums, and peaches at high altitudes. Surrounded by Asia's largest shola forest.",
     highlights: "Fruit farming, shola forests, and scenic drives."
   },
-  {
-    name: "Chinnar Wildlife Sanctuary",
-    distance: "63 km",
-    body: "Chinnar Wildlife Sanctuary is a biodiversity hotspot known for its unique ecosystems and wildlife, including the endangered Grizzled Giant Squirrel. Visitors can enjoy guided treks, nature walks, and wildlife experiences while exploring one of Kerala's most ecologically significant regions.",
-    timings: "8:00 AM – 5:00 PM",
-    highlights: "Wildlife spotting and nature walks."
-  }
 ],
 };

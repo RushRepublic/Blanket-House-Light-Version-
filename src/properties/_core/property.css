@@ -501,3 +501,18 @@
 .pp-reviews__links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: clamp(28px, 4vw, 48px); }
 @media (max-width: 1000px) { .pp-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .pp-reviews { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Themed pages (family, honeymoon), stories and FAQs ─────────────────────── */
+.pp-theme__intro { margin-top: 18px; max-width: 46rem; font-size: 1.1rem; line-height: 1.7; color: rgba(15, 26, 20, 0.82); }
+.pp-theme__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.15; }
+.pp-theme__blurb { margin: 10px 0 clamp(18px, 2.4vw, 30px); max-width: 44rem; color: rgba(15, 26, 20, 0.8); }
+.pp-theme .pp-attractions { margin-top: clamp(18px, 2.4vw, 30px); }
+.pp-theme__blurb + .pp-attractions { margin-top: 0; }
+.pp-theme__list { margin-top: 18px; max-width: 46rem; }
+.pp-theme__link { margin-top: 24px; }
+.pp-attraction__media.pp-attraction__media { cursor: default; }
+a.pp-attraction__media { cursor: pointer; }
+.pp-sight__figure { --ar: 3 / 2; margin: clamp(22px, 3vw, 36px) 0; }
+.pp-faq--page { padding-block: 0 clamp(40px, 6vw, 80px); }
+.pp-faq__group { padding-top: clamp(28px, 4vw, 52px); }
+.pp-faq__list--left { margin-inline: 0; margin-top: 14px; }

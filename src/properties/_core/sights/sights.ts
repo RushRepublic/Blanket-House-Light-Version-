@@ -1,27 +1,27 @@
-// Detail pages for the sights on Explore Munnar: the text and photo of each place, taken from the hotel's
-// previous website (blanketmunnar.com/best-places-to-visit-in-munnar.php).
-import type { SightPage } from "../../_core/types";
-import topStation from "../images/sights/top-station.jpg";
-import gapRoad from "../images/sights/gap-road.jpg";
-import chenduvaraiEstate from "../images/sights/chenduvarai-estate.jpg";
-import chithirapuram from "../images/sights/chithirapuram.jpg";
-import attukadWaterfalls from "../images/sights/attukad-waterfalls.jpg";
-import anakkulam from "../images/sights/anakkulam.jpg";
-import kolukkumalai from "../images/sights/kolukkumalai.jpg";
-import lockhartTeaEstate from "../images/sights/lockhart-tea-estate.jpg";
-import teaPlantation from "../images/sights/tea-plantation.jpg";
-import perimbankuthuWaterfalls from "../images/sights/perimbankuthu-waterfalls.jpg";
-import anakkulamElephantWateringSpot from "../images/sights/anakkulam-elephant-watering-spot.jpg";
-import yellapettiEstate from "../images/sights/yellapetti-estate.jpg";
-import chinnakanalWaterfalls from "../images/sights/chinnakanal-waterfalls.jpg";
-import chenkulamDam from "../images/sights/chenkulam-dam.jpg";
-import anayirankalDam from "../images/sights/anayirankal-dam.jpg";
-import mattupettyDam from "../images/sights/mattupetty-dam.jpg";
-import tataTeaMuseum from "../images/sights/tata-tea-museum.jpg";
-import eravikulamNationalPark from "../images/sights/eravikulam-national-park.jpg";
-import echoPoint from "../images/sights/echo-point.jpg";
-import chinnarWildlifeSanctuary from "../images/sights/chinnar-wildlife-sanctuary.jpg";
-import marayoor from "../images/sights/marayoor.jpg";
+// Detail pages for the sights on Explore Munnar, shared by every resort that lists them: the text and photo of each
+// place, taken from the Blanket Hotel & Spa website (blanketmunnar.com/best-places-to-visit-in-munnar.php).
+import type { SightBlock, SightPage } from "../types";
+import topStation from "./images/top-station.jpg";
+import gapRoad from "./images/gap-road.jpg";
+import chenduvaraiEstate from "./images/chenduvarai-estate.jpg";
+import chithirapuram from "./images/chithirapuram.jpg";
+import attukadWaterfalls from "./images/attukad-waterfalls.jpg";
+import anakkulam from "./images/anakkulam.jpg";
+import kolukkumalai from "./images/kolukkumalai.jpg";
+import lockhartTeaEstate from "./images/lockhart-tea-estate.jpg";
+import teaPlantation from "./images/tea-plantation.jpg";
+import perimbankuthuWaterfalls from "./images/perimbankuthu-waterfalls.jpg";
+import anakkulamElephantWateringSpot from "./images/anakkulam-elephant-watering-spot.jpg";
+import yellapettiEstate from "./images/yellapetti-estate.jpg";
+import chinnakanalWaterfalls from "./images/chinnakanal-waterfalls.jpg";
+import chenkulamDam from "./images/chenkulam-dam.jpg";
+import anayirankalDam from "./images/anayirankal-dam.jpg";
+import mattupettyDam from "./images/mattupetty-dam.jpg";
+import tataTeaMuseum from "./images/tata-tea-museum.jpg";
+import eravikulamNationalPark from "./images/eravikulam-national-park.jpg";
+import echoPoint from "./images/echo-point.jpg";
+import chinnarWildlifeSanctuary from "./images/chinnar-wildlife-sanctuary.jpg";
+import marayoor from "./images/marayoor.jpg";
 
 export const sights: Record<string, SightPage> = {
   "top-station": {
@@ -1645,4 +1645,30 @@ export const sights: Record<string, SightPage> = {
   },
 };
 
-export const sight = (slug: string): { slug: string; image: SightPage["image"]; page: SightPage } => ({ slug, image: sights[slug].image, page: sights[slug] });
+const HOTEL = /Blanket Hotel (?:&|and) Spa/;
+
+/** The page as another resort shows it: lines that talk about Blanket Hotel & Spa are left out, since they would not be true there. */
+function localise(page: SightPage, name: string): SightPage {
+  const blocks: SightBlock[] = [];
+  let skipAnswer = false;
+  for (const b of page.blocks) {
+    if (b.t === "img") { blocks.push(b); continue; }
+    if (b.t === "ul") {
+      const items = b.items.filter((x) => !HOTEL.test(x));
+      if (items.length) blocks.push({ t: "ul", items });
+      continue;
+    }
+    if (skipAnswer && b.t === "p") { skipAnswer = false; continue; }
+    skipAnswer = false;
+    if (HOTEL.test(b.text)) { if (b.t === "q") skipAnswer = true; continue; }
+    blocks.push(b);
+  }
+  return { ...page, title: page.title && HOTEL.test(page.title) ? null : page.title, description: page.description.replace(new RegExp(HOTEL.source, "g"), name), blocks };
+}
+
+/** A sight's page for a resort. Blanket Hotel & Spa gets the text as written; other resorts pass their own name. */
+export const sight = (slug: string, resortName?: string): { slug: string; image: SightPage["image"]; page: SightPage } => ({
+  slug,
+  image: sights[slug].image,
+  page: resortName ? localise(sights[slug], resortName) : sights[slug],
+});

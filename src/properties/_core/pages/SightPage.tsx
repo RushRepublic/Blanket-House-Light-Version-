@@ -19,6 +19,7 @@ export function SightBlocks({ blocks }: { blocks: SightBlock[] }) {
             </ul>
           );
         }
+        if (b.t === "img") return <Photo key={i} image={b.image} sizes="(max-width: 900px) 100vw, 720px" className="pp-sight__figure" />;
         if (b.t === "h2") return <h2 key={i} className="pp-sight__h2">{b.text}</h2>;
         if (b.t === "h3") return <h3 key={i} className="pp-sight__h3">{b.text}</h3>;
         if (b.t === "q") return <h3 key={i} className="pp-sight__q">{b.text}</h3>;

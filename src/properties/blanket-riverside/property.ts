@@ -9,6 +9,10 @@ import { offers } from "./content/offers";
 import { explore } from "./content/explore";
 import { gallery } from "./content/gallery";
 import { contact } from "./content/contact";
+import { family } from "./content/family";
+import { honeymoon } from "./content/honeymoon";
+import { stories } from "./content/stories";
+import { faq } from "./content/faq";
 
 // Blanket Riverside Resort & Spa, Munnar. Everything specific to this resort is in this folder:
 // details here, page copy in ./content, photos in ./images.
@@ -44,7 +48,11 @@ export const blanketRiverside: Property = {
     { label: "Facilities", page: "facilities" },
     { label: "Offers", page: "offers" },
     { label: "Explore Munnar", page: "explore" },
+    { label: "Honeymoon", page: "honeymoon" },
+    { label: "Family", page: "family" },
     { label: "Gallery", page: "gallery" },
+    { label: "Stories", page: "stories" },
+    { label: "FAQs", page: "faq" },
     { label: "Contact", page: "contact" },
   ],
   footerRooms: [
@@ -55,5 +63,5 @@ export const blanketRiverside: Property = {
   ],
   checkIn: "14:00",
   checkOut: "11:00",
-  content: { home, about, rooms, dining, activities, facilities, offers, explore, gallery, contact },
+  content: { home, about, rooms, dining, activities, facilities, offers, explore, gallery, family, honeymoon, stories, faq, contact },
 };

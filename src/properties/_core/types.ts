@@ -93,7 +93,7 @@ export type Offer = {
 export type OffersContent = { seo: Seo; banner: Banner; intro: string; offers: Offer[] };
 
 /** One block of a sight's own page: a heading, a paragraph, a question (the answer follows as a paragraph) or a bullet list. */
-export type SightBlock = { t: "h2" | "h3" | "p" | "q"; text: string } | { t: "ul"; items: string[] };
+export type SightBlock = { t: "h2" | "h3" | "p" | "q"; text: string } | { t: "ul"; items: string[] } | { t: "img"; image: Img };
 export type SightPage = { image: Img; title: string | null; description: string; blocks: SightBlock[] };
 
 /** A place to visit. With a `slug` and `page` it also gets its own page at /<resort>/explore/<slug>. */
@@ -106,6 +106,17 @@ export type ContactContent = { seo: Seo; banner: Banner; intro: string; faq?: Fa
 
 /** A plain text page (yoga, privacy policy): an optional photo, then headings, paragraphs and lists. */
 export type DocContent = { seo: Seo; banner: Banner; intro?: string; image?: Img; blocks: SightBlock[] };
+
+/** A themed page for one kind of guest (families, honeymooners): sections of photo cards, plus a closing call to action. */
+export type ThemeSection = { title: string; blurb?: string; items: { name: string; note?: string; image: Img }[]; list?: string[]; link?: { label: string; page: PageKey } };
+export type ThemeContent = { seo: Seo; banner: Banner; intro: string; sections: ThemeSection[]; closing: { title: string; body: string } };
+
+/** Long reads: an index of stories, each with its own page. */
+export type Story = { slug: string; title: string; excerpt: string; description: string; image: Img; blocks: SightBlock[] };
+export type StoriesContent = { seo: Seo; banner: Banner; intro: string; stories: Story[] };
+
+/** Frequently asked questions in titled groups. */
+export type FaqContent = { seo: Seo; banner: Banner; intro: string; groups: { title: string; items: Faq[] }[] };
 
 /** Guest video reviews: YouTube video ids and their titles. */
 export type ReviewsContent = { seo: Seo; banner: Banner; intro: string; videos: { id: string; title: string }[]; links?: { label: string; href: string }[] };
@@ -121,6 +132,10 @@ export type PropertyContent = {
   offers?: OffersContent;
   explore?: ExploreContent;
   gallery?: GalleryContent;
+  family?: ThemeContent;
+  honeymoon?: ThemeContent;
+  stories?: StoriesContent;
+  faq?: FaqContent;
   yoga?: DocContent;
   reviews?: ReviewsContent;
   privacy?: DocContent;

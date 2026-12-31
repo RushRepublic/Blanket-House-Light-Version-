@@ -1,6 +1,6 @@
 import { hotelImg as i } from "../images";
 import type { ExploreContent } from "../../_core/types";
-import { sight } from "./sights";
+import { sight } from "../../_core/sights/sights";
 
 export const explore: ExploreContent = {
   seo: {
