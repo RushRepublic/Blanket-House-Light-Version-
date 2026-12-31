@@ -110,7 +110,7 @@ export default function CareersForm() {
 
       <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
       <p className="careers-form__error" role="alert">{error}</p>
-      <button type="submit" className="btn btn--gold" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send enquiry"}</button>
+      <button type="submit" className="btn btn--gold" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send application"}</button>
     </form>
   );
 }
