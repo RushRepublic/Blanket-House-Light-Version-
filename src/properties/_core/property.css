@@ -425,4 +425,11 @@
 /* Full-screen film, like the main site's hero: it fills the whole first screen, so the torn edge that
    would cut into its bottom is left off. */
 .pp-banner--film { min-height: max(100svh, 720px); }
+/* The film frame must stay exactly 16:9 and still cover the banner. The banner is at least 720px tall,
+   so size the frame from that same height; otherwise on short phones Vimeo shows black bars. */
+.pp-banner__film {
+  height: max(100svh, 720px, 56.25vw);
+  width: calc(max(100svh, 720px, 56.25vw) * 1.77778);
+  min-height: 0; min-width: 0;
+}
 .pp-banner--film::after { display: none; }
