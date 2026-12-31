@@ -3145,3 +3145,17 @@ html::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 /* Blog post: the cover is an ordinary photo inside the story column, not a banner */
 .bpx-cover { width: min(100% - 40px, 760px); aspect-ratio: 3 / 2; border-radius: 8px; }
+
+/* Best time to visit Kerala: the season guide and tips */
+.jv-guide { padding-block: clamp(32px, 5vw, 64px); }
+.jv-guide > .h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; }
+.jv-guide__card .h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.jv-guide > .season-modal__intro { max-width: 52rem; margin-top: 14px; }
+.jv-guide__seasons, .jv-guide__places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+.jv-guide__card { padding: 24px 26px; border: 1px solid var(--hair); border-top: 3px solid var(--gold); background: rgba(255, 255, 255, 0.5); }
+.jv-guide__card .h3 { margin: 4px 0 10px; }
+.jv-guide__card p:not(.eyebrow) { line-height: 1.7; }
+.jv-guide__eyebrow { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.jv-guide__stay { margin-top: 12px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+.jv-guide .pp-faq__list { margin-top: 24px; max-width: 52rem; }
+@media (max-width: 760px) { .jv-guide__seasons, .jv-guide__places { grid-template-columns: 1fr; } }
