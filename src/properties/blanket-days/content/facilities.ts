@@ -6,6 +6,7 @@ export const facilities: FacilitiesContent = {
     title: "Facilities | Blanket Days Resort & Spa, Thekkady",
     description: "Infinity pool, Ayurveda spa, yoga deck, hilltop viewpoint, kids’ park and more at Blanket Days Resort & Spa in Thekkady.",
   },
+  plainHeading: true,
   banner: {
     eyebrow: "Facilities",
     title: "Everything for a slow, easy stay",

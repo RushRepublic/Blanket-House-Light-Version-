@@ -8,6 +8,8 @@ import { facilities } from "./content/facilities";
 import { wellness } from "./content/wellness";
 import { offers } from "./content/offers";
 import { gallery } from "./content/gallery";
+import { spices } from "./content/spices";
+import { privacy } from "./content/privacy";
 import { contact } from "./content/contact";
 
 // Blanket Days Resort & Spa, Thekkady. Everything specific to this resort is in this folder:
@@ -42,6 +44,7 @@ export const blanketDays: Property = {
     { label: "Activities", page: "activities" },
     { label: "Facilities", page: "facilities" },
     { label: "Wellness", page: "wellness" },
+    { label: "Spices & Thekkady", page: "spices" },
     { label: "Packages", page: "offers" },
     { label: "Gallery", page: "gallery" },
     { label: "Contact", page: "contact" },
@@ -52,5 +55,5 @@ export const blanketDays: Property = {
     { label: "Blanket Nest", href: "/blanket-days/rooms#nest" },
     { label: "Honeymoon Villa", href: "/blanket-days/rooms#honeymoon-villa" },
   ],
-  content: { home, about, rooms, dining, activities, facilities, wellness, offers, gallery, contact },
+  content: { home, about, rooms, dining, activities, facilities, wellness, spices, offers, gallery, privacy, contact },
 };

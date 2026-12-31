@@ -9,7 +9,16 @@ export default function WellnessPage({ property }: { property: Property }) {
   const book = property.bookingUrl ?? propertyPath(property, "contact");
   return (
     <>
-      <PageBanner banner={c.banner} />
+      {c.plainHeading ? (
+        <section className="pp-sight-head" data-pp-no-hero>
+          <div className="wrap">
+            {c.banner.eyebrow && <p className="eyebrow eyebrow--gold">{c.banner.eyebrow}</p>}
+            <h1 className="pp-sight-head__title">{c.banner.title}</h1>
+          </div>
+        </section>
+      ) : (
+        <PageBanner banner={c.banner} />
+      )}
       <Split title={c.intro.title} paragraphs={c.intro.paragraphs} image={c.intro.image} />
       {c.blocks.map((b, n) => (
         <Split key={b.title} title={b.title} paragraphs={[b.body]} image={b.image} flip={n % 2 === 0} />

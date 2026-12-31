@@ -6,6 +6,7 @@ export const wellness: WellnessContent = {
     title: "Ayurveda & Wellness | Thulasi Spa, Blanket Days Thekkady",
     description: "Tailored Ayurveda packages, experienced therapists and yoga at Thulasi Ayurveda Spa, Blanket Days Resort & Spa in Thekkady.",
   },
+  plainHeading: true,
   banner: {
     eyebrow: "Ayurveda & wellness",
     title: "Serenity and rejuvenation at Thulasi",

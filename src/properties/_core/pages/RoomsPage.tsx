@@ -4,6 +4,8 @@ import { CtaBand, SectionHead, Split } from "../components/Blocks";
 import { propertyPath } from "../paths";
 import type { Property } from "../types";
 
+const viewLink = (property: Property, id: string) => `${propertyPath(property, "rooms")}/${id}`;
+
 export default function RoomsPage({ property }: { property: Property }) {
   const content = property.content.rooms;
   if (!content) return null;
@@ -34,7 +36,7 @@ export default function RoomsPage({ property }: { property: Property }) {
         </section>
       )}
       {content.rooms.map((r, n) => (
-        <Split key={r.id} id={r.id} eyebrow={r.tagline} title={r.name} paragraphs={r.paragraphs} facts={r.facts} image={r.images[0]} media={<RoomGallery name={r.name} images={r.images} />} flip={n % 2 === 1} />
+        <Split key={r.id} id={r.id} eyebrow={r.tagline} title={r.name} paragraphs={r.paragraphs} facts={r.facts} link={r.detail ? { label: "View room details", href: viewLink(property, r.id) } : undefined} image={r.images[0]} media={<RoomGallery name={r.name} images={r.images} />} flip={n % 2 === 1} />
       ))}
       {content.faq && (
         <section className="pp-faq" aria-label="Frequently asked questions">

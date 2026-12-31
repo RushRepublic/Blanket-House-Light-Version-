@@ -9,7 +9,16 @@ export default function FacilitiesPage({ property }: { property: Property }) {
   const book = property.bookingUrl ?? propertyPath(property, "contact");
   return (
     <>
-      <PageBanner banner={c.banner} />
+      {c.plainHeading ? (
+        <section className="pp-sight-head" data-pp-no-hero>
+          <div className="wrap">
+            {c.banner.eyebrow && <p className="eyebrow eyebrow--gold">{c.banner.eyebrow}</p>}
+            <h1 className="pp-sight-head__title">{c.banner.title}</h1>
+          </div>
+        </section>
+      ) : (
+        <PageBanner banner={c.banner} />
+      )}
       <section className="pp-intro">
         <div className="wrap" data-fade>
           <p className="pp-intro__text">{c.intro}</p>

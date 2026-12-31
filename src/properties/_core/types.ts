@@ -46,7 +46,10 @@ export type Room = {
   paragraphs: string[];
   facts?: string[];
   images: Img[]; // first = main photo, the rest = thumbnails
+  /** A longer write-up shown on the room's own page (/rooms/<id>). */
+  detail?: RoomDetail;
 };
+export type RoomDetail = { title: string | null; blocks: SightBlock[] };
 export type Faq = { q: string; a: string };
 /** `comforts` is the shared in-room amenity list; `faq` is shown under the rooms. */
 export type RoomsContent = { seo: Seo; banner: Banner; rooms: Room[]; comforts?: string[]; faq?: Faq[] };
@@ -61,11 +64,13 @@ export type ActivitiesContent = { seo: Seo; banner: Banner; intro: string; group
 
 /** Optional write-ups shown under the facilities photos (capacities, timings, how a space is used). */
 export type FacilityDetail = { title: string; paragraphs: string[]; facts?: string[] };
-export type FacilitiesContent = { seo: Seo; banner: Banner; intro: string; items: NamedPhoto[]; details?: FacilityDetail[] };
+export type FacilitiesContent = { seo: Seo; banner: Banner; plainHeading?: boolean; intro: string; items: NamedPhoto[]; details?: FacilityDetail[] };
 
 export type WellnessContent = {
   seo: Seo;
   banner: Banner;
+  /** Show a plain heading instead of the full-width photo banner. */
+  plainHeading?: boolean;
   intro: { title: string; paragraphs: string[]; image: Img };
   blocks: { title: string; body: string; image: Img }[];
   therapies: { title: string; names: string[] };
@@ -137,6 +142,7 @@ export type PropertyContent = {
   stories?: StoriesContent;
   faq?: FaqContent;
   yoga?: DocContent;
+  spices?: DocContent;
   reviews?: ReviewsContent;
   privacy?: DocContent;
   contact: ContactContent;

@@ -5,6 +5,8 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
+  // Hide the round "N" badge that Next.js shows in the corner while developing (it covers the page; visitors never see it).
+  devIndicators: false,
   distDir: isDev ? ".next-dev" : ".next",
   // The Journeys page lives in src/app/journeys but is published at the SEO slug from the keyword sheet.
   async rewrites() {

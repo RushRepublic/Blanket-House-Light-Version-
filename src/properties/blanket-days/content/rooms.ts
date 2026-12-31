@@ -1,4 +1,5 @@
 import { daysImg as i } from "../images";
+import { roomDetails } from "./room-details";
 import type { RoomsContent } from "../../_core/types";
 
 export const rooms: RoomsContent = {
@@ -14,6 +15,7 @@ export const rooms: RoomsContent = {
   rooms: [
     {
       id: "elettaria",
+      detail: roomDetails["elettaria"],
       name: "Blanket Elettaria",
       tagline: "Spice plantations welcome you here",
       paragraphs: [
@@ -30,6 +32,7 @@ export const rooms: RoomsContent = {
     },
     {
       id: "pavilion",
+      detail: roomDetails["pavilion"],
       name: "Blanket Pavilion",
       tagline: "Scenery that wows you",
       paragraphs: [
@@ -46,6 +49,7 @@ export const rooms: RoomsContent = {
     },
     {
       id: "nest",
+      detail: roomDetails["nest"],
       name: "Blanket Nest",
       tagline: "The joy of tree-house living",
       paragraphs: [
@@ -63,6 +67,7 @@ export const rooms: RoomsContent = {
     },
     {
       id: "honeymoon-villa",
+      detail: roomDetails["honeymoon-villa"],
       name: "Blanket Honeymoon Villa",
       tagline: "Romance beckons you",
       paragraphs: [

@@ -2653,6 +2653,9 @@ main > section {
 /* Social icons sit straight under the menu links (like the reference), not pinned to the bottom of the drawer */
 .mobile-menu { justify-content: flex-start; }
 .mobile-menu__foot { padding-top: 26px; }
+/* A solid strip at the top of the drawer, so a long menu scrolls underneath the close (X) button instead of behind it */
+.mobile-menu { padding-top: 0; }
+.mobile-menu::before { content: ""; position: sticky; top: 0; z-index: 2; flex: none; height: calc(var(--header-h) + 8px); background: #f7f5ee; }
 .mobile-menu__social { gap: 14px; }
 .mobile-menu__social a { width: 40px; height: 40px; border: 1px solid rgba(174, 137, 88, 0.55); border-radius: 50%; }
 .mobile-menu__social a:hover { background: var(--gold); border-color: var(--gold); color: #fff; }

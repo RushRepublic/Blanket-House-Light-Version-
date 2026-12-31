@@ -29,6 +29,7 @@ export function propertyPaths(): string[] {
     propertyPath(p),
     ...menuLinks(p).filter((l) => l.page !== "home").map((l) => l.href),
     ...(p.content.privacy ? [propertyPath(p, "privacy")] : []),
+    ...(p.content.rooms?.rooms ?? []).filter((r) => r.detail).map((r) => `${propertyPath(p, "rooms")}/${r.id}`),
     ...(p.content.offers?.offers ?? []).map((o) => `${propertyPath(p, "offers")}/${o.id}`),
   ]);
 }
